@@ -1,0 +1,319 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const FECHA_PUBLICACION = '2026-11-30';
+const title = 'Permiso por duelo: 10 días laborables por fallecimiento';
+const description = 'Desde el 26/11/2026: 10 días laborables por cónyuge, padres o hijos y 3 (5 con desplazamiento) por suegros, abuelos, nietos o hermanos. Cómo se cuentan.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Permiso por duelo en caso de fallecimiento: cuántos días son y cómo se cuentan',
+    description: 'El Real Decreto-ley 42/2026 amplía el permiso por fallecimiento de un familiar, que pasa a llamarse permiso por duelo: diez días laborables por el cónyuge, la pareja de hecho, los padres o los hijos, y tres (cinco con desplazamiento) por el resto de parientes hasta el segundo grado.',
+    author: { '@type': 'Person', name: 'Carlos Méndez' },
+    datePublished: FECHA_PUBLICACION,
+    dateModified: FECHA_PUBLICACION,
+    publisher: {
+      '@type': 'Organization',
+      name: 'diashabiles.es',
+      url: 'https://diashabiles.es'
+    },
+    image: 'https://diashabiles.es/og-image.png',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': 'https://diashabiles.es/permiso-fallecimiento-familiar/'
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://diashabiles.es/' },
+      { '@type': 'ListItem', position: 2, name: 'Permiso por duelo', item: 'https://diashabiles.es/permiso-fallecimiento-familiar/' }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '¿Cuántos días de permiso hay por el fallecimiento de un familiar?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Según el artículo 37.3.b bis) del Estatuto de los Trabajadores, en la redacción del Real Decreto-ley 42/2026: diez días laborables por el cónyuge, la pareja de hecho o los parientes de primer grado de consanguinidad (padres e hijos), y tres días laborables por los parientes de primer grado de afinidad o de segundo grado de consanguinidad o afinidad, ampliables en dos más si hay que desplazarse.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: '¿Cuándo hay que empezar el permiso por duelo?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'La persona trabajadora puede iniciarlo cuando decida, en cualquier momento dentro de las cuatro semanas posteriores a la fecha del fallecimiento.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: '¿Se puede disfrutar en días sueltos?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'En el Estatuto de los Trabajadores, solo si lo prevé la negociación colectiva. En el caso del personal funcionario, el artículo 48 a bis) del EBEP lo permite siempre que las necesidades del servicio lo permitan.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: '¿Los funcionarios tienen los mismos días?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Los mismos números, pero en días hábiles y con otro criterio para la ampliación: diez días hábiles por el cónyuge, la pareja de hecho o un familiar de primer grado de consanguinidad, y tres días hábiles (cinco si el fallecimiento es en distinta localidad) por el resto de familiares hasta el segundo grado.'
+        }
+      }
+    ]
+  }
+];
+---
+
+<Layout title={title} description={description}>
+  <Fragment slot="json-ld">
+    {jsonLd.map(bloque => (
+      <script type="application/ld+json" set:html={JSON.stringify(bloque)} />
+    ))}
+  </Fragment>
+
+  <main class="max-w-3xl mx-auto px-4 py-12 sm:py-16">
+    <nav class="mb-8 text-sm text-text-secondary">
+      <a href="/" class="hover:text-primary transition-colors">Inicio</a>
+      <span class="mx-2">·</span>
+      <a href="/condiciones-laborales-transparentes/" class="hover:text-primary transition-colors">Derechos laborales</a>
+      <span class="mx-2">·</span>
+      <span class="text-on-surface">Permiso por duelo</span>
+    </nav>
+
+    <article>
+      <header class="mb-10">
+        <div class="flex items-center gap-2 mb-3 text-sm text-text-secondary">
+          <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+          <time datetime="2026-11-30">30 de noviembre de 2026</time>
+          <span class="mx-1">·</span>
+          <span>8 min de lectura</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-on-surface leading-tight mb-4">
+          Permiso por duelo en caso de fallecimiento: cuántos días son y cómo se cuentan
+        </h1>
+        <p class="text-lg text-text-secondary leading-relaxed">
+          Desde el 26 de noviembre de 2026, el permiso retribuido por la muerte de un familiar es más largo y se llama de otra forma: «permiso por duelo en caso de fallecimiento». Son diez días laborables por el cónyuge, la pareja de hecho, los padres o los hijos, y tres por el resto de parientes hasta el segundo grado. Aquí está lo que dice la norma, cómo se cuentan esos días y qué cambia si eres funcionario.
+        </p>
+        <p class="mt-4 text-sm">
+          <a href="/#calculadora" class="inline-flex items-center gap-1.5 text-primary font-semibold hover:underline">
+            <span class="material-symbols-outlined text-[16px]">calculate</span>
+            Calcula los días laborables con los festivos de tu comunidad
+          </a>
+        </p>
+      </header>
+
+      <div class="prose-custom space-y-6 text-on-surface leading-relaxed">
+        <div class="rounded-xl border border-outline-variant p-4 text-sm">
+          <p>
+            <strong>Norma provisional.</strong> El cambio lo introduce el Real Decreto-ley 42/2026, de 24 de noviembre (BOE del 25), en vigor desde el día siguiente a su publicación. Como todo decreto-ley, el Congreso —o su Diputación Permanente— tiene que votar su convalidación o derogación en los treinta días siguientes a su promulgación (artículo 86.2 de la Constitución). A fecha de publicación de este artículo (30 de noviembre de 2026) no consta publicado en el BOE el acuerdo de convalidación.
+          </p>
+        </div>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Qué dice ahora la ley</h2>
+        <p>
+          El artículo 37.3 del Estatuto de los Trabajadores permite ausentarse del trabajo, «previo aviso y justificación» y «con derecho a remuneración», en una serie de supuestos. El Real Decreto-ley 42/2026 ha reescrito la letra b bis), que regula el fallecimiento de familiares:
+        </p>
+        <blockquote class="border-l-4 border-primary pl-4 italic text-text-secondary">
+          «Diez días laborables por duelo en caso de fallecimiento del cónyuge, pareja de hecho o parientes de primer grado de consanguinidad y tres días laborables en caso de parientes de primer grado de afinidad o de segundo grado de consanguinidad o afinidad. Estos tres días laborables se ampliarán en dos más cuando la persona trabajadora necesite hacer un desplazamiento por tal motivo.»
+        </blockquote>
+        <p>
+          Hasta el 25 de noviembre de 2026 la misma letra concedía <strong>dos días</strong> por el fallecimiento del cónyuge, la pareja de hecho o parientes hasta el segundo grado, ampliables en dos más si había que desplazarse. No distinguía entre grados ni decía si los días eran naturales o laborables.
+        </p>
+        <p>
+          El nombre también cambia. El decreto aclara que todas las referencias al «permiso por fallecimiento» en leyes y convenios se entienden hechas al «permiso por duelo en caso de fallecimiento», sin alterar el contenido del derecho.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Días de permiso según el parentesco</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant text-left">
+                <th class="py-2 pr-4">Quién ha fallecido</th>
+                <th class="py-2 pr-4">Parentesco</th>
+                <th class="py-2 pr-4">Días (Estatuto de los Trabajadores)</th>
+                <th class="py-2">Antes del 26/11/2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-outline-variant">
+                <td class="py-2 pr-4">Cónyuge o pareja de hecho</td>
+                <td class="py-2 pr-4">—</td>
+                <td class="py-2 pr-4"><strong>10 días laborables</strong></td>
+                <td class="py-2">2 días (4 con desplazamiento)</td>
+              </tr>
+              <tr class="border-b border-outline-variant">
+                <td class="py-2 pr-4">Padre, madre, hijo o hija</td>
+                <td class="py-2 pr-4">1.<sup>er</sup> grado de consanguinidad</td>
+                <td class="py-2 pr-4"><strong>10 días laborables</strong></td>
+                <td class="py-2">2 días (4 con desplazamiento)</td>
+              </tr>
+              <tr class="border-b border-outline-variant">
+                <td class="py-2 pr-4">Suegro, suegra, hijos del cónyuge, yerno, nuera</td>
+                <td class="py-2 pr-4">1.<sup>er</sup> grado de afinidad</td>
+                <td class="py-2 pr-4"><strong>3 días laborables</strong> (5 con desplazamiento)</td>
+                <td class="py-2">2 días (4 con desplazamiento)</td>
+              </tr>
+              <tr class="border-b border-outline-variant">
+                <td class="py-2 pr-4">Abuelos, nietos, hermanos</td>
+                <td class="py-2 pr-4">2.º grado de consanguinidad</td>
+                <td class="py-2 pr-4"><strong>3 días laborables</strong> (5 con desplazamiento)</td>
+                <td class="py-2">2 días (4 con desplazamiento)</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4">Abuelos y nietos del cónyuge, cuñados</td>
+                <td class="py-2 pr-4">2.º grado de afinidad</td>
+                <td class="py-2 pr-4"><strong>3 días laborables</strong> (5 con desplazamiento)</td>
+                <td class="py-2">2 días (4 con desplazamiento)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-text-secondary">
+          La ampliación por desplazamiento solo aparece en la ley para los tres días: el texto dice «estos tres días laborables se ampliarán en dos más». Para los diez días no prevé ampliación. Tampoco define a partir de qué distancia hay desplazamiento; tu convenio puede concretarlo.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Primer y segundo grado: cómo se cuentan</h2>
+        <p>
+          El Código Civil (artículos 915 a 918) mide el parentesco por generaciones: cada generación es un grado. En línea recta se sube o se baja directamente, así que padres e hijos están en primer grado, y abuelos y nietos en segundo. Entre parientes que no descienden unos de otros se sube hasta el antepasado común y se baja después: por eso los hermanos están en segundo grado y los tíos ya en tercero, fuera del permiso.
+        </p>
+        <p>
+          La <strong>consanguinidad</strong> es el parentesco de sangre. La <strong>afinidad</strong> es el parentesco que nace del matrimonio: con los familiares de tu cónyuge, en el mismo grado que tu cónyuge tiene con ellos, de modo que los suegros están en primer grado y sus hermanos (tus cuñados) en segundo. En la práctica laboral se cuentan también, en el mismo grado, los cónyuges de tus propios familiares: el yerno y la nuera en primer grado, el marido o la mujer de tu hermano en segundo. Ni el Estatuto ni el Código Civil definen los grados de afinidad, así que, si hay duda, mira lo que diga tu convenio.
+        </p>
+        <p>
+          Dos matices que la norma deja abiertos: el permiso por duelo, a diferencia del de hospitalización, no menciona expresamente al «familiar consanguíneo de la pareja de hecho», y la ley no explica qué se entiende por pareja de hecho a estos efectos. Si es tu caso, revisa tu convenio o consulta antes con la empresa.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Cómo se cuentan los días laborables</h2>
+        <p>
+          La ley habla ahora de días <strong>laborables</strong>, no naturales. El preámbulo del decreto explica que así se recoge la jurisprudencia del Tribunal Supremo —sentencias 695/2023, de 3 de octubre, y 1084/2025, de 13 de noviembre—, según la cual los permisos retribuidos se computan «únicamente en días laborables, es decir, sobre días en los que exista obligación de prestar servicios».
+        </p>
+        <p>
+          En la práctica, los días de descanso no consumen permiso. Si trabajas de lunes a viernes, los sábados, los domingos y los festivos de tu calendario no cuentan. Si tu jornada incluye sábados, el sábado sí es laborable para ti. Lo que manda es tu calendario de trabajo, y el convenio o el calendario laboral de la empresa lo concretan.
+        </p>
+        <p>
+          Un ejemplo con el calendario de 2027, para alguien que trabaja de lunes a viernes. El fallecimiento se produce el lunes 4 de enero y la persona empieza el permiso el martes 5. El miércoles 6 es la Epifanía, festivo en todas las comunidades en 2027, y no cuenta. Los diez días laborables van del martes 5 al martes 19 de enero, sin contar fiestas locales. Si fueran tres días, terminarían el viernes 8, o el martes 12 con los dos días de desplazamiento.
+        </p>
+        <p>
+          Para hacer la cuenta con tus fechas y los festivos de tu comunidad, usa la <a href="/#calculadora" class="text-primary hover:underline">calculadora de días laborables</a>. Si tienes dudas con los festivos, el <a href="/calendario-laboral-2027/" class="text-primary hover:underline">calendario laboral 2027</a> recoge los nacionales y autonómicos publicados en el BOE.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Cuatro semanas para empezar</h2>
+        <p>
+          El permiso no tiene por qué empezar al día siguiente del fallecimiento. La ley permite iniciarlo, «a voluntad de la persona trabajadora, en cualquier momento dentro de las cuatro semanas posteriores a la fecha del fallecimiento». El preámbulo lo justifica en que trámites como una autopsia, la entrega o el traslado de los restos, u otras gestiones, a veces llegan días después.
+        </p>
+        <p>
+          Sigue siendo necesario avisar y justificar: el encabezado del artículo 37.3 exige «previo aviso y justificación» para todos los permisos de la lista.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">¿Se puede disfrutar en días sueltos?</h2>
+        <p>
+          Solo si lo prevé la negociación colectiva. El Estatuto dice que el convenio «podrá prever» que el permiso se utilice, a voluntad de la persona trabajadora, «en días discontinuos iniciados dentro del periodo de las cuatro semanas posteriores a la fecha del fallecimiento». Si tu convenio no lo recoge, la ley no te da ese derecho por sí sola y los días se disfrutan seguidos.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Si eres funcionario: días hábiles</h2>
+        <p>
+          El mismo decreto modifica el artículo 48 del Estatuto Básico del Empleado Público (EBEP), con una nueva letra a bis). Los números coinciden con los del Estatuto de los Trabajadores, pero hay tres diferencias:
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Se cuentan en días hábiles</strong>, no laborables. El EBEP no define el término en este artículo. En los plazos administrativos, la Ley 39/2015 (artículo 30.2) excluye de los días hábiles los sábados, los domingos y los festivos, pero cada administración aplica sus propias normas de jornada y permisos: consulta las de la tuya, sobre todo si trabajas a turnos.</li>
+          <li><strong>La ampliación depende de la localidad</strong>, no del desplazamiento: tres días hábiles si el fallecimiento se produce en la misma localidad y cinco si es en otra.</li>
+          <li><strong>Los días sueltos no dependen del convenio</strong>: el EBEP permite disfrutar el permiso de forma discontinua «siempre que las necesidades del servicio lo permitan», empezando dentro de las cuatro semanas posteriores al fallecimiento.</li>
+        </ul>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant text-left">
+                <th class="py-2 pr-4">Fallecimiento de</th>
+                <th class="py-2 pr-4">Funcionarios (EBEP, art. 48 a bis)</th>
+                <th class="py-2">Antes del 26/11/2026</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-outline-variant">
+                <td class="py-2 pr-4">Cónyuge, pareja de hecho, padres o hijos</td>
+                <td class="py-2 pr-4"><strong>10 días hábiles</strong></td>
+                <td class="py-2">3 días hábiles (5 en distinta localidad)</td>
+              </tr>
+              <tr class="border-b border-outline-variant">
+                <td class="py-2 pr-4">Suegros y demás familiares de 1.<sup>er</sup> grado de afinidad</td>
+                <td class="py-2 pr-4"><strong>3 días hábiles</strong> (5 en distinta localidad)</td>
+                <td class="py-2">3 días hábiles (5 en distinta localidad)</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4">Familiares de 2.º grado (consanguinidad o afinidad)</td>
+                <td class="py-2 pr-4"><strong>3 días hábiles</strong> (5 en distinta localidad)</td>
+                <td class="py-2">2 días hábiles (4 en distinta localidad)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          El personal estatutario de los servicios de salud sigue el régimen de permisos de los funcionarios (artículo 61.2 del Estatuto Marco, en la redacción que le da el mismo decreto). El personal laboral de las administraciones se rige por el EBEP y por la legislación laboral (artículo 51 del EBEP), es decir, por el Estatuto de los Trabajadores y su convenio.
+        </p>
+        <p>
+          Si quieres repasar la diferencia entre unos y otros días, la explicamos en <a href="/dias-habiles/" class="text-primary hover:underline">qué son los días hábiles y en qué se diferencian de los laborables</a>.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Otros permisos que cambia el mismo decreto</h2>
+        <p>
+          El Real Decreto-ley 42/2026 incluye otras medidas que conviene no confundir con el duelo:
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Un día por acompañar en la prestación de ayuda para morir</strong>, el día en que se realice, cuando la persona que la recibe te haya designado para acompañarla (artículo 37.3.i del Estatuto de los Trabajadores y artículo 48.n del EBEP).</li>
+          <li><strong>Permiso por nacimiento y cuidado de menor</strong>, también por adopción, guarda o acogimiento: pasa de 19 a 20 semanas por progenitor, y de 32 a 34 en familias monoparentales. Se aplica a los nacimientos y demás supuestos producidos desde el 26 de noviembre de 2026, pero la semana o semanas añadidas solo pueden solicitarse a partir del 1 de marzo de 2027.</li>
+          <li><strong>Hospitalización, accidente o enfermedad grave de un familiar</strong>: sigue siendo un permiso distinto, de cinco días. Lo explicamos en <a href="/permiso-hospitalizacion-familiar/" class="text-primary hover:underline">permiso por hospitalización de familiar</a>.</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Preguntas frecuentes</h2>
+        <div class="space-y-5">
+          <div>
+            <h3 class="font-bold text-on-surface">¿Los días de duelo se cobran?</h3>
+            <p class="text-text-secondary">Sí. El artículo 37.3 del Estatuto de los Trabajadores los reconoce como ausencias «con derecho a remuneración».</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-on-surface">Si tengo que viajar por la muerte de mi padre, ¿son doce días?</h3>
+            <p class="text-text-secondary">La ley solo prevé los dos días adicionales por desplazamiento para el permiso de tres días. Para los diez días no dice nada; tu convenio puede mejorarlo.</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-on-surface">¿Puedo empezar el permiso una semana después del entierro?</h3>
+            <p class="text-text-secondary">Sí, siempre que lo inicies dentro de las cuatro semanas posteriores a la fecha del fallecimiento, avisando y justificándolo.</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-on-surface">¿Qué pasa si el fallecimiento fue antes del 26 de noviembre de 2026?</h3>
+            <p class="text-text-secondary">El decreto no incluye una regla transitoria para el permiso por duelo; solo la tiene para el de nacimiento. No dice qué ocurre con un permiso que estaba en curso ese día.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-12 pt-8 border-t border-outline-variant">
+        <p class="text-sm text-text-secondary">
+          Última actualización: 30 de noviembre de 2026. Fuentes: Real Decreto-ley 42/2026, de 24 de noviembre (BOE-A-2026-24700): artículo primero, apartado dos (art. 37.3 del Estatuto de los Trabajadores), artículo segundo, apartado uno (art. 48 del EBEP), disposición adicional única, disposición transitoria única y disposición final primera; texto refundido del Estatuto de los Trabajadores (BOE-A-2015-11430); texto refundido del EBEP (BOE-A-2015-11719); Código Civil, artículos 915 a 918; Ley 39/2015, artículo 30.2; Constitución, artículo 86.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-semibold rounded-full">Permiso por duelo</span>
+          <span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-semibold rounded-full">Art. 37.3.b bis) ET</span>
+          <span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-semibold rounded-full">RDL 42/2026</span>
+        </div>
+      </footer>
+    </article>
+
+    <section class="mt-12 bg-surface-secondary rounded-2xl p-6">
+      <h2 class="text-lg font-bold text-on-surface mb-2">Calcula hasta qué día llega el permiso</h2>
+      <p class="text-sm text-text-secondary mb-4">Elige el día en que empiezas y mira dónde terminan los diez o los tres días laborables con los festivos de tu comunidad.</p>
+      <a href="/#calculadora" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-[16px]">calculate</span>
+        Ir a la calculadora
+      </a>
+    </section>
+  </main>
+</Layout>
