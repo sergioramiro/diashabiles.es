@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import d27 from '../data/festivos-2027.json';
+import { urlComunidad } from '../lib/rutas';
 
 const title = "Festivos perdidos 2027: 1 de mayo cae en sábado, ¿pierdo un festivo?";
 const description = "En 2027 se pierden dos festivos nacionales porque caen en sábado: el 1 de mayo y el 25 de diciembre. No se recorren. Qué pierde cada comunidad y por qué.";
@@ -226,7 +227,7 @@ const mayo = [
                 {filas.map(f => (
                   <tr class="border-b border-outline-variant">
                     <td class="py-2">
-                      <a href={`/comunidad/${f.id}/`} class="text-primary hover:underline font-semibold">{f.nombre}</a>
+                      <a href={urlComunidad(f.id)} class="text-primary hover:underline font-semibold">{f.nombre}</a>
                     </td>
                     <td class="py-2 text-text-secondary">{f.sabados.join('; ')}</td>
                     <td class="py-2 text-text-secondary">{f.pendientes.length ? f.pendientes.join('; ') : '—'}</td>

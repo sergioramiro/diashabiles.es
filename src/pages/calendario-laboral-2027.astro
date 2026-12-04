@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import d27 from '../data/festivos-2027.json';
+import { urlComunidad } from '../lib/rutas';
 
 const title = "Festivos 2027 del BOE: calendario por comunidad y puentes";
 const description = "Los festivos de 2027 en España según el BOE: las 9 fiestas comunes, las de cada comunidad con su día de la semana, los puentes y los que caen en sábado.";
@@ -269,13 +270,7 @@ const puentes = Object.entries((d27 as any).comunidades)
               {filas.map(f => (
                 <tr class="border-b border-outline-variant">
                   <td class="py-2">
-                    <a href={`/comunidad/${f.id}/`} class="text-primary hover:underline font-semibold">{f.nombre}</a>
-                    {f.id === 'madrid' && (
-                      <>
-                        {' · '}
-                        <a href="/calendario-laboral-madrid-2027/" class="text-primary hover:underline">Festivos Madrid 2027</a>
-                      </>
-                    )}
+                    <a href={urlComunidad(f.id)} class="text-primary hover:underline font-semibold">{f.nombre}</a>
                   </td>
                   <td class="py-2 text-right">{f.total}</td>
                   <td class="py-2 text-right">{f.efectivos}</td>
@@ -289,7 +284,7 @@ const puentes = Object.entries((d27 as any).comunidades)
         </div>
 
         <p>
-          El detalle de cada comunidad (con el calendario mes a mes) está en las páginas de cada territorio, por ejemplo <a href="/comunidad/madrid/" class="text-primary hover:underline">Madrid</a>, <a href="/comunidad/cataluna/" class="text-primary hover:underline">Cataluña</a>, <a href="/comunidad/andalucia/" class="text-primary hover:underline">Andalucía</a>, <a href="/comunidad/valencia/" class="text-primary hover:underline">Comunitat Valenciana</a> o <a href="/comunidad/pais_vasco/" class="text-primary hover:underline">País Vasco</a>.
+          El detalle de cada comunidad (con el calendario mes a mes) está en las páginas de cada territorio, por ejemplo <a href="/calendario-laboral-madrid-2027/" class="text-primary hover:underline">Madrid</a>, <a href="/comunidad/cataluna/" class="text-primary hover:underline">Cataluña</a>, <a href="/comunidad/andalucia/" class="text-primary hover:underline">Andalucía</a>, <a href="/comunidad/valencia/" class="text-primary hover:underline">Comunitat Valenciana</a> o <a href="/comunidad/pais_vasco/" class="text-primary hover:underline">País Vasco</a>.
         </p>
 
         <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Puentes de 2027: dónde salen cuatro días seguidos</h2>
@@ -313,7 +308,7 @@ const puentes = Object.entries((d27 as any).comunidades)
               {puentes.map((p: any) => (
                 <tr class="border-b border-outline-variant">
                   <td class="py-2 align-top">
-                    <a href={`/comunidad/${p.id}/`} class="text-primary hover:underline font-semibold">{p.nombre}</a>
+                    <a href={urlComunidad(p.id)} class="text-primary hover:underline font-semibold">{p.nombre}</a>
                   </td>
                   <td class="py-2 align-top text-text-secondary text-xs">{p.libres.length ? p.libres.join(' · ') : '—'}</td>
                   <td class="py-2 align-top text-text-secondary text-xs">{p.conDia.length ? p.conDia.join(' · ') : '—'}</td>

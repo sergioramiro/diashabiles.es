@@ -1,13 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CalendarioAnual from '../components/CalendarioAnual.astro';
 import d27 from '../data/festivos-2027.json';
 import { calcularDias } from '../lib/calculadora';
 
-const title = 'Calendario laboral Madrid 2027: festivos oficiales, locales y puentes';
-const description = 'Los 12 festivos de la Comunidad de Madrid en 2027 según el Decreto 82/2026 y el BOE, con su día de la semana, las fiestas locales de Madrid capital y los puentes del año.';
+const title = 'Calendario laboral Madrid 2027: festivos, locales y puentes';
+const h1 = 'Calendario laboral de Madrid 2027: festivos, fiestas locales y puentes';
 
 const DN = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const NOMBRES_MES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
 function fecha(f: string) {
   const [y, m, d] = f.split('-').map(Number);
@@ -22,19 +24,76 @@ function dia(f: string) {
 }
 
 const madrid = ((d27 as any).comunidades.madrid.festivos as { fecha: string; nombre: string; nota?: string }[]);
-const filas = madrid.map(f => ({ etiqueta: etiqueta(f.fecha), dia: dia(f.fecha), nombre: f.nombre, nota: f.nota || '' }));
+
+// Nombres y notas del texto publicado. El JSON no se reescribe (salvo la fuente):
+// otras páginas y la calculadora leen `nombre` y `nota`.
+const NOMBRE_VISIBLE: Record<string, string> = {
+  '2027-08-16': 'Traslado de la Asunción de la Virgen',
+  '2027-12-06': 'Día de la Constitución Española',
+};
+const NOTA_VISIBLE: Record<string, string> = {
+  '2027-03-19': 'Festivo autonómico',
+  '2027-05-01': 'Cae en sábado: no se traslada',
+  '2027-08-16': 'Traslado de la Asunción (domingo 15)',
+  '2027-12-25': 'Cae en sábado: no se traslada',
+};
+
+const filas = madrid.map(f => ({
+  etiqueta: etiqueta(f.fecha),
+  dia: dia(f.fecha),
+  nombre: NOMBRE_VISIBLE[f.fecha] ?? f.nombre,
+  nota: NOTA_VISIBLE[f.fecha] ?? f.nota ?? '',
+}));
 
 const res = calcularDias('2027-01-01', '2027-12-31', 'madrid');
+const description = `Los 12 festivos de Madrid en 2027 según el BOCM y el BOE, con su día de la semana, las fiestas locales de la capital, los puentes y los ${res.diasLaborables} días laborables.`;
+
+const laborablesPorMes = NOMBRES_MES.map((nombre, i) => {
+  const mes = i + 1;
+  const ultimo = new Date(2027, mes, 0).getDate();
+  const ini = `2027-${String(mes).padStart(2, '0')}-01`;
+  const fin = `2027-${String(mes).padStart(2, '0')}-${String(ultimo).padStart(2, '0')}`;
+  const n = calcularDias(ini, fin, 'madrid').diasLaborables;
+  const cifra = mes === 11 ? `${n} (20 en Madrid capital si se confirma la Almudena)` : String(n);
+  return { nombre, cifra };
+});
+
+// Fecha del ticket (4/12/2026), la misma del «A 4 de diciembre de 2026» del texto.
+const fechaPublicacion = '2026-10-13';
+const fechaActualizacion = '2026-12-04';
+
+const faqs = [
+  {
+    q: '¿El lunes 3 de mayo de 2027 es festivo en Madrid?',
+    a: 'No. El 2 de mayo, fiesta de la Comunidad de Madrid, cae en domingo en 2027 y el Decreto 82/2026 no lo traslada. El lunes 3 de mayo es laborable.',
+  },
+  {
+    q: '¿El 16 de agosto de 2027 es festivo en Madrid?',
+    a: 'Sí. La Asunción, el 15 de agosto, cae en domingo y el decreto traslada el descanso al lunes 16 de agosto en toda la Comunidad de Madrid.',
+  },
+  {
+    q: '¿Cuántos días laborables tiene 2027 en Madrid?',
+    a: `${res.diasLaborables} días laborables en la Comunidad de Madrid, contando de lunes a viernes sin festivos. En Madrid capital serán ${res.diasLaborables - 1} si el BOCM confirma la Almudena (martes 9 de noviembre) como fiesta local.`,
+  },
+  {
+    q: '¿Cuáles son las fiestas locales de Madrid capital en 2027?',
+    a: 'El Ayuntamiento ha propuesto San Isidro (sábado 15 de mayo) y La Almudena (martes 9 de noviembre). A 4 de diciembre de 2026 todavía no se han publicado en el BOCM, que es el boletín que las hace oficiales.',
+  },
+  {
+    q: '¿Qué festivos de 2027 caen en sábado en Madrid?',
+    a: 'Dos de los autonómicos: el 1 de mayo (Fiesta del Trabajo) y el 25 de diciembre (Navidad). No se trasladan. Si se confirma, San Isidro (15 de mayo) también cae en sábado.',
+  },
+];
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Calendario laboral de Madrid 2027 aprobado: los 12 festivos',
-    description: 'El calendario laboral de Madrid 2027 aprobado el 30 de septiembre de 2026: doce festivos autonómicos, San José el viernes 19 de marzo y la Asunción trasladada al lunes 16 de agosto.',
-    author: { '@type': 'Person', name: 'Carlos Méndez' },
-    datePublished: '2026-10-05',
-    dateModified: '2026-11-20',
+    headline: h1,
+    description,
+    author: { '@type': 'Organization', name: 'Equipo de diashabiles.es' },
+    datePublished: fechaPublicacion,
+    dateModified: fechaActualizacion,
     publisher: {
       '@type': 'Organization',
       name: 'diashabiles.es',
@@ -51,62 +110,18 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://diashabiles.es/' },
-      { '@type': 'ListItem', position: 2, name: 'Festivos Madrid 2027', item: 'https://diashabiles.es/calendario-laboral-madrid-2027/' }
+      { '@type': 'ListItem', position: 2, name: 'Calendario laboral 2027', item: 'https://diashabiles.es/calendario-laboral-2027/' },
+      { '@type': 'ListItem', position: 3, name: 'Madrid 2027', item: 'https://diashabiles.es/calendario-laboral-madrid-2027/' }
     ]
   },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: '¿Cuándo se aprobó el calendario laboral de Madrid para 2027?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'El Consejo de Gobierno de la Comunidad de Madrid lo aprobó el 30 de septiembre de 2026 y se publicó en el BOCM del 1 de octubre de 2026. Son 12 festivos de ámbito autonómico, a los que cada municipio suma otros 2.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: '¿El 2 de mayo de 2027 es festivo en Madrid?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'No es un día no laborable en 2027. Sigue siendo la fiesta de la Comunidad de Madrid, pero cae en domingo y el decreto no lo incluye en el calendario: no se traslada al lunes 3 de mayo.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: '¿Qué festivos estrenó Madrid en 2027?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Dos: San José, el viernes 19 de marzo, que devuelve un puente a principios de primavera; y el lunes 16 de agosto, que es el descanso por la Asunción del domingo 15.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: '¿Cuántos días laborables hay en Madrid en 2027?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `Entre el 1 de enero y el 31 de diciembre de 2027 hay ${res.diasLaborables} días laborables en la Comunidad de Madrid (lunes a viernes no festivos) y los mismos ${res.diasHabiles} días hábiles para plazos administrativos.`
-        }
-      },
-      {
-        '@type': 'Question',
-        name: '¿Qué días son festivos locales en Madrid capital en 2027?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'El sábado 15 de mayo (San Isidro) y el martes 9 de noviembre (La Almudena), según el Ayuntamiento de Madrid.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: '¿Hay calendario de Madrid 2027 para imprimir?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Sí: en el calendario 2027 para imprimir, eligiendo Comunidad de Madrid, salen los doce meses en A4 con los festivos marcados, también en PDF desde el navegador.'
-        }
-      }
-    ]
+    mainEntity: faqs.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
   }
 ];
 ---
@@ -122,42 +137,41 @@ const jsonLd = [
     <nav class="mb-8 text-sm text-text-secondary">
       <a href="/" class="hover:text-primary transition-colors">Inicio</a>
       <span class="mx-2">·</span>
-      <a href="/calendario-laboral-2027/" class="hover:text-primary transition-colors">Calendario 2027</a>
+      <a href="/calendario-laboral-2027/" class="hover:text-primary transition-colors">Calendario laboral 2027</a>
       <span class="mx-2">·</span>
-      <span class="text-on-surface">Festivos Madrid 2027</span>
+      <span class="text-on-surface">Madrid 2027</span>
     </nav>
 
     <article>
       <header class="mb-10">
-        <div class="flex items-center gap-2 mb-3 text-sm text-text-secondary">
+        <div class="flex flex-wrap items-center gap-2 mb-3 text-sm text-text-secondary">
           <span class="material-symbols-outlined text-[16px]">calendar_today</span>
-          <time datetime="2026-10-13">13 de octubre de 2026</time>
-          <span class="mx-1">·</span>
-          <span>Actualizado el <time datetime="2026-11-20">20 de noviembre de 2026</time></span>
-          <span class="mx-1">·</span>
-          <span>5 min de lectura</span>
+          <span>Publicado el <time datetime={fechaPublicacion}>13 de octubre de 2026</time></span>
+          <span>·</span>
+          <span>Actualizado el <time datetime={fechaActualizacion}>4 de diciembre de 2026</time></span>
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-on-surface leading-tight mb-4">
-          Calendario laboral de Madrid 2027 aprobado: los 12 festivos
+          {h1}
         </h1>
         <p class="text-lg text-text-secondary leading-relaxed">
-          San José vuelve en viernes, la Asunción se disfruta el lunes 16 de agosto y el 2 de mayo no se traslada. Estos son los doce días no laborables que la Comunidad de Madrid ha fijado para 2027.
+          La Comunidad de Madrid tiene 12 festivos en 2027 y cada municipio suma otros dos. Diez de los doce caen entre semana; el 1 de mayo y el 25 de diciembre caen en sábado. Aquí tienes la lista oficial con su día de la semana, las fiestas locales de Madrid capital, los puentes del año y los días laborables mes a mes.
         </p>
       </header>
 
       <div class="prose-custom space-y-6 text-on-surface leading-relaxed">
-        <p>
-          <strong>En resumen.</strong> La Comunidad de Madrid tiene 12 festivos en 2027 (Decreto 82/2026, de 30 de septiembre, recogido en el BOE del 13 de octubre de 2026). Diez caen entre semana y dos en sábado (1 de mayo y 25 de diciembre). En Madrid capital se suman San Isidro, el sábado 15 de mayo, y La Almudena, el martes 9 de noviembre. El 2 de mayo cae en domingo y no se traslada.
-        </p>
-        <p>
-          El Consejo de Gobierno de la Comunidad de Madrid aprobó el <strong>30 de septiembre de 2026</strong> el decreto del calendario laboral de 2027, y salió publicado en el <strong>BOCM del 1 de octubre</strong>. El resultado son <strong>doce festivos de ámbito autonómico</strong> más los dos que cada municipio añade a su manera, esos catorce días de descanso que marca el Estatuto de los Trabajadores.
-        </p>
-        <p>
-          El año se juega en dos fechas: <strong>San José se recupera como festivo</strong> y cae en viernes, y <strong>la Asunción del 15 de agosto se traslada al lunes 16</strong> porque ese día toca domingo. En la dirección contraria, el <strong>2 de mayo desaparece del calendario</strong>: la fiesta de la Comunidad sigue existiendo, pero en 2027 cae en domingo y no se mueve.
-        </p>
+        <div class="bg-surface-card rounded-2xl p-6 border border-border-subtle">
+          <p class="font-bold text-on-surface mb-3">En resumen</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>12 festivos autonómicos</strong>, fijados por el Decreto 82/2026 (BOCM de 1 de octubre de 2026) y recogidos en el BOE del 13 de octubre de 2026.</li>
+            <li><strong>San José, viernes 19 de marzo</strong>, y <strong>lunes 16 de agosto</strong> por la Asunción, que cae en domingo.</li>
+            <li><strong>El 2 de mayo cae en domingo y no se traslada:</strong> el lunes 3 de mayo es laborable.</li>
+            <li><strong>{res.diasLaborables} días laborables</strong> en la Comunidad de Madrid (lunes a viernes no festivos).</li>
+            <li><strong>Madrid capital:</strong> el Ayuntamiento ha fijado San Isidro (sábado 15 de mayo) y La Almudena (martes 9 de noviembre). <strong>Están pendientes de publicarse en el BOCM.</strong></li>
+          </ul>
+        </div>
 
         <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Los 12 festivos de Madrid en 2027</h2>
-        <p>Así quedan, con el día de la semana en el que toca cada uno:</p>
+        <p>Así quedan, con el día de la semana en que cae cada uno. Es la lista del anexo del Decreto 82/2026:</p>
 
         <div class="overflow-x-auto my-8">
           <table class="w-full text-sm">
@@ -166,7 +180,7 @@ const jsonLd = [
                 <th class="text-left py-2 font-semibold">Fecha</th>
                 <th class="text-left py-2 font-semibold">Día</th>
                 <th class="text-left py-2 font-semibold">Festivo</th>
-                <th class="text-left py-2 font-semibold">Observaciones</th>
+                <th class="text-left py-2 font-semibold">Nota</th>
               </tr>
             </thead>
             <tbody>
@@ -183,123 +197,147 @@ const jsonLd = [
         </div>
 
         <p>
-          Diez de los doce caen entre semana y se disfrutan completos. Dos caen en sábado (el 1 de mayo y el 25 de diciembre) y, como los sábados no admiten traslado, se pierden. El del 16 de agosto es el lunes que compensa el domingo 15.
-        </p>
-        <p>
-          En la ficha de <a href="/comunidad/madrid/" class="text-primary hover:underline">festivos de Madrid</a> verás trece fechas en lugar de doce: se añade el domingo 15 de agosto, festivo nacional que sigue siéndolo y que ya venía en el calendario del año.
+          Diez de los doce caen entre semana y se descansan. El 1 de mayo y el 25 de diciembre caen en sábado y no se trasladan a otro día: quien trabaja de lunes a viernes no gana descanso con ellos. Puedes ver todos los casos en <a href="/festivos-perdidos-2027/" class="text-primary hover:underline">festivos que se pierden en sábado</a>.
         </p>
 
-        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Las tres novedades frente a 2026</h2>
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Las tres fechas que más se consultan</h2>
         <p>
-          <strong>San José, el viernes 19 de marzo.</strong> Madrid recupera esta festividad, hasta hace dos años ausente del calendario autonómico, y elige una caída imposible de mejorar: viernes, una semana antes de Semana Santa. Es el puente más cómodo de la primera mitad del año.
+          <strong>San José, viernes 19 de marzo.</strong> Es festivo en la Comunidad de Madrid y, al caer en viernes, da un fin de semana largo una semana antes de Semana Santa.
         </p>
         <p>
-          <strong>Asunción, del domingo 15 al lunes 16 de agosto.</strong> El artículo 45.3 del Real Decreto 2001/1983 permite trasladar al lunes siguiente el descanso de los festivos nacionales que caen en domingo, y Madrid así lo ha hecho. Quien trabaje el lunes 16 no tiene derecho a nada: es festivo; el domingo 15 lo era ya por ser domingo.
+          <strong>Lunes 16 de agosto.</strong> El 15 de agosto, la Asunción, cae en domingo. El decreto madrileño traslada el descanso al lunes 16, que es festivo en toda la Comunidad.
         </p>
         <p>
-          <strong>El 2 de mayo no aparece.</strong> Es la duda de todos los años. La fiesta de la Comunidad de Madrid está blindada por la Ley 8/1984, pero eso no la salva de su calendario: cae en domingo, el decreto solo lista días no laborables y, al no figurar, no hay nada que trasladar. El lunes 3 de mayo de 2027 es un día de trabajo normal.
+          <strong>El 2 de mayo no está en el calendario de 2027.</strong> El 2 de mayo es la fiesta de la Comunidad de Madrid por la Ley 8/1984, que el propio decreto cita. En 2027 cae en domingo y el anexo no lo incluye ni lo traslada, así que <strong>el lunes 3 de mayo es un día laborable normal</strong>.
         </p>
-
-        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Puentes y fines de semana largos</h2>
-        <p>Con el calendario encima, 2027 da seis fines de semana largos sin tocar vacaciones:</p>
-        <ul class="list-disc pl-6 space-y-2">
-          <li><strong>1 al 3 de enero:</strong> Año Nuevo en viernes.</li>
-          <li><strong>19 al 21 de marzo:</strong> San José en viernes.</li>
-          <li><strong>25 al 28 de marzo:</strong> Jueves y Viernes Santo, cuatro días seguidos.</li>
-          <li><strong>15 al 17 de agosto:</strong> Asunción en domingo con el lunes 16 festivo.</li>
-          <li><strong>31 de octubre al 1 de noviembre:</strong> Todos los Santos en lunes.</li>
-          <li><strong>6 de diciembre en lunes:</strong> otro fin de semana largo, ya en diciembre.</li>
-        </ul>
-        <p>
-          El 12 de octubre, en martes, no regala puente: habría que pedir el lunes 11 para encadenarlo con el puente de la Constitución, que en 2027 sí es un lunes.
-        </p>
-
-        <div class="bg-surface-card rounded-2xl p-6 my-8 border border-border-subtle">
-          <h2 class="text-xl font-bold text-on-surface mb-2 flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary">calculate</span>
-            Días laborables en Madrid en 2027
-          </h2>
-          <p class="text-sm text-text-secondary mb-4">
-            {res.diasLaborables} días laborables entre el 1 de enero y el 31 de diciembre de 2027, y los mismos {res.diasHabiles} días hábiles para plazos administrativos: el artículo 30.2 de la Ley 39/2015 excluye sábados, domingos y festivos, así que las dos cifras coinciden.
-          </p>
-          <a href="/#comunidad=madrid" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity">
-            <span class="material-symbols-outlined text-[16px]">calculate</span>
-            Calcular con fechas concretas
-          </a>
-        </div>
 
         <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Fiestas locales de Madrid capital en 2027</h2>
         <p>
-          El Ayuntamiento de Madrid ha fijado sus dos fiestas locales para 2027: <strong>San Isidro Labrador, el sábado 15 de mayo</strong>, y <strong>Nuestra Señora de La Almudena, el martes 9 de noviembre</strong>. San Isidro cae en sábado, así que para quien trabaja de lunes a viernes no añade descanso. La Almudena sí: es un martes, y el lunes 8 queda como día puente.
+          <strong>Aún no están publicadas en el BOCM.</strong> Las fiestas locales las propone el pleno de cada ayuntamiento y la Comunidad las publica después en el Boletín Oficial de la Comunidad de Madrid. A 4 de diciembre de 2026, el BOCM todavía no ha publicado la relación de 2027.
         </p>
         <p>
-          Estas dos fechas valen solo para el municipio de Madrid. Cada uno de los demás municipios de la Comunidad fija las suyas: si trabajas fuera de la capital, consulta las fiestas de tu ayuntamiento. La <a href="/comunidad/madrid/" class="text-primary hover:underline">calculadora de días laborables en Madrid 2027</a> incluye los 12 festivos autonómicos; las fiestas locales hay que restarlas aparte.
-        </p>
-        <p>
-          <em>Fuente: <a href="https://www.madrid.es/portales/munimadrid/es/Calendario-oficial-laboral-y-de-dias-inhabiles-y-festivos-2027-para-Madrid/?vgnextchannel=a68fed8a96b06010VgnVCM100000dc0ca8c0RCRD&vgnextfmt=default&vgnextoid=f67c646ba5011a10VgnVCM100000891ecb1aRCRD" class="text-primary hover:underline" target="_blank" rel="noopener">Ayuntamiento de Madrid, "Calendario oficial laboral y de días inhábiles y festivos 2027 para Madrid"</a>.</em>
+          Lo que sí está aprobado es la propuesta del Ayuntamiento. El Pleno del 29 de septiembre de 2026 acordó «fijar como fiestas locales, para su inclusión en el calendario laboral del año 2027, el 15 de mayo, sábado, San Isidro Labrador, y el 9 de noviembre, martes, Nuestra Señora de La Almudena». Son las mismas fechas que publica el Ayuntamiento en su portal de datos abiertos.
         </p>
 
-        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">¿Y si necesito el calendario de otra comunidad?</h2>
+        <div class="overflow-x-auto my-8">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b-2 border-outline-variant">
+                <th class="text-left py-2 font-semibold">Fecha</th>
+                <th class="text-left py-2 font-semibold">Día</th>
+                <th class="text-left py-2 font-semibold">Fiesta local (pendiente del BOCM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-outline-variant">
+                <td class="py-2 font-semibold">15 de mayo</td>
+                <td class="py-2">sábado</td>
+                <td class="py-2">San Isidro Labrador</td>
+              </tr>
+              <tr class="border-b border-outline-variant">
+                <td class="py-2 font-semibold">9 de noviembre</td>
+                <td class="py-2">martes</td>
+                <td class="py-2">Nuestra Señora de La Almudena</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <p>
-          Las comunidades remiten sus listas al Ministerio de Trabajo (art. 45.4 del RD 2001/1983) y la Dirección General de Trabajo las publica en el BOE: la resolución con los festivos de 2027 apareció el 13 de octubre de 2026 (BOE-A-2026-21254) y confirma este calendario de Madrid; la del ejercicio 2026 fue BOE-A-2025-21667, del 28 de octubre de 2025.
+          Si el BOCM las confirma, San Isidro no añade descanso a quien trabaja de lunes a viernes, porque cae en sábado. La Almudena, en martes, sí añade un día de descanso, y el lunes 8 queda como día puente. Actualizaremos esta página cuando salga el BOCM.
         </p>
         <p>
-          Aquí tienes el resto: los <a href="/calendario-laboral-2027/" class="text-primary hover:underline">festivos 2027 del resto de España</a>, los <a href="/festivos-perdidos-2027/" class="text-primary hover:underline">festivos que se pierden en sábado</a> y el <a href="/dias-habiles/" class="text-primary hover:underline">funcionamiento de los días hábiles</a>.
+          Estas dos fechas valen solo para el municipio de Madrid. Cada uno de los otros municipios de la Comunidad tiene las suyas. Cómo se fijan y dónde consultarlas: <a href="/festivos-locales-espana/" class="text-primary hover:underline">festivos locales en España</a>.
+        </p>
+        <p>
+          <em>Fuentes municipales: <a href="https://transparencia.madrid.es/UnidadesDescentralizadas/UDCPleno/Actividad/Pleno/2026/2026-09-29/AC_PO_29_09_26.pdf" class="text-primary hover:underline" target="_blank" rel="noopener">Acuerdo del Pleno del Ayuntamiento de Madrid de 29 de septiembre de 2026, punto 21</a> y <a href="https://datos.madrid.es/dataset/300082-0-calendario_laboral/resource/300082-7-calendario_laboral/download/festivos_2027.csv" class="text-primary hover:underline" target="_blank" rel="noopener">datos.madrid.es, «Calendario laboral», fichero festivos_2027.csv</a>.</em>
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Puentes de 2027 en Madrid</h2>
+        <p>Calculados con los 12 festivos autonómicos. Los que dependen de una fiesta local de la capital van marcados.</p>
+        <p><strong>Fines de semana largos sin gastar vacaciones</strong></p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Viernes 1 a domingo 3 de enero</strong> (3 días): Año Nuevo.</li>
+          <li><strong>Viernes 19 a domingo 21 de marzo</strong> (3 días): San José.</li>
+          <li><strong>Jueves 25 a domingo 28 de marzo</strong> (4 días): Semana Santa.</li>
+          <li><strong>Sábado 14 a lunes 16 de agosto</strong> (3 días): traslado de la Asunción.</li>
+          <li><strong>Sábado 30 de octubre a lunes 1 de noviembre</strong> (3 días): Todos los Santos.</li>
+          <li><strong>Sábado 4 a lunes 6 de diciembre</strong> (3 días): Día de la Constitución.</li>
+        </ul>
+        <p><strong>Puentes cogiendo días de vacaciones</strong></p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Martes 7 de diciembre (1 día):</strong> del sábado 4 al miércoles 8, 5 días seguidos. Es el mejor puente del año. Con el jueves 9 y el viernes 10 (3 días de vacaciones en total) se llega a 9 días, del 4 al 12 de diciembre.</li>
+          <li><strong>Lunes 11 de octubre (1 día):</strong> del sábado 9 al martes 12, 4 días.</li>
+          <li><strong>Del lunes 22 al miércoles 24 de marzo (3 días):</strong> del viernes 19 al domingo 28, 10 días seguidos, porque se unen San José y Semana Santa.</li>
+          <li><strong>Lunes 4 y martes 5 de enero (2 días):</strong> del viernes 1 al miércoles 6, 6 días.</li>
+          <li><strong>Solo Madrid capital, si el BOCM confirma la Almudena:</strong> lunes 8 de noviembre (1 día), del sábado 6 al martes 9, 4 días.</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Días laborables en Madrid en 2027</h2>
+        <p>
+          En 2027 hay <strong>{res.diasLaborables} días laborables</strong> en la Comunidad de Madrid, contando de lunes a viernes sin festivos, y son también {res.diasHabiles} días hábiles para los plazos administrativos. El artículo 30.2 de la Ley 39/2015 excluye sábados, domingos y festivos, así que las dos cifras coinciden. En Madrid capital, si el BOCM confirma la Almudena, serán uno menos. Qué cuenta como día hábil y qué no: <a href="/dias-habiles/" class="text-primary hover:underline">días hábiles</a>.
+        </p>
+
+        <div class="overflow-x-auto my-8">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b-2 border-outline-variant">
+                <th class="text-left py-2 font-semibold">Mes</th>
+                <th class="text-left py-2 font-semibold">Laborables</th>
+              </tr>
+            </thead>
+            <tbody>
+              {laborablesPorMes.map(m => (
+                <tr class="border-b border-outline-variant">
+                  <td class="py-2">{m.nombre}</td>
+                  <td class="py-2">{m.cifra}</td>
+                </tr>
+              ))}
+              <tr>
+                <td class="py-2 font-bold">Total</td>
+                <td class="py-2 font-bold">{res.diasLaborables}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <a href="/#comunidad=madrid" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-[16px]">calculate</span>
+            Calcular días laborables entre dos fechas en Madrid
+          </a>
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Calendario 2027 de Madrid mes a mes</h2>
+        <CalendarioAnual comunidad="madrid" year={2027} />
+        <p>
+          ¿Lo quieres en papel? <a href="/calendario-2027-para-imprimir/" class="text-primary hover:underline">Calendario 2027 para imprimir</a>, eligiendo Comunidad de Madrid.
         </p>
 
         <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Días inhábiles en Madrid en 2027 (para plazos)</h2>
         <p>
-          Para contar plazos ante la Administración General del Estado manda otro calendario, el de días inhábiles, publicado en el BOE el 14 de noviembre de 2026 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23826" class="text-primary hover:underline" target="_blank" rel="noopener">BOE-A-2026-23826</a>). En la Comunidad de Madrid son inhábiles todos los sábados y domingos, los festivos nacionales que caen entre semana y, además, el 19 de marzo, el 25 de marzo y el 16 de agosto. Cómo se cuentan los plazos, con ejemplos, está en <a href="/dias-inhabiles-2027/" class="text-primary hover:underline">días inhábiles 2027</a>.
+          Para contar plazos ante la Administración General del Estado se usa el calendario de días inhábiles, publicado en el BOE del 14 de noviembre de 2026 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23826" class="text-primary hover:underline" target="_blank" rel="noopener">BOE-A-2026-23826</a>). En la Comunidad de Madrid son inhábiles todos los sábados y domingos, los festivos nacionales que caen entre semana y, además, el 19 de marzo, el 25 de marzo y el 16 de agosto. Cómo se cuentan los plazos, con ejemplos: <a href="/dias-inhabiles-2027/" class="text-primary hover:underline">días inhábiles 2027</a>.
         </p>
-
-        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Fuentes oficiales</h2>
-        <ul class="list-disc pl-6 space-y-2">
-          <li><a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2026/10/01/BOCM-20261001-19.PDF" class="text-primary hover:underline" target="_blank" rel="noopener">Decreto 82/2026, de 30 de septiembre, del Consejo de Gobierno de la Comunidad de Madrid, por el que se establecen las fiestas laborales para 2027.</a></li>
-          <li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254" class="text-primary hover:underline" target="_blank" rel="noopener">Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo (BOE-A-2026-21254, BOE del 13 de octubre de 2026).</a></li>
-          <li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23826" class="text-primary hover:underline" target="_blank" rel="noopener">Resolución de 5 de noviembre de 2026, de la Secretaría de Estado de Función Pública: calendario de días inhábiles de la AGE para 2027 (BOE-A-2026-23826, BOE del 14 de noviembre de 2026).</a></li>
-          <li><a href="https://www.madrid.es/portales/munimadrid/es/Calendario-oficial-laboral-y-de-dias-inhabiles-y-festivos-2027-para-Madrid/?vgnextchannel=a68fed8a96b06010VgnVCM100000dc0ca8c0RCRD&vgnextfmt=default&vgnextoid=f67c646ba5011a10VgnVCM100000891ecb1aRCRD" class="text-primary hover:underline" target="_blank" rel="noopener">Ayuntamiento de Madrid: fiestas locales del municipio en 2027.</a></li>
-        </ul>
 
         <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Preguntas frecuentes</h2>
         <div class="space-y-5">
-          <div>
-            <h3 class="font-bold text-on-surface">¿Cuándo se aprobó el calendario de Madrid para 2027?</h3>
-            <p class="text-text-secondary">El 30 de septiembre de 2026, en el Consejo de Gobierno, con publicación en el BOCM del 1 de octubre. Doce festivos autonómicos y dos locales por cada municipio.</p>
-          </div>
-          <div>
-            <h3 class="font-bold text-on-surface">¿El 2 de mayo de 2027 es festivo en Madrid?</h3>
-            <p class="text-text-secondary">No es un día no laborable. Sigue siendo la fiesta de la Comunidad, pero cae en domingo y el decreto no lo traslada: el lunes 3 de mayo se trabaja.</p>
-          </div>
-          <div>
-            <h3 class="font-bold text-on-surface">¿Y si me cogen la baja el 16 de agosto?</h3>
-            <p class="text-text-secondary">Es festivo como cualquier otro, así que no consume días de baja ni cuenta como día de la misma. Si el 16 coincide con tu turno de descanso, la compensación la fija tu convenio.</p>
-          </div>
-          <div>
-            <h3 class="font-bold text-on-surface">¿Cuántos días laborables tiene 2027 en Madrid?</h3>
-            <p class="text-text-secondary">{res.diasLaborables} días laborables, y los mismos {res.diasHabiles} días hábiles para plazos administrativos.</p>
-          </div>
-          <div>
-            <h3 class="font-bold text-on-surface">¿Qué días son festivos locales en Madrid capital en 2027?</h3>
-            <p class="text-text-secondary">El sábado 15 de mayo (San Isidro) y el martes 9 de noviembre (La Almudena), según el Ayuntamiento de Madrid.</p>
-          </div>
-          <div>
-            <h3 class="font-bold text-on-surface">¿Hay calendario de Madrid 2027 para imprimir?</h3>
-            <p class="text-text-secondary">Sí: en el <a href="/calendario-2027-para-imprimir/" class="text-primary hover:underline">calendario 2027 para imprimir</a>, eligiendo Comunidad de Madrid, salen los doce meses en A4 con los festivos marcados, también en PDF desde el navegador.</p>
-          </div>
+          {faqs.map(f => (
+            <div>
+              <h3 class="font-bold text-on-surface">{f.q}</h3>
+              <p class="text-text-secondary">{f.a}</p>
+            </div>
+          ))}
         </div>
-      </div>
 
-      <footer class="mt-12 pt-8 border-t border-outline-variant">
-        <p class="text-sm text-text-secondary">
-          Última actualización: 20 de noviembre de 2026. Fuentes: Decreto 82/2026, de 30 de septiembre, del Consejo de Gobierno de la Comunidad de Madrid (BOCM de 1 de octubre de 2026); art. 45 del Real Decreto 2001/1983; Resolución BOE-A-2026-21254 (BOE de 13/10/2026); Resolución BOE-A-2026-23826 (BOE de 14/11/2026), y Ayuntamiento de Madrid (fiestas locales 2027).
-        </p>
-        <div class="mt-6 flex flex-wrap gap-2">
-          <span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-semibold rounded-full">Festivos Madrid 2027</span>
-          <span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-semibold rounded-full">San José 19 de marzo</span>
-          <span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-semibold rounded-full">Asunción 16 de agosto</span>
-          <span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-semibold rounded-full">Puentes 2027</span>
-        </div>
-      </footer>
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Fuentes oficiales</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2026/10/01/BOCM-20261001-19.PDF" class="text-primary hover:underline" target="_blank" rel="noopener">Decreto 82/2026, de 30 de septiembre, del Consejo de Gobierno, por el que se establecen las fiestas laborales para el año 2027 en la Comunidad de Madrid (BOCM n.º 234, de 1 de octubre de 2026)</a></li>
+          <li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254" class="text-primary hover:underline" target="_blank" rel="noopener">Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica la relación de fiestas laborales para el año 2027 (BOE-A-2026-21254)</a></li>
+          <li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23826" class="text-primary hover:underline" target="_blank" rel="noopener">Resolución de 5 de noviembre de 2026: calendario de días inhábiles de la AGE para 2027 (BOE-A-2026-23826)</a></li>
+          <li><a href="https://transparencia.madrid.es/UnidadesDescentralizadas/UDCPleno/Actividad/Pleno/2026/2026-09-29/AC_PO_29_09_26.pdf" class="text-primary hover:underline" target="_blank" rel="noopener">Ayuntamiento de Madrid: acuerdo del Pleno de 29 de septiembre de 2026 sobre las fiestas locales de 2027 (pendientes del BOCM)</a></li>
+          <li><a href="https://www.madrid.es/portales/munimadrid/es/Calendario-oficial-laboral-y-de-dias-inhabiles-y-festivos-2027-para-Madrid/?vgnextchannel=a68fed8a96b06010VgnVCM100000dc0ca8c0RCRD&vgnextfmt=default&vgnextoid=f67c646ba5011a10VgnVCM100000891ecb1aRCRD" class="text-primary hover:underline" target="_blank" rel="noopener">Ayuntamiento de Madrid: «Calendario oficial laboral y de días inhábiles y festivos 2027 para Madrid»</a></li>
+        </ul>
+      </div>
     </article>
 
     <section class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -312,9 +350,9 @@ const jsonLd = [
         </a>
       </div>
       <div class="bg-surface-secondary rounded-2xl p-6">
-        <h2 class="text-lg font-bold text-on-surface mb-2">Calendario anual de Madrid</h2>
-        <p class="text-sm text-text-secondary mb-4">Los doce meses de 2027 en una vista, con nacionales y autonómicos por color.</p>
-        <a href="/comunidad/madrid/" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity">
+        <h2 class="text-lg font-bold text-on-surface mb-2">Calendario laboral 2027 de toda España</h2>
+        <p class="text-sm text-text-secondary mb-4">Festivos de cada comunidad, puentes y días laborables del año.</p>
+        <a href="/calendario-laboral-2027/" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity">
           <span class="material-symbols-outlined text-[16px]">calendar_month</span>
           Ver calendario
         </a>
