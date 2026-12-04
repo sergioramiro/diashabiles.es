@@ -89,9 +89,9 @@ const propio: Record<string, { parrafo: string; pregunta: string; respuesta: str
     respuesta: 'Sí, como fiesta local (DOG n.º 204, de 26 de octubre de 2026). En el resto de Galicia no lo es salvo que el municipio lo haya elegido como local.',
   },
   sevilla: {
-    parrafo: 'Sevilla tiene sus dos fiestas locales en primavera: el miércoles 14 de abril y el jueves 27 de mayo, que en 2027 coincide con el Corpus Christi (60 días después del Domingo de Resurrección, el 28 de marzo). El BOJA da solo las fechas. Cogiendo el viernes 28 de mayo sale un puente de cuatro días. El Día de Andalucía (28 de febrero) cae en domingo y se descansa el lunes 1 de marzo. Mayo se queda en 20 laborables, uno menos que en Málaga.',
+    parrafo: 'Sevilla tiene sus dos fiestas locales en primavera: el miércoles 14 de abril es la Feria de Abril y el jueves 27 de mayo, el Corpus Christi (60 días después del Domingo de Resurrección, el 28 de marzo), según el acuerdo del Pleno de 18 de junio de 2026. Cogiendo el viernes 28 de mayo sale un puente de cuatro días. El Día de Andalucía (28 de febrero) cae en domingo y se descansa el lunes 1 de marzo. Mayo se queda en 20 laborables, uno menos que en Málaga.',
     pregunta: '¿El 27 de mayo de 2027 es festivo en Sevilla?',
-    respuesta: 'Sí, es una de las dos fiestas locales de Sevilla en 2027 (BOJA n.º 210, de 29 de octubre de 2026).',
+    respuesta: 'Sí, es el Corpus Christi, una de las dos fiestas locales de Sevilla en 2027, según el acta del Pleno de 18 de junio de 2026 (BOJA n.º 210, de 29 de octubre de 2026).',
   },
   alicante: {
     parrafo: 'Las dos fiestas locales de Alicante caen en jueves: la Santa Faz, el 8 de abril, y Sant Joan, con las Fogueres, el 24 de junio. Cogiendo el viernes siguiente salen dos puentes de cuatro días, del 8 al 11 de abril y del 24 al 27 de junio. Alicante comparte con Valencia los 12 festivos autonómicos, pero no las locales. Como en toda la Comunitat, el Jueves Santo no es festivo y el 9 de octubre cae en sábado.',
@@ -99,17 +99,30 @@ const propio: Record<string, { parrafo: string; pregunta: string; respuesta: str
     respuesta: 'El jueves 8 de abril, fiesta local de Alicante según el BOP de Alicante n.º 224, de 24 de noviembre de 2026.',
   },
   malaga: {
-    parrafo: 'Málaga concentra sus dos fiestas locales al final del verano. La primera es el jueves 19 de agosto, tres días después del lunes 16, cuando Andalucía descansa por la Asunción. La segunda es el miércoles 8 de septiembre. El BOJA da solo las fechas. Agosto se queda en 20 laborables y septiembre en 21, uno menos en cada mes que en Sevilla. Cogiendo el viernes 20 de agosto sale un puente de cuatro días.',
+    parrafo: 'Málaga concentra sus dos fiestas locales al final del verano. El jueves 19 de agosto es la Incorporación de Málaga a la corona de Castilla, tres días después del lunes 16, cuando Andalucía descansa por la Asunción. El miércoles 8 de septiembre es el Día de Nuestra Señora de la Victoria, según la ficha de días festivos del Ayuntamiento. Agosto se queda en 20 laborables y septiembre en 21, uno menos en cada mes que en Sevilla. Cogiendo el viernes 20 de agosto sale un puente de cuatro días.',
     pregunta: '¿El 19 de agosto de 2027 es festivo en Málaga?',
-    respuesta: 'Sí, es fiesta local de Málaga en 2027 (BOJA n.º 210, de 29 de octubre de 2026).',
+    respuesta: 'Sí, es la Incorporación de Málaga a la corona de Castilla, fiesta local de Málaga en 2027 (BOJA n.º 210, de 29 de octubre de 2026).',
   },
 };
+
+/** Envuelve una frase ya visible en un enlace. El JSON-LD se queda con el texto plano. */
+function enlazar(textoPlano: string, frase: string, href: string | undefined): string {
+  if (!href || !textoPlano.includes(frase)) return textoPlano;
+  return textoPlano.replace(
+    frase,
+    `<a href="${href}" class="text-primary hover:underline" target="_blank" rel="noopener">${frase}</a>`,
+  );
+}
 
 const ficha = seo[municipio.id];
 const texto = propio[municipio.id];
 if (!ficha || !texto) {
   throw new Error(`Sin ficha SEO para «${municipio.id}». Añádela al mapa seo de la plantilla antes de publicar la ciudad.`);
 }
+
+const parrafoMalaga = municipio.id === 'malaga'
+  ? enlazar(texto.parrafo, 'ficha de días festivos del Ayuntamiento', municipio.acuerdo_municipal)
+  : '';
 
 const cal = calendarioDe(municipio);
 const title = ficha.title;
@@ -238,7 +251,11 @@ const jsonLd = [
       </p>
 
       <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Qué tiene de particular el calendario de {municipio.nombre}</h2>
-      <p class="leading-relaxed">{texto.parrafo}</p>
+      {municipio.id === 'malaga' ? (
+        <p class="leading-relaxed" set:html={parrafoMalaga} />
+      ) : (
+        <p class="leading-relaxed">{texto.parrafo}</p>
+      )}
 
       <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Puentes de 2027 en {municipio.nombre}</h2>
       <p class="mb-4">Los tramos de tres días o más sin trabajar, y los que salen cogiendo un solo día laborable.</p>
@@ -311,12 +328,21 @@ const jsonLd = [
 
       <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Preguntas frecuentes</h2>
       <section id="preguntas-frecuentes" class="space-y-5">
-        {faqs.map((p) => (
-          <div>
-            <h3 class="font-bold text-on-surface">{p.nombre}</h3>
-            <p class="text-text-secondary">{p.texto}</p>
-          </div>
-        ))}
+        {faqs.map((p) => {
+          const acta = municipio.id === 'sevilla'
+            ? enlazar(p.texto, 'acta del Pleno de 18 de junio de 2026', municipio.acuerdo_municipal)
+            : p.texto;
+          return (
+            <div>
+              <h3 class="font-bold text-on-surface">{p.nombre}</h3>
+              {acta === p.texto ? (
+                <p class="text-text-secondary">{p.texto}</p>
+              ) : (
+                <p class="text-text-secondary" set:html={acta} />
+              )}
+            </div>
+          );
+        })}
       </section>
 
       <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Fuentes oficiales</h2>
