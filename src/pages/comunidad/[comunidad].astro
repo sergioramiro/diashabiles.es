@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CalendarioAnual from '../../components/CalendarioAnual.astro';
+import { ciudadesDe } from '../../lib/calendario-municipio';
 import { calcularDias, COMUNIDADES } from '../../lib/calculadora';
 import { urlComunidad } from '../../lib/rutas';
 
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 }
 
 const { nombre, id } = Astro.props;
+const ciudades = ciudadesDe(id);
 
 const resultado = calcularDias('2027-01-01', '2027-12-31', id);
 const festivos = resultado.festivosEnRango;
@@ -259,6 +261,26 @@ const description = `${nombre}: festivos oficiales de 2027, calendario mes a mes
           </div>
         )}
       </div>
+
+      {ciudades.length > 0 && (
+        <div class="mb-space-2xl">
+          <h2 class="font-headline-md text-headline-md text-on-surface mb-space-md flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-xs font-bold">
+              <span class="material-symbols-outlined text-[16px]">location_city</span>
+            </span>
+            Calendario laboral por ciudades
+          </h2>
+          <ul class="bg-surface-card rounded-xl border border-border-subtle shadow-sm divide-y divide-border-subtle">
+            {ciudades.map((ciudad) => (
+              <li>
+                <a href={`/calendario-laboral-${ciudad.id}-2027/`} class="flex items-center gap-space-sm p-space-md text-primary hover:underline font-semibold">
+                  Calendario laboral {ciudad.nombre} 2027
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <!-- Annual Calendar Grid View -->
       <section class="mb-space-2xl">

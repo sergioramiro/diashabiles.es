@@ -1,5 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { etiquetaDia, municipiosPublicados, nombreLocal } from '../lib/calendario-municipio';
+
+const ordenCiudades = ['valencia', 'zaragoza', 'vigo', 'sevilla', 'alicante', 'malaga'];
+const ciudadesLocales = ordenCiudades.map((id) => {
+  const ciudad = municipiosPublicados().find((m) => m.id === id);
+  if (!ciudad) throw new Error(`Falta ${id} en municipios-2027.json`);
+  return ciudad;
+});
 
 const title = 'Festivos locales en España: quién los fija y cómo consultarlos';
 const description = 'Cada ayuntamiento fija dos fiestas locales al año. Quién las aprueba, en qué boletín salen, por qué no pasan al lunes y cómo cambian tus plazos.';
@@ -164,6 +172,18 @@ const jsonLd = [
         <p>
           Para el cómputo de días laborables y hábiles de tu comunidad, la <a href="/#calculadora" class="text-primary hover:underline">calculadora de la portada</a> resta las nacionales y las autonómicas; los dos días locales hay que añadirlos a mano. Y si lo que necesitas es el calendario en papel, está en <a href="/calendario-2027-para-imprimir/" class="text-primary hover:underline">calendario 2027 para imprimir</a>.
         </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Fiestas locales 2027 de las principales ciudades</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>
+            <a href="/calendario-laboral-madrid-2027/" class="text-primary hover:underline font-semibold">Madrid</a>: pendiente del BOCM.
+          </li>
+          {ciudadesLocales.map((ciudad) => (
+            <li>
+              <a href={`/calendario-laboral-${ciudad.id}-2027/`} class="text-primary hover:underline font-semibold">{ciudad.nombre}</a>: {ciudad.locales.map((local) => `${etiquetaDia(local.fecha)} (${nombreLocal(local.nombre)})`).join(' y ')}.
+            </li>
+          ))}
+        </ul>
 
         <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Preguntas frecuentes</h2>
         <div class="space-y-5">
