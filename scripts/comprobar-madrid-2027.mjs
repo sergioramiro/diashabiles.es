@@ -126,8 +126,6 @@ if (paginaMadrid) {
     falla(`canónica distinta: ${canonical}`);
   }
 
-  if (html.includes('Carlos Méndez')) falla('el artículo de Madrid sigue firmado por Carlos Méndez');
-
   const bloques = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .map((m) => JSON.parse(m[1]));
   const article = bloques.find((b) => b['@type'] === 'Article');
@@ -199,16 +197,41 @@ igualCuenta(entrantes, {
   [path.join('festivos-locales-espana', 'index.html')]: 2,
 }, 'enlaces que llegan al artículo');
 
-const conPersona = [];
+const AUTOR_ORGANIZACION = { '@type': 'Organization', name: 'Equipo de diashabiles.es' };
+
+function esAutorOrganizacion(author) {
+  if (!author || typeof author !== 'object' || Array.isArray(author)) return false;
+  const claves = Object.keys(author);
+  return claves.length === 2
+    && claves.includes('@type')
+    && claves.includes('name')
+    && author['@type'] === AUTOR_ORGANIZACION['@type']
+    && author.name === AUTOR_ORGANIZACION.name;
+}
+
+const articulos = [];
 for (const f of htmlFiles) {
   const html = await readFile(f, 'utf8');
-  if (html.includes('Carlos Méndez')) conPersona.push(rel(f));
+  const bloques = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  for (const m of bloques) {
+    let bloque;
+    try {
+      bloque = JSON.parse(m[1]);
+    } catch (e) {
+      falla(`${rel(f)}: JSON-LD no parsea (${e.message})`);
+      continue;
+    }
+    if (bloque['@type'] === 'Person') falla(`${rel(f)}: JSON-LD con @type Person`);
+    if (!bloque.author) continue;
+    if (!esAutorOrganizacion(bloque.author)) {
+      falla(`${rel(f)}: author distinto de la organización: ${JSON.stringify(bloque.author)}`);
+    }
+    if (bloque['@type'] === 'Article') articulos.push(rel(f));
+  }
 }
-if (conPersona.length !== 14) {
-  falla(`se esperaban 14 HTML con autor «Carlos Méndez» y hay ${conPersona.length}: ${conPersona.join(', ')}`);
-}
-if (paginaMadrid && conPersona.includes(rel(paginaMadrid))) {
-  falla('Madrid no debería conservar el autor personal');
+// 14 artículos que pasaron de persona a organización, Madrid y las seis ciudades.
+if (articulos.length !== 21) {
+  falla(`se esperaban 21 Article con autor Organization y hay ${articulos.length}: ${articulos.join(', ')}`);
 }
 
 if (errores.length) {

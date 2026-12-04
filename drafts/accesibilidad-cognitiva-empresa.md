@@ -8,7 +8,7 @@ keywords:
   - accesibilidad cognitiva empleo
   - ley 6/2022 accesibilidad
   - lenguaje claro empresas
-author: Carlos Méndez
+author: Equipo de diashabiles.es
 date: 2026-09-14
 draft: true
 ---

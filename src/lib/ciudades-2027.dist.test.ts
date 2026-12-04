@@ -86,17 +86,20 @@ describe('HTML de las seis ciudades', () => {
         .map((b) => b.author)
         .filter(Boolean);
       expect(autores).toEqual([{ '@type': 'Organization', name: 'Equipo de diashabiles.es' }]);
-      expect(pagina).not.toContain('Carlos Méndez');
+      expect(pagina).not.toContain('"@type":"Person"');
 
       expect(sitemap).toContain(`https://diashabiles.es/calendario-laboral-${id}-2027/`);
     });
   }
 
-  it('enlaza las ciudades sin cambiar el title ni el autor de las páginas que ya existían', () => {
+  it('enlaza las ciudades sin cambiar el title y con autor de la organización en las páginas que ya existían', () => {
     const calendario = html('dist/calendario-laboral-2027/index.html');
     expect(calendario).toMatch(/<title>Festivos 2027 del BOE: calendario por comunidad y puentes<\/title>/);
     expect(texto(calendario.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1])).toBe('Festivos 2027 en España: calendario laboral oficial por comunidad');
-    expect(calendario).toContain('Carlos Méndez');
+    expect(bloquesLd(calendario).map((b) => b.author).filter(Boolean)).toEqual([
+      { '@type': 'Organization', name: 'Equipo de diashabiles.es' },
+    ]);
+    expect(calendario).not.toContain('"@type": "Person"');
     expect(calendario).toContain('Por ciudades:');
     expect(calendario).toContain('href="/calendario-laboral-madrid-2027/"');
     expect(calendario).not.toContain('href="/comunidad/madrid');
@@ -107,7 +110,10 @@ describe('HTML de las seis ciudades', () => {
     const locales = html('dist/festivos-locales-espana/index.html');
     expect(locales).toMatch(/<title>Festivos locales en España: quién los fija y cómo consultarlos<\/title>/);
     expect(texto(locales.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1])).toBe('Festivos locales: las dos fiestas que decide cada ayuntamiento');
-    expect(locales).toContain('Carlos Méndez');
+    expect(bloquesLd(locales).map((b) => b.author).filter(Boolean)).toEqual([
+      { '@type': 'Organization', name: 'Equipo de diashabiles.es' },
+    ]);
+    expect(locales).not.toContain('"@type":"Person"');
     expect(locales).toContain('Fiestas locales 2027 de las principales ciudades');
     expect(locales).toContain('pendiente del BOCM');
     expect(locales).toContain('29 de marzo (Fiesta local)');
@@ -139,7 +145,10 @@ describe('HTML de las seis ciudades', () => {
     const h1 = [...madrid.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => texto(m[1]));
     expect(h1).toEqual(['Calendario laboral de Madrid 2027: festivos, fiestas locales y puentes']);
     expect(madrid).toContain('Equipo de diashabiles.es');
-    expect(madrid).not.toContain('Carlos Méndez');
+    expect(bloquesLd(madrid).map((b) => b.author).filter(Boolean)).toEqual([
+      { '@type': 'Organization', name: 'Equipo de diashabiles.es' },
+    ]);
+    expect(madrid).not.toContain('"@type":"Person"');
     expect(madrid).not.toContain('href="/comunidad/madrid/');
   });
 
