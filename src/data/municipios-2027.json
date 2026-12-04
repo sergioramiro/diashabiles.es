@@ -21,7 +21,8 @@
       "disposicion": "Anuncio 2026/14547: corrección de errores del anuncio 2026/14151 (BOP n.º 223, de 19/11/2026), que publica íntegro el anexo de la Resolución de 10 de noviembre de 2026, de la Dirección Territorial de Vivienda, Empleo, Juventud e Igualdad de Valencia, por la que se aprueba el calendario de fiestas locales de la provincia de Valencia para 2027",
       "pagina": "pág. 14",
       "url": "https://bop.dival.es/bop/xhtml/portal.xhtml?registro=2026%2F14547",
-      "url_pdf": "https://sede.gva.es/descarregues/2026/11/165775-BOP_VALENCIA_COMPLETO.pdf",
+      "url_pdf": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F14547&lang=es",
+      "url_pdf_gva": "https://sede.gva.es/descarregues/2026/11/165775-BOP_VALENCIA_COMPLETO.pdf",
       "csv": "BOPV-2026/14547"
     },
     "publicado": true,
@@ -79,6 +80,7 @@
       "url": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html",
       "url_pdf": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.pdf"
     },
+    "acuerdo_municipal": "https://sede.vigo.org/expedientes/taboleiro/getarchivo_finpub.jsp?id=4023",
     "publicado": true,
     "nombre_boletin": "Vigo"
   },
@@ -90,11 +92,11 @@
     "locales": [
       {
         "fecha": "2027-04-14",
-        "nombre": null
+        "nombre": "Feria de Abril"
       },
       {
         "fecha": "2027-05-27",
-        "nombre": null
+        "nombre": "Corpus Christi"
       }
     ],
     "fuente": {
@@ -106,6 +108,7 @@
       "url": "https://www.juntadeandalucia.es/boja/2026/210/25",
       "url_pdf": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf"
     },
+    "acuerdo_municipal": "https://www.sevilla.org/ayuntamiento/el-ayuntamiento/pleno-municipal/actas-plenos/2026/10o-acta-pleno-2026-06-18-pl-report.pdf",
     "publicado": true,
     "nombre_boletin": "SEVILLA"
   },
@@ -130,9 +133,9 @@
       "fecha": "2026-11-24",
       "disposicion": "Edicto 8970/2026: Resolución de 18 de noviembre de 2026 de la Dirección Territorial de Vivienda, Empleo, Juventud e Igualdad de Alicante, de rectificación de errores, que publica el anexo definitivo y sustituye al de la Resolución de 29 de octubre de 2026 (BOP n.º 210, de 04/11/2026, edicto 8352/2026, pág. 3, con las mismas fechas para Alicante)",
       "pagina": "pág. 5",
-      "url": "https://habitatge.gva.es/documents/21189/417703197/BOP+ALICANTE+COMPLETO.pdf/02a2870a-8d5c-8ef6-5402-fc17b9d4c52c",
-      "url_pdf": "https://habitatge.gva.es/documents/21189/417703197/BOP+ALICANTE+COMPLETO.pdf/02a2870a-8d5c-8ef6-5402-fc17b9d4c52c",
-      "url_original": "https://sede.gva.es/descarregues/2026/11/165771-BOP_ALICANTE.pdf"
+      "url": "https://www.dip-alicante.es/bop2/pdftotal/2026/11/24_224/2026_008970.pdf",
+      "url_pdf": "https://www.dip-alicante.es/bop2/pdftotal/2026/11/24_224/2026_008970.pdf",
+      "url_pdf_gva": "https://habitatge.gva.es/documents/21189/417703197/BOP+ALICANTE+COMPLETO.pdf/02a2870a-8d5c-8ef6-5402-fc17b9d4c52c"
     },
     "publicado": true,
     "nombre_boletin": "ALICANTE"
@@ -145,11 +148,11 @@
     "locales": [
       {
         "fecha": "2027-08-19",
-        "nombre": null
+        "nombre": "Incorporación de Málaga a la corona de Castilla"
       },
       {
         "fecha": "2027-09-08",
-        "nombre": null
+        "nombre": "Día de Nuestra Señora de la Victoria"
       }
     ],
     "fuente": {
@@ -161,6 +164,8 @@
       "url": "https://www.juntadeandalucia.es/boja/2026/210/25",
       "url_pdf": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf"
     },
+    "acuerdo_municipal": "https://www.malaga.eu/la-ciudad/dias-festivos/",
+    "comunicado_pleno": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179458/COMUNICADO.pdf",
     "publicado": true,
     "nombre_boletin": "MÁLAGA"
   }

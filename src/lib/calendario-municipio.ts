@@ -27,6 +27,7 @@ export interface FuenteLocal {
   url_pdf: string;
   csv?: string;
   url_original?: string;
+  url_pdf_gva?: string;
 }
 
 export interface Municipio {
@@ -38,6 +39,8 @@ export interface Municipio {
   fuente: FuenteLocal;
   publicado: boolean;
   nombre_boletin?: string;
+  acuerdo_municipal?: string;
+  comunicado_pleno?: string;
 }
 
 export type Ambito = 'Nacional' | 'Autonómico' | 'Local';

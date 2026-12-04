@@ -163,9 +163,9 @@ const TABLA: Record<string, Fila[]> = {
     ['2027-03-01', 'Día de Andalucía', 'Autonómico'],
     ['2027-03-25', 'Jueves Santo', 'Autonómico'],
     ['2027-03-26', 'Viernes Santo', 'Nacional'],
-    ['2027-04-14', 'Fiesta local', 'Local'],
+    ['2027-04-14', 'Feria de Abril', 'Local'],
     ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
-    ['2027-05-27', 'Fiesta local', 'Local'],
+    ['2027-05-27', 'Corpus Christi', 'Local'],
     ['2027-08-16', 'Asunción de la Virgen', 'Autonómico'],
     ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
     ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
@@ -197,8 +197,8 @@ const TABLA: Record<string, Fila[]> = {
     ['2027-03-26', 'Viernes Santo', 'Nacional'],
     ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
     ['2027-08-16', 'Asunción de la Virgen', 'Autonómico'],
-    ['2027-08-19', 'Fiesta local', 'Local'],
-    ['2027-09-08', 'Fiesta local', 'Local'],
+    ['2027-08-19', 'Incorporación de Málaga a la corona de Castilla', 'Local'],
+    ['2027-09-08', 'Día de Nuestra Señora de la Victoria', 'Local'],
     ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
     ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
     ['2027-12-06', 'Día de la Constitución', 'Nacional'],
@@ -246,5 +246,50 @@ describe('calendario de cada ciudad', () => {
     expect(texto).toContain('el municipio de València');
     expect(texto).toContain('los 12 de la Comunitat Valenciana');
     expect(texto).toContain('250 días laborables');
+  });
+
+  it('acepta el nombre oficial en Sevilla y Málaga, y deja Vigo sin nombre', () => {
+    const porId = Object.fromEntries(municipios.map((m) => [m.id, m]));
+
+    expect(porId.vigo.locales.map((l) => l.nombre)).toEqual([null, null]);
+    expect(porId.vigo.acuerdo_municipal).toBe(
+      'https://sede.vigo.org/expedientes/taboleiro/getarchivo_finpub.jsp?id=4023',
+    );
+
+    expect(porId.sevilla.locales).toEqual([
+      { fecha: '2027-04-14', nombre: 'Feria de Abril' },
+      { fecha: '2027-05-27', nombre: 'Corpus Christi' },
+    ]);
+    expect(porId.sevilla.acuerdo_municipal).toBe(
+      'https://www.sevilla.org/ayuntamiento/el-ayuntamiento/pleno-municipal/actas-plenos/2026/10o-acta-pleno-2026-06-18-pl-report.pdf',
+    );
+
+    expect(porId.malaga.locales).toEqual([
+      { fecha: '2027-08-19', nombre: 'Incorporación de Málaga a la corona de Castilla' },
+      { fecha: '2027-09-08', nombre: 'Día de Nuestra Señora de la Victoria' },
+    ]);
+    expect(porId.malaga.acuerdo_municipal).toBe('https://www.malaga.eu/la-ciudad/dias-festivos/');
+    expect(porId.malaga.comunicado_pleno).toBe(
+      'https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179458/COMUNICADO.pdf',
+    );
+
+    expect(porId.valencia.fuente.url).toBe(
+      'https://bop.dival.es/bop/xhtml/portal.xhtml?registro=2026%2F14547',
+    );
+    expect(porId.valencia.fuente.url_pdf).toBe(
+      'https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F14547&lang=es',
+    );
+    expect(porId.valencia.fuente.url_pdf_gva).toBe(
+      'https://sede.gva.es/descarregues/2026/11/165775-BOP_VALENCIA_COMPLETO.pdf',
+    );
+
+    expect(porId.alicante.fuente.url).toBe(
+      'https://www.dip-alicante.es/bop2/pdftotal/2026/11/24_224/2026_008970.pdf',
+    );
+    expect(porId.alicante.fuente.url_pdf).toBe(porId.alicante.fuente.url);
+    expect(porId.alicante.fuente.url_pdf_gva).toBe(
+      'https://habitatge.gva.es/documents/21189/417703197/BOP+ALICANTE+COMPLETO.pdf/02a2870a-8d5c-8ef6-5402-fc17b9d4c52c',
+    );
+    expect(porId.alicante.fuente).not.toHaveProperty('url_original');
   });
 });
