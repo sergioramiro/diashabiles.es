@@ -1,12 +1,19 @@
 ---
 import { calcularDias } from '../lib/calculadora';
 
+interface Local {
+  fecha: string;
+  nombre: string;
+}
+
 interface Props {
   comunidad: string;
   year: number;
+  /** Fiestas locales del municipio. Sin esta prop, la rejilla es la de la comunidad. */
+  locales?: Local[];
 }
 
-const { comunidad, year } = Astro.props;
+const { comunidad, year, locales = [] } = Astro.props;
 
 const inicio = `${year}-01-01`;
 const fin = `${year}-12-31`;
@@ -25,6 +32,8 @@ for (const f of festivos) {
     festivosMap.set(f.fecha, { nombre: f.nombre, esAutonomico });
   }
 }
+
+const localesMap = new Map(locales.map((l) => [l.fecha, l.nombre]));
 ---
 
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
@@ -36,12 +45,14 @@ for (const f of festivos) {
       const m = parseInt(f.fecha.split('-')[1]);
       return m === monthIdx + 1;
     });
+    const monthLocales = locales.filter((l) => parseInt(l.fecha.split('-')[1]) === monthIdx + 1);
+    const totalMes = monthFestivos.length + monthLocales.length;
     return (
       <div class="bg-surface-card rounded-xl border border-border-subtle p-space-sm shadow-sm hover:shadow-md transition-shadow">
         <div class="flex items-center justify-between pb-space-xs border-b border-border-subtle mb-space-xs">
           <span class="font-label-md text-label-md font-bold text-on-surface">{MONTH_NAMES[monthIdx]} {year}</span>
           <span class="text-[10px] px-1.5 py-0.5 bg-primary-container text-on-primary rounded font-bold">
-            {monthFestivos.length} festivo{monthFestivos.length !== 1 ? 's' : ''}
+            {totalMes} festivo{totalMes !== 1 ? 's' : ''}
           </span>
         </div>
         <div class="grid grid-cols-7 gap-px text-center text-[10px] font-bold text-text-muted mb-0.5">
@@ -56,26 +67,34 @@ for (const f of festivos) {
             const dow = (startDow + d) % 7;
             const isWeekend = dow >= 5;
             const isoDate = `${year}-${String(monthIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const local = localesMap.get(isoDate);
             const festivo = festivosMap.get(isoDate);
-            const isHoliday = !!festivo;
+            const isHoliday = !!festivo || !!local;
             const isRegional = festivo?.esAutonomico;
 
             let cellClass = 'p-0.5 rounded relative ';
-            if (isHoliday && isRegional) {
+            let punto = '';
+            if (local) {
+              cellClass += 'bg-tertiary-fixed/50 text-on-tertiary-fixed font-bold ';
+              punto = 'bg-tertiary';
+            } else if (isHoliday && isRegional) {
               cellClass += 'bg-status-warning/20 text-status-warning font-bold ';
+              punto = 'bg-status-warning';
             } else if (isHoliday) {
               cellClass += 'bg-error-container text-error font-bold ';
+              punto = 'bg-error';
             } else if (isWeekend) {
               cellClass += 'bg-surface-container text-text-muted ';
             } else {
               cellClass += 'text-on-surface ';
             }
 
+            const titulo = local || (isHoliday ? festivo?.nombre : '');
             return (
-              <div class={cellClass} title={isHoliday ? festivo?.nombre : ''}>
+              <div class={cellClass} title={titulo || undefined}>
                 {day}
-                {isHoliday && (
-                  <span class={`absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full ${isRegional ? 'bg-status-warning' : 'bg-error'}`}></span>
+                {punto && (
+                  <span class={`absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full ${punto}`}></span>
                 )}
               </div>
             );
@@ -92,6 +111,11 @@ for (const f of festivos) {
   <div class="flex items-center gap-1.5">
     <span class="w-3 h-3 rounded-full bg-status-warning"></span><span>Festivo autonómico</span>
   </div>
+  {locales.length > 0 && (
+    <div class="flex items-center gap-1.5">
+      <span class="w-3 h-3 rounded-full bg-tertiary"></span><span>Local</span>
+    </div>
+  )}
   <div class="flex items-center gap-1.5">
     <span class="w-3 h-3 rounded bg-surface-container"></span><span>Fin de semana</span>
   </div>

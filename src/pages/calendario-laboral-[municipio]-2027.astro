@@ -1,0 +1,342 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CalendarioAnual from '../components/CalendarioAnual.astro';
+import { urlComunidad } from '../lib/rutas';
+import {
+  calendarioDe,
+  citaLocales,
+  deComunidad,
+  entradilla,
+  etiquetaConDia,
+  etiquetaRango,
+  fuenteAutonomica,
+  hermanasDe,
+  mejorPuente,
+  municipiosPublicados,
+  nombreComunidad,
+  preguntasGeneradas,
+  type Municipio,
+  type Pregunta,
+} from '../lib/calendario-municipio';
+
+export function getStaticPaths() {
+  return municipiosPublicados().map((municipio) => ({
+    params: { municipio: municipio.id },
+    props: { municipio },
+  }));
+}
+
+interface Props {
+  municipio: Municipio;
+}
+
+const { municipio } = Astro.props as Props;
+if (municipio.id === 'madrid') {
+  throw new Error('madrid tiene página estática y no se genera con la plantilla');
+}
+
+/**
+ * Textos literales del ticket. El número de laborables de la meta se interpola
+ * desde el cálculo. Si una ciudad nueva no está aquí, el build falla.
+ */
+const seo: Record<string, { title: string; h1: string; meta: (laborables: number) => string }> = {
+  valencia: {
+    title: 'Calendario laboral Valencia 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Valencia 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Valencia en 2027 con su día de la semana: los 12 autonómicos y las 2 fiestas locales del BOP. Puentes y ${n} días laborables.`,
+  },
+  zaragoza: {
+    title: 'Calendario laboral Zaragoza 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Zaragoza 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Zaragoza en 2027 con su día de la semana: los 12 de Aragón, San Valero y la Cincomarzada (BOA). Puentes y ${n} días laborables.`,
+  },
+  vigo: {
+    title: 'Festivos Vigo 2027: calendario laboral, locales y puentes',
+    h1: 'Festivos de Vigo 2027: calendario laboral, fiestas locales y puentes',
+    meta: (n) => `Los 14 festivos de Vigo en 2027 con su día de la semana: los 12 de Galicia y las 2 fiestas locales del DOG. Puentes y ${n} días laborables.`,
+  },
+  sevilla: {
+    title: 'Calendario laboral Sevilla 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Sevilla 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Sevilla en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y ${n} días laborables.`,
+  },
+  alicante: {
+    title: 'Calendario laboral Alicante 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Alicante 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Alicante en 2027 con su día de la semana: los 12 autonómicos, la Santa Faz y Hogueras (BOP). Puentes y ${n} días laborables.`,
+  },
+  malaga: {
+    title: 'Calendario laboral Málaga 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Málaga 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Málaga en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y ${n} días laborables.`,
+  },
+};
+
+const propio: Record<string, { parrafo: string; pregunta: string; respuesta: string }> = {
+  valencia: {
+    parrafo: 'Las dos fiestas locales de Valencia llevan el nombre de un San Vicente. San Vicente Mártir, patrón de la ciudad, cae el viernes 22 de enero, y San Vicente Ferrer, patrón de la Comunidad Valenciana, el lunes 5 de abril, una semana después del Lunes de Pascua. Las dos alargan un fin de semana. En cambio, el 9 de octubre, Día de la Comunitat Valenciana, cae en sábado y no se traslada. En la Comunitat Valenciana el Jueves Santo no es festivo, así que la Semana Santa sin trabajar va del viernes 26 al lunes 29 de marzo. Enero es el mes con menos laborables: 18.',
+    pregunta: '¿El 9 de octubre de 2027 es festivo en Valencia?',
+    respuesta: 'Sí, pero cae en sábado y no se traslada a otro día. Para quien trabaja de lunes a viernes no añade descanso.',
+  },
+  zaragoza: {
+    parrafo: 'Zaragoza pone sus dos fiestas locales en viernes: San Valero, el 29 de enero, y la Cincomarzada, el 5 de marzo. San Jorge, Día de Aragón, también cae en viernes (23 de abril). Así, la ciudad suma cinco viernes festivos antes de mayo (1 de enero, 29 de enero, 5 de marzo, 26 de marzo y 23 de abril), cada uno con su fin de semana largo. Enero es el mes con menos laborables: 18.',
+    pregunta: '¿Cuándo es San Valero en 2027?',
+    respuesta: 'El viernes 29 de enero. Es fiesta local de Zaragoza según el BOA n.º 230, de 27 de noviembre de 2026.',
+  },
+  vigo: {
+    parrafo: 'Las dos fiestas locales de Vigo caen en lunes, y las dos cambian el calendario gallego. El lunes 29 de marzo alarga la Semana Santa a cinco días seguidos sin trabajar, del jueves 25 al lunes 29. El lunes 16 de agosto le da a Vigo el puente de la Asunción, que en el resto de Galicia no existe: la Xunta sustituyó el 15 de agosto, que cae en domingo, por el 17 de mayo, Día das Letras Galegas, que también es lunes. Marzo y enero son los meses con menos laborables: 19.',
+    pregunta: '¿El 16 de agosto de 2027 es festivo en Vigo?',
+    respuesta: 'Sí, como fiesta local (DOG n.º 204, de 26 de octubre de 2026). En el resto de Galicia no lo es salvo que el municipio lo haya elegido como local.',
+  },
+  sevilla: {
+    parrafo: 'Sevilla tiene sus dos fiestas locales en primavera: el miércoles 14 de abril y el jueves 27 de mayo, que en 2027 coincide con el Corpus Christi (60 días después del Domingo de Resurrección, el 28 de marzo). El BOJA da solo las fechas. Cogiendo el viernes 28 de mayo sale un puente de cuatro días. El Día de Andalucía (28 de febrero) cae en domingo y se descansa el lunes 1 de marzo. Mayo se queda en 20 laborables, uno menos que en Málaga.',
+    pregunta: '¿El 27 de mayo de 2027 es festivo en Sevilla?',
+    respuesta: 'Sí, es una de las dos fiestas locales de Sevilla en 2027 (BOJA n.º 210, de 29 de octubre de 2026).',
+  },
+  alicante: {
+    parrafo: 'Las dos fiestas locales de Alicante caen en jueves: la Santa Faz, el 8 de abril, y Sant Joan, con las Fogueres, el 24 de junio. Cogiendo el viernes siguiente salen dos puentes de cuatro días, del 8 al 11 de abril y del 24 al 27 de junio. Alicante comparte con Valencia los 12 festivos autonómicos, pero no las locales. Como en toda la Comunitat, el Jueves Santo no es festivo y el 9 de octubre cae en sábado.',
+    pregunta: '¿Cuándo es la Santa Faz en 2027?',
+    respuesta: 'El jueves 8 de abril, fiesta local de Alicante según el BOP de Alicante n.º 224, de 24 de noviembre de 2026.',
+  },
+  malaga: {
+    parrafo: 'Málaga concentra sus dos fiestas locales al final del verano. La primera es el jueves 19 de agosto, tres días después del lunes 16, cuando Andalucía descansa por la Asunción. La segunda es el miércoles 8 de septiembre. El BOJA da solo las fechas. Agosto se queda en 20 laborables y septiembre en 21, uno menos en cada mes que en Sevilla. Cogiendo el viernes 20 de agosto sale un puente de cuatro días.',
+    pregunta: '¿El 19 de agosto de 2027 es festivo en Málaga?',
+    respuesta: 'Sí, es fiesta local de Málaga en 2027 (BOJA n.º 210, de 29 de octubre de 2026).',
+  },
+};
+
+const ficha = seo[municipio.id];
+const texto = propio[municipio.id];
+if (!ficha || !texto) {
+  throw new Error(`Sin ficha SEO para «${municipio.id}». Añádela al mapa seo de la plantilla antes de publicar la ciudad.`);
+}
+
+const cal = calendarioDe(municipio);
+const title = ficha.title;
+const description = ficha.meta(cal.laborables);
+const h1 = ficha.h1;
+const canonical = `https://diashabiles.es/calendario-laboral-${municipio.id}-2027/`;
+const urlCcaa = urlComunidad(municipio.ccaa);
+const comunidad = nombreComunidad(municipio.ccaa);
+const deLaComunidad = deComunidad(municipio.ccaa);
+const hermanas = hermanasDe(municipio.id);
+const locales = cal.festivos.filter((f) => f.ambito === 'Local');
+const mejorSin = mejorPuente(cal.puentesSin);
+const mejorCon = mejorPuente(cal.puentesCon);
+const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+
+const faqs: Pregunta[] = [
+  ...preguntasGeneradas(municipio, cal),
+  { nombre: texto.pregunta, texto: texto.respuesta },
+];
+
+const autor = { '@type': 'Organization', name: 'Equipo de diashabiles.es' };
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: h1,
+    description,
+    author: autor,
+    publisher: {
+      '@type': 'Organization',
+      name: 'diashabiles.es',
+      url: 'https://diashabiles.es',
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    datePublished: '2026-12-04',
+    dateModified: '2026-12-04',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://diashabiles.es/' },
+      { '@type': 'ListItem', position: 2, name: 'Calendario laboral 2027', item: 'https://diashabiles.es/calendario-laboral-2027/' },
+      { '@type': 'ListItem', position: 3, name: comunidad, item: `https://diashabiles.es${urlCcaa}` },
+      { '@type': 'ListItem', position: 4, name: `${municipio.nombre} 2027`, item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((p) => ({
+      '@type': 'Question',
+      name: p.nombre,
+      acceptedAnswer: { '@type': 'Answer', text: p.texto },
+    })),
+  },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <Fragment slot="json-ld">
+    {jsonLd.map((bloque) => (
+      <script type="application/ld+json" set:html={JSON.stringify(bloque)} />
+    ))}
+  </Fragment>
+
+  <main class="max-w-3xl mx-auto px-4 py-12 sm:py-16">
+    <nav class="mb-8 text-sm text-text-secondary" aria-label="Migas">
+      <a href="/" class="hover:text-primary transition-colors">Inicio</a>
+      <span class="mx-2" aria-hidden="true">›</span>
+      <a href="/calendario-laboral-2027/" class="hover:text-primary transition-colors">Calendario laboral 2027</a>
+      <span class="mx-2" aria-hidden="true">›</span>
+      <a href={urlCcaa} class="hover:text-primary transition-colors">{comunidad}</a>
+      <span class="mx-2" aria-hidden="true">›</span>
+      <span class="text-on-surface">{municipio.nombre} 2027</span>
+    </nav>
+
+    <article>
+      <header class="mb-8">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-on-surface leading-tight mb-4">{h1}</h1>
+        <p class="text-lg text-text-secondary leading-relaxed">{entradilla(municipio, cal)}</p>
+      </header>
+
+      <div class="bg-surface-card rounded-2xl p-6 mb-10 border border-border-subtle">
+        <p class="font-bold text-on-surface mb-3">En resumen</p>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-on-surface">
+          <li>
+            Fiestas locales: {locales.map((f) => `${f.dia} ${f.etiqueta} (${f.nombre})`).join('; ')}.
+          </li>
+          <li>{cal.laborables} días laborables.</li>
+          <li>Mejor puente sin vacaciones: {etiquetaRango(mejorSin.inicio, mejorSin.fin, mejorSin.dias)}.</li>
+          <li>Mejor puente cogiendo un día: {etiquetaConDia(mejorCon)}.</li>
+          <li>
+            Festivos en sábado: {cal.enSabado.map((f) => `${f.etiqueta} (${f.nombre})`).join('; ')}.
+          </li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Los 14 festivos de {municipio.nombre} en 2027</h2>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b-2 border-outline-variant">
+              <th class="text-left py-2 font-semibold">Fecha</th>
+              <th class="text-left py-2 font-semibold">Día</th>
+              <th class="text-left py-2 font-semibold">Festivo</th>
+              <th class="text-left py-2 font-semibold">Ámbito</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cal.festivos.map((f) => (
+              <tr class:list={['border-b border-outline-variant', f.ambito === 'Local' && 'bg-tertiary-fixed/40']}>
+                <td class="py-2 font-semibold">{f.etiqueta}</td>
+                <td class="py-2 capitalize">{f.dia}</td>
+                <td class="py-2">{f.nombre}</td>
+                <td class:list={['py-2', f.ambito === 'Local' && 'font-bold text-on-tertiary-fixed']}>{f.ambito}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-text-secondary">
+        {citaLocales(municipio)}{' '}
+        <a href={municipio.fuente.url} class="text-primary hover:underline" target="_blank" rel="noopener">Ver en el boletín</a>
+      </p>
+
+      <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Qué tiene de particular el calendario de {municipio.nombre}</h2>
+      <p class="leading-relaxed">{texto.parrafo}</p>
+
+      <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Puentes de 2027 en {municipio.nombre}</h2>
+      <p class="mb-4">Los tramos de tres días o más sin trabajar, y los que salen cogiendo un solo día laborable.</p>
+      <h3 class="font-bold text-on-surface mb-2">Sin gastar vacaciones</h3>
+      <ul class="list-disc pl-6 space-y-1 mb-4">
+        {cal.puentesSin.map((p) => (
+          <li>{etiquetaRango(p.inicio, p.fin, p.dias)}</li>
+        ))}
+      </ul>
+      <h3 class="font-bold text-on-surface mb-2">Cogiendo un día</h3>
+      <ul class="list-disc pl-6 space-y-1">
+        {cal.puentesCon.map((p) => (
+          <li>{etiquetaConDia(p)}</li>
+        ))}
+      </ul>
+
+      <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Días laborables en {municipio.nombre} en 2027</h2>
+      <p class="mb-2">{cal.laborables} días laborables en 2027.</p>
+      <p class="mb-4">Son también los días hábiles para plazos: el art. 30.2 de la Ley 39/2015 excluye sábados, domingos y festivos.</p>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b-2 border-outline-variant">
+              <th class="text-left py-2 font-semibold">Mes</th>
+              <th class="text-right py-2 font-semibold">Días laborables</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cal.laborablesPorMes.map((n, i) => (
+              <tr class="border-b border-outline-variant">
+                <td class="py-2">{MESES[i]}</td>
+                <td class="py-2 text-right font-semibold">{n}</td>
+              </tr>
+            ))}
+            <tr>
+              <td class="py-2 font-bold">Total</td>
+              <td class="py-2 text-right font-bold">{cal.laborables}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <a href={`/#comunidad=${municipio.ccaa}`} class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-[16px]">calculate</span>
+        Calcula fechas concretas (resta tú las 2 locales de {municipio.nombre})
+      </a>
+
+      <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Calendario 2027 de {municipio.nombre} mes a mes</h2>
+      <CalendarioAnual comunidad={municipio.ccaa} year={2027} locales={locales.map((f) => ({ fecha: f.fecha, nombre: f.nombre }))} />
+
+      <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Otras ciudades de {deLaComunidad}</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        {hermanas.map((h) => (
+          <li>
+            <a href={`/calendario-laboral-${h.id}-2027/`} class="text-primary hover:underline">Calendario laboral {h.nombre} 2027</a>
+          </li>
+        ))}
+        <li>
+          <a href={urlCcaa} class="text-primary hover:underline">Festivos {comunidad}</a>
+        </li>
+        <li>
+          <a href="/festivos-locales-espana/" class="text-primary hover:underline">Festivos locales en España</a>
+        </li>
+        <li>
+          <a href="/calendario-laboral-2027/" class="text-primary hover:underline">Calendario laboral 2027</a>
+        </li>
+        <li>
+          <a href="/festivos-perdidos-2027/" class="text-primary hover:underline">Festivos perdidos 2027</a>
+        </li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Preguntas frecuentes</h2>
+      <section id="preguntas-frecuentes" class="space-y-5">
+        {faqs.map((p) => (
+          <div>
+            <h3 class="font-bold text-on-surface">{p.nombre}</h3>
+            <p class="text-text-secondary">{p.texto}</p>
+          </div>
+        ))}
+      </section>
+
+      <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Fuentes oficiales</h2>
+      <ul class="list-disc pl-6 space-y-2 text-sm">
+        <li>
+          <a href={municipio.fuente.url} class="text-primary hover:underline" target="_blank" rel="noopener">{municipio.fuente.boletin} n.º {municipio.fuente.numero}</a>
+          {' · '}
+          <a href={municipio.fuente.url_pdf} class="text-primary hover:underline" target="_blank" rel="noopener">PDF</a>
+          {municipio.fuente.url_original && (
+            <>
+              {' · '}
+              <a href={municipio.fuente.url_original} class="text-primary hover:underline" target="_blank" rel="noopener">Boletín anterior, sustituido por la corrección</a>
+            </>
+          )}
+        </li>
+        <li>{fuenteAutonomica(municipio.ccaa)}</li>
+        <li>
+          <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254" class="text-primary hover:underline" target="_blank" rel="noopener">Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo (BOE-A-2026-21254).</a>
+        </li>
+      </ul>
+    </article>
+  </main>
+</Layout>

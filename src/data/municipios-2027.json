@@ -1,0 +1,167 @@
+[
+  {
+    "id": "valencia",
+    "nombre": "Valencia",
+    "ccaa": "valencia",
+    "provincia": "Valencia",
+    "locales": [
+      {
+        "fecha": "2027-01-22",
+        "nombre": "San Vicente Mártir, patrón de la ciudad de València"
+      },
+      {
+        "fecha": "2027-04-05",
+        "nombre": "San Vicente Ferrer, patrón de la Comunidad Valenciana"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Valencia",
+      "numero": 224,
+      "fecha": "2026-11-20",
+      "disposicion": "Anuncio 2026/14547: corrección de errores del anuncio 2026/14151 (BOP n.º 223, de 19/11/2026), que publica íntegro el anexo de la Resolución de 10 de noviembre de 2026, de la Dirección Territorial de Vivienda, Empleo, Juventud e Igualdad de Valencia, por la que se aprueba el calendario de fiestas locales de la provincia de Valencia para 2027",
+      "pagina": "pág. 14",
+      "url": "https://bop.dival.es/bop/xhtml/portal.xhtml?registro=2026%2F14547",
+      "url_pdf": "https://sede.gva.es/descarregues/2026/11/165775-BOP_VALENCIA_COMPLETO.pdf",
+      "csv": "BOPV-2026/14547"
+    },
+    "publicado": true,
+    "nombre_boletin": "VALÈNCIA"
+  },
+  {
+    "id": "zaragoza",
+    "nombre": "Zaragoza",
+    "ccaa": "aragon",
+    "provincia": "Zaragoza",
+    "locales": [
+      {
+        "fecha": "2027-01-29",
+        "nombre": "San Valero"
+      },
+      {
+        "fecha": "2027-03-05",
+        "nombre": "Cincomarzada"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de Aragón",
+      "numero": 230,
+      "fecha": "2026-11-27",
+      "disposicion": "Resolución de 13 de noviembre de 2026, del Director General de Trabajo, por la que se determinan las fiestas laborales, de carácter retribuido, no recuperables e inhábiles, para el año 2027, en los municipios de las provincias de Huesca, Teruel y Zaragoza",
+      "pagina": "pág. 25 de la disposición (anexo, provincia de Zaragoza)",
+      "url": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808",
+      "url_pdf": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808",
+      "csv": "BOA20261127012"
+    },
+    "publicado": true,
+    "nombre_boletin": "Zaragoza"
+  },
+  {
+    "id": "vigo",
+    "nombre": "Vigo",
+    "ccaa": "galicia",
+    "provincia": "Pontevedra",
+    "locales": [
+      {
+        "fecha": "2027-03-29",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-08-16",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Diario Oficial de Galicia",
+      "numero": 204,
+      "fecha": "2026-10-26",
+      "disposicion": "Resolución de 15 de octubre de 2026, de la Secretaría General de Empleo y Relaciones Laborales, por la que se da publicidad a las fiestas laborales de carácter local para el año 2027 (anexo IV, provincia de Pontevedra, n.º 57)",
+      "pagina": "pág. 53730",
+      "url": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html",
+      "url_pdf": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "Vigo"
+  },
+  {
+    "id": "sevilla",
+    "nombre": "Sevilla",
+    "ccaa": "andalucia",
+    "provincia": "Sevilla",
+    "locales": [
+      {
+        "fecha": "2027-04-14",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-05-27",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Junta de Andalucía",
+      "numero": 210,
+      "fecha": "2026-10-29",
+      "disposicion": "Resolución de 23 de octubre de 2026, de la Dirección General de Trabajo, Seguridad y Salud Laboral, por la que se publica la relación de fiestas locales de los municipios de la Comunidad Autónoma de Andalucía para el año 2027",
+      "pagina": "página 14189/21",
+      "url": "https://www.juntadeandalucia.es/boja/2026/210/25",
+      "url_pdf": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "SEVILLA"
+  },
+  {
+    "id": "alicante",
+    "nombre": "Alicante",
+    "ccaa": "valencia",
+    "provincia": "Alicante",
+    "locales": [
+      {
+        "fecha": "2027-04-08",
+        "nombre": "Festividad de Santa Faz"
+      },
+      {
+        "fecha": "2027-06-24",
+        "nombre": "Sant Joan, Fogueres de Sant Joan, fiestas oficiales de la ciudad"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Alicante",
+      "numero": 224,
+      "fecha": "2026-11-24",
+      "disposicion": "Edicto 8970/2026: Resolución de 18 de noviembre de 2026 de la Dirección Territorial de Vivienda, Empleo, Juventud e Igualdad de Alicante, de rectificación de errores, que publica el anexo definitivo y sustituye al de la Resolución de 29 de octubre de 2026 (BOP n.º 210, de 04/11/2026, edicto 8352/2026, pág. 3, con las mismas fechas para Alicante)",
+      "pagina": "pág. 5",
+      "url": "https://habitatge.gva.es/documents/21189/417703197/BOP+ALICANTE+COMPLETO.pdf/02a2870a-8d5c-8ef6-5402-fc17b9d4c52c",
+      "url_pdf": "https://habitatge.gva.es/documents/21189/417703197/BOP+ALICANTE+COMPLETO.pdf/02a2870a-8d5c-8ef6-5402-fc17b9d4c52c",
+      "url_original": "https://sede.gva.es/descarregues/2026/11/165771-BOP_ALICANTE.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "ALICANTE"
+  },
+  {
+    "id": "malaga",
+    "nombre": "Málaga",
+    "ccaa": "andalucia",
+    "provincia": "Málaga",
+    "locales": [
+      {
+        "fecha": "2027-08-19",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-09-08",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Junta de Andalucía",
+      "numero": 210,
+      "fecha": "2026-10-29",
+      "disposicion": "Resolución de 23 de octubre de 2026, de la Dirección General de Trabajo, Seguridad y Salud Laboral, por la que se publica la relación de fiestas locales de los municipios de la Comunidad Autónoma de Andalucía para el año 2027",
+      "pagina": "página 14189/18",
+      "url": "https://www.juntadeandalucia.es/boja/2026/210/25",
+      "url_pdf": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "MÁLAGA"
+  }
+]

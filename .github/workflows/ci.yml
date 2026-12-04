@@ -33,3 +33,6 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: HTML de las ciudades
+        run: npm run test:dist
