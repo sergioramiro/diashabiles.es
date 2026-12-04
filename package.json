@@ -7,10 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/comprobar-madrid-2027.mjs",
     "preview": "astro preview",
     "test": "vitest run",
-    "check": "vitest run && astro build",
+    "check": "vitest run && npm run build",
     "astro": "astro"
   },
   "dependencies": {

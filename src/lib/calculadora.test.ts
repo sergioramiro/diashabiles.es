@@ -71,6 +71,12 @@ describe('calcularDias', () => {
     }).length;
     expect(r.diasLaborables + r.finesDeSemana + festivosEntreSemana).toBe(365);
   });
+
+  it('cuenta 251 días laborables y los mismos hábiles en Madrid en 2027', () => {
+    const r = calcularDias('2027-01-01', '2027-12-31', 'madrid');
+    expect(r.diasLaborables).toBe(251);
+    expect(r.diasHabiles).toBe(251);
+  });
 });
 
 describe('COMUNIDADES', () => {
