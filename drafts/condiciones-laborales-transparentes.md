@@ -9,7 +9,7 @@ keywords:
   - contrato de trabajo información obligatoria
   - periodo de prueba justificación
   - algoritmos laborales transparencia
-author: Carlos Méndez
+author: Equipo de diashabiles.es
 date: 2026-09-15
 draft: false
 ---

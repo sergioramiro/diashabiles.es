@@ -10,7 +10,7 @@ keywords:
   - 26 diciembre 2027
   - San Esteban 2027
   - Navidad 2027
-author: Carlos Méndez
+author: Equipo de diashabiles.es
 date: 2026-09-14
 draft: true
 ---
