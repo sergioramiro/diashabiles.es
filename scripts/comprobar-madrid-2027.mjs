@@ -193,10 +193,10 @@ for (const f of htmlFiles) {
   if (n) entrantes.set(rel(f), n);
 }
 igualCuenta(entrantes, {
-  [path.join('calendario-laboral-2027', 'index.html')]: 3,
+  [path.join('calendario-laboral-2027', 'index.html')]: 4,
   [path.join('festivos-perdidos-2027', 'index.html')]: 1,
   [path.join('dias-inhabiles-2027', 'index.html')]: 1,
-  [path.join('festivos-locales-espana', 'index.html')]: 1,
+  [path.join('festivos-locales-espana', 'index.html')]: 2,
 }, 'enlaces que llegan al artículo');
 
 const conPersona = [];
@@ -220,5 +220,5 @@ if (errores.length) {
 console.log('comprobar-madrid-2027: OK');
 console.log('- dist/comunidad/madrid/ no existe; el 301 está al principio de _redirects');
 console.log('- sitemap-0.xml incluye el artículo y no la ficha');
-console.log('- 6 enlaces al artículo desde 4 páginas; 10 enlaces internos en <main>');
+console.log('- 8 enlaces al artículo desde 4 páginas; 10 enlaces internos en <main>');
 console.log('- title de 59 caracteres, canónica propia, 5 FAQ idénticas, autor Equipo de diashabiles.es');
