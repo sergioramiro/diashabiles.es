@@ -1,0 +1,53 @@
+---
+import { CSS_WIDGET, fechaVisible, urlAbsoluta, type Insertable } from '../lib/insertar-calendario';
+
+interface Props {
+  item: Insertable;
+  encabezado: string;
+}
+
+const { item, encabezado } = Astro.props;
+const destino = urlAbsoluta(item.rutaDestino);
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <title>{item.titulo}</title>
+  <style is:inline set:html={CSS_WIDGET}></style>
+</head>
+<body>
+  <main>
+    <h1>{encabezado}</h1>
+    <table>
+      <caption>{item.festivos.length} festivos, con la fecha y el nombre.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Fecha</th>
+          <th scope="col">Festivo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {item.festivos.map((festivo) => (
+          <tr>
+            <td><time datetime={festivo.fecha}>{fechaVisible(festivo.fecha)}</time></td>
+            <td>
+              {festivo.nombre}
+              {festivo.nota && <> ({festivo.nota})</>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>Fuente: {item.fuente}</p>
+    <p>{item.actualizado}</p>
+    {item.aviso && <p>{item.aviso}</p>}
+  </main>
+  <footer>
+    <a href={destino} target="_blank" rel="noopener">{item.ancla}</a>
+  </footer>
+</body>
+</html>

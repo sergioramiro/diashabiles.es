@@ -21,3 +21,17 @@
 
 /*.ico
   Cache-Control: public, max-age=86400
+
+# Widgets /insertar/: se pueden mostrar en un iframe desde cualquier dominio.
+# En las cabeceras de Netlify, * no atraviesa «/». El resto del sitio no cambia.
+/insertar
+  Content-Security-Policy: frame-ancestors *
+
+/insertar/
+  Content-Security-Policy: frame-ancestors *
+
+/insertar/*
+  Content-Security-Policy: frame-ancestors *
+
+/insertar/*/*
+  Content-Security-Policy: frame-ancestors *

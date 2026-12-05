@@ -1,0 +1,8 @@
+---
+import InsertarCalendario from '../../components/InsertarCalendario.astro';
+import { insertableNacional } from '../../lib/insertar-calendario';
+
+const item = insertableNacional();
+---
+
+<InsertarCalendario item={item} encabezado={item.encabezado} />
