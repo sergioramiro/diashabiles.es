@@ -1,0 +1,15 @@
+---
+import InsertarCalendario from '../../../components/InsertarCalendario.astro';
+import { ANIO, insertablesComunidad } from '../../../lib/insertar-calendario';
+
+export function getStaticPaths() {
+  return insertablesComunidad().map((item) => ({
+    params: { comunidad: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+---
+
+<InsertarCalendario item={item} encabezado={`Festivos de ${item.nombre} en ${ANIO}`} />

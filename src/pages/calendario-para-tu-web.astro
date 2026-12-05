@@ -1,0 +1,204 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { textosCalendarioParaTuWeb as textos } from '../contenido/calendario-para-tu-web';
+import {
+  ALTO_IFRAME,
+  insertableNacional,
+  insertables,
+  insertablesCiudad,
+  insertablesComunidad,
+  snippetHtml,
+  snippetIframe,
+} from '../lib/insertar-calendario';
+
+const canonical = 'https://diashabiles.es/calendario-para-tu-web/';
+const nacional = insertableNacional();
+const comunidades = insertablesComunidad()
+  .slice()
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+const ciudades = insertablesCiudad();
+
+const catalogo = Object.fromEntries(
+  insertables().map((item) => [
+    item.clave,
+    {
+      src: item.rutaInsertar,
+      title: item.titulo,
+      iframe: snippetIframe(item),
+      html: snippetHtml(item),
+    },
+  ]),
+);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: textos.title,
+  description: textos.description,
+  url: canonical,
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Equipo de diashabiles.es' },
+  publisher: { '@type': 'Organization', name: 'Equipo de diashabiles.es' },
+};
+---
+
+<Layout title={textos.title} description={textos.description} canonical={canonical}>
+  <Fragment slot="json-ld">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <main class="max-w-3xl mx-auto px-4 py-12 sm:py-16">
+    <nav class="mb-8 text-sm text-text-secondary">
+      <a href="/" class="hover:text-primary transition-colors">Inicio</a>
+      <span class="mx-2">·</span>
+      <span class="text-on-surface">{textos.miga}</span>
+    </nav>
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-on-surface leading-tight mb-4">
+      {textos.h1}
+    </h1>
+
+    <div class="space-y-6 text-lg text-text-secondary leading-relaxed mb-8">
+      {textos.parrafos.map((parrafo) => <p>{parrafo}</p>)}
+    </div>
+
+    <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">{textos.condicionesTitulo}</h2>
+    <div class="space-y-6 text-lg text-text-secondary leading-relaxed mb-8">
+      {textos.condiciones.map((linea) => <p>{linea}</p>)}
+    </div>
+
+    <div class="space-y-6">
+      <div>
+        <label for="selector-calendario" class="block text-sm font-semibold text-on-surface mb-2">
+          {textos.etiquetaSelector}
+        </label>
+        <p id="ayuda-selector" class="text-sm text-text-secondary mb-2">{textos.ayudaSelector}</p>
+        <select
+          id="selector-calendario"
+          aria-describedby="ayuda-selector"
+          class="w-full h-11 px-3 rounded-lg bg-surface-base border border-border-strong text-on-surface text-sm focus:outline-none focus:border-primary"
+        >
+          <option value={nacional.clave}>{textos.opcionNacional}</option>
+          <optgroup label={textos.grupoComunidades}>
+            {comunidades.map((item) => (
+              <option value={item.clave}>{item.nombre}</option>
+            ))}
+          </optgroup>
+          <optgroup label={textos.grupoCiudades}>
+            {ciudades.map((item) => (
+              <option value={item.clave}>{item.nombre}</option>
+            ))}
+          </optgroup>
+        </select>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold text-on-surface mb-2">{textos.etiquetaVista}</h2>
+        <iframe
+          id="vista-previa"
+          src={nacional.rutaInsertar}
+          title={nacional.titulo}
+          loading="lazy"
+          width="100%"
+          height={ALTO_IFRAME}
+          style="border:0"
+        ></iframe>
+      </div>
+
+      <div>
+        <label for="codigo-iframe" class="block text-sm font-semibold text-on-surface mb-2">
+          {textos.etiquetaIframe}
+        </label>
+        <textarea
+          id="codigo-iframe"
+          readonly
+          rows="4"
+          spellcheck="false"
+          class="w-full rounded-lg border border-border-strong bg-surface-base px-3 py-2 font-mono text-sm text-on-surface"
+        >{snippetIframe(nacional)}</textarea>
+        <button
+          id="copiar-iframe"
+          type="button"
+          class="mt-3 h-11 px-6 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:opacity-90 transition-opacity"
+        >
+          {textos.botonCopiar}
+        </button>
+      </div>
+
+      <div>
+        <label for="codigo-html" class="block text-sm font-semibold text-on-surface mb-2">
+          {textos.etiquetaHtml}
+        </label>
+        <textarea
+          id="codigo-html"
+          readonly
+          rows="8"
+          spellcheck="false"
+          class="w-full rounded-lg border border-border-strong bg-surface-base px-3 py-2 font-mono text-sm text-on-surface"
+        >{snippetHtml(nacional)}</textarea>
+        <button
+          id="copiar-html"
+          type="button"
+          class="mt-3 h-11 px-6 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:opacity-90 transition-opacity"
+        >
+          {textos.botonHtml}
+        </button>
+        <p
+          id="aviso-copia"
+          class="mt-2 text-sm text-text-secondary"
+          aria-live="polite"
+          data-ok={textos.avisoCopiado}
+          data-fallo={textos.avisoFallo}
+        ></p>
+      </div>
+    </div>
+  </main>
+
+  <script type="application/json" id="catalogo-insertar" is:inline set:html={JSON.stringify(catalogo)} />
+  <script is:inline>
+    (function () {
+      var sel = document.getElementById('selector-calendario');
+      var marco = document.getElementById('vista-previa');
+      var codigoIframe = document.getElementById('codigo-iframe');
+      var codigoHtml = document.getElementById('codigo-html');
+      var botonIframe = document.getElementById('copiar-iframe');
+      var botonHtml = document.getElementById('copiar-html');
+      var aviso = document.getElementById('aviso-copia');
+      var nodo = document.getElementById('catalogo-insertar');
+      if (!sel || !marco || !codigoIframe || !codigoHtml || !botonIframe || !botonHtml || !aviso || !nodo) return;
+      var catalogo = JSON.parse(nodo.textContent || '{}');
+      var avisoCopiado = aviso.getAttribute('data-ok') || '';
+      var avisoFallo = aviso.getAttribute('data-fallo') || '';
+
+      function aplicar() {
+        var ficha = catalogo[sel.value];
+        if (!ficha) return;
+        marco.src = ficha.src;
+        marco.title = ficha.title;
+        codigoIframe.value = ficha.iframe;
+        codigoHtml.value = ficha.html;
+        aviso.textContent = '';
+      }
+
+      function copiar(area) {
+        var texto = area.value;
+        function ok() { aviso.textContent = avisoCopiado; }
+        function fallo() { aviso.textContent = avisoFallo; }
+        function aMano() {
+          area.focus();
+          area.select();
+          try { return document.execCommand('copy'); } catch (e) { return false; }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(ok, function () { aMano() ? ok() : fallo(); });
+          return;
+        }
+        aMano() ? ok() : fallo();
+      }
+
+      sel.addEventListener('change', aplicar);
+      botonIframe.addEventListener('click', function () { copiar(codigoIframe); });
+      botonHtml.addEventListener('click', function () { copiar(codigoHtml); });
+    })();
+  </script>
+</Layout>
