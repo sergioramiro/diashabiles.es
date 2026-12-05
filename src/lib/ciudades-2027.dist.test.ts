@@ -92,7 +92,7 @@ describe('HTML de las seis ciudades', () => {
     });
   }
 
-  it('enlaza las ciudades sin cambiar el title y con autor de la organización en las páginas que ya existían', () => {
+  it('enlaza las ciudades, mantiene el title del hub y usa los titles nuevos de comunidad', () => {
     const calendario = html('dist/calendario-laboral-2027/index.html');
     expect(calendario).toMatch(/<title>Festivos 2027 del BOE: calendario por comunidad y puentes<\/title>/);
     expect(texto(calendario.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1])).toBe('Festivos 2027 en España: calendario laboral oficial por comunidad');
@@ -121,14 +121,14 @@ describe('HTML de las seis ciudades', () => {
     expect(locales).not.toContain('href="/comunidad/madrid');
 
     const andalucia = html('dist/comunidad/andalucia/index.html');
-    expect(andalucia).toMatch(/<title>Calendario Laboral Andalucía 2027 — Festivos y Días Hábiles<\/title>/);
+    expect(andalucia).toMatch(/<title>Festivos Andalucía 2027: calendario laboral y puentes<\/title>/);
     expect(andalucia).toContain('Calendario laboral por ciudades');
     expect(andalucia.indexOf('Festivos autonómicos de Andalucía')).toBeLessThan(andalucia.indexOf('Calendario laboral por ciudades'));
     expect(andalucia).toContain('Calendario laboral Sevilla 2027');
     expect(andalucia).toContain('Calendario laboral Málaga 2027');
 
     const valencia = html('dist/comunidad/valencia/index.html');
-    expect(valencia).toMatch(/<title>Festivos Valencia 2027 — Calendario Laboral Comunitario<\/title>/);
+    expect(valencia).toMatch(/<title>Festivos Comunitat Valenciana 2027: calendario y puentes<\/title>/);
     expect(valencia).toContain('Calendario laboral Valencia 2027');
     expect(valencia).toContain('Calendario laboral Alicante 2027');
 

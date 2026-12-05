@@ -1,0 +1,570 @@
+---
+import Layout from '../layouts/Layout.astro';
+import festivosData from '../data/festivos-2027.json';
+import { urlComunidad } from '../lib/rutas';
+import {
+  etiquetaRango,
+  municipiosPublicados,
+  nombreLocal,
+  parseFecha,
+  puentesConUnDia,
+  puentesSinVacaciones,
+  type PuenteDia,
+  type PuenteLibre,
+} from '../lib/calendario-municipio';
+
+/**
+ * Las tablas salen de puentesSinVacaciones y puentesConUnDia sobre el set de
+ * cada comunidad (las filas de festivos-2027.json, sin mezclar el listado
+ * nacional) y, en las ciudades, ese set más las locales de municipios-2027.json.
+ * Los nombres de festivo son los del JSON.
+ */
+
+const title = 'Puentes 2027: todos los de España por comunidad autónoma';
+const description = 'Puentes de 2027 en España por comunidad: Semana Santa, el 12 de octubre y diciembre, las ciudades y los festivos que caen en sábado.';
+const h1 = 'Puentes 2027 en España: comunidad por comunidad';
+const canonical = 'https://diashabiles.es/puentes-2027/';
+const fechaPublicacion = '2026-12-05';
+
+const DN = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MES = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
+
+interface FestivoNombrado {
+  fecha: string;
+  nombre: string;
+}
+
+interface Lugar {
+  id: string;
+  nombre: string;
+  href: string;
+  festivos: FestivoNombrado[];
+  fechas: Set<string>;
+}
+
+interface GrupoRango {
+  inicio: string;
+  fin: string;
+  dias: number;
+  lugares: { lugar: Lugar; nombres: string[] }[];
+}
+
+interface GrupoDia extends GrupoRango {
+  fecha: string;
+}
+
+const comunidadesJson = festivosData.comunidades as Record<
+  string,
+  { nombre: string; festivos: FestivoNombrado[] }
+>;
+
+const comunidades: Lugar[] = Object.entries(comunidadesJson).map(([id, com]) => {
+  const festivos = com.festivos.map((f) => ({ fecha: f.fecha, nombre: f.nombre }));
+  return {
+    id,
+    nombre: com.nombre,
+    href: urlComunidad(id),
+    festivos,
+    fechas: new Set(festivos.map((f) => f.fecha)),
+  };
+});
+
+const porId = Object.fromEntries(comunidades.map((c) => [c.id, c]));
+
+const ciudades: Lugar[] = municipiosPublicados().map((m) => {
+  const base = porId[m.ccaa];
+  if (!base) throw new Error(`Comunidad desconocida para ${m.id}: ${m.ccaa}`);
+  const festivos = [
+    ...base.festivos,
+    ...m.locales.map((l) => ({ fecha: l.fecha, nombre: nombreLocal(l.nombre) })),
+  ];
+  return {
+    id: m.id,
+    nombre: m.nombre,
+    href: `/calendario-laboral-${m.id}-2027/`,
+    festivos,
+    fechas: new Set(festivos.map((f) => f.fecha)),
+  };
+});
+
+const hrefCiudad = Object.fromEntries(ciudades.map((c) => [c.id, c.href]));
+
+function listaNatural(partes: string[]): string {
+  if (partes.length <= 1) return partes[0] ?? '';
+  if (partes.length === 2) return `${partes[0]} y ${partes[1]}`;
+  return `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`;
+}
+
+function nombresEntreSemana(lugar: Lugar, inicio: string, fin: string): string[] {
+  const vistos = new Set<string>();
+  const nombres: string[] = [];
+  for (const festivo of lugar.festivos) {
+    if (festivo.fecha < inicio || festivo.fecha > fin || vistos.has(festivo.nombre)) continue;
+    const dia = parseFecha(festivo.fecha).getDay();
+    if (dia === 0 || dia === 6) continue;
+    vistos.add(festivo.nombre);
+    nombres.push(festivo.nombre);
+  }
+  return nombres;
+}
+
+function textoLargos(lugar: Lugar, puentes: PuenteLibre[]): string {
+  return puentes
+    .map((p) => {
+      const nombres = nombresEntreSemana(lugar, p.inicio, p.fin);
+      const base = etiquetaRango(p.inicio, p.fin, p.dias);
+      return nombres.length ? `${base}: ${listaNatural(nombres)}` : base;
+    })
+    .join(' · ');
+}
+
+function diaLargo(iso: string): string {
+  const fecha = parseFecha(iso);
+  const dia = DN[fecha.getDay()];
+  return `${dia.charAt(0).toUpperCase()}${dia.slice(1)} ${fecha.getDate()} de ${MES[fecha.getMonth()]}`;
+}
+
+function cuentaPor<T>(lugares: Lugar[], puentesDe: (fechas: Set<string>) => T[], clave: (p: T) => string): Map<string, number> {
+  const cuentas = new Map<string, number>();
+  for (const lugar of lugares) {
+    for (const puente of puentesDe(lugar.fechas)) {
+      const k = clave(puente);
+      cuentas.set(k, (cuentas.get(k) ?? 0) + 1);
+    }
+  }
+  return cuentas;
+}
+
+const claveRango = (p: { inicio: string; fin: string }) => `${p.inicio}|${p.fin}`;
+const claveDia = (p: PuenteDia) => `${p.fecha}|${p.inicio}|${p.fin}`;
+const umbralCasiTodas = comunidades.length - 1;
+
+const cuentaTres = cuentaPor(
+  comunidades,
+  (fechas) => puentesSinVacaciones(fechas).filter((p) => p.dias === 3),
+  claveRango,
+);
+const cuentaDia = cuentaPor(comunidades, puentesConUnDia, claveDia);
+
+const esTresComun = (p: PuenteLibre) => (cuentaTres.get(claveRango(p)) ?? 0) >= umbralCasiTodas;
+const esDiaComun = (p: PuenteDia) => (cuentaDia.get(claveDia(p)) ?? 0) >= umbralCasiTodas;
+
+function agruparTres(autonomicas: Lugar[], municipios: Lugar[]): GrupoRango[] {
+  const grupos = new Map<string, GrupoRango>();
+  for (const lugar of autonomicas) {
+    for (const puente of puentesSinVacaciones(lugar.fechas)) {
+      if (puente.dias !== 3 || esTresComun(puente)) continue;
+      const k = claveRango(puente);
+      let grupo = grupos.get(k);
+      if (!grupo) {
+        grupo = { inicio: puente.inicio, fin: puente.fin, dias: puente.dias, lugares: [] };
+        grupos.set(k, grupo);
+      }
+      grupo.lugares.push({ lugar, nombres: nombresEntreSemana(lugar, puente.inicio, puente.fin) });
+    }
+  }
+  for (const lugar of municipios) {
+    for (const puente of puentesSinVacaciones(lugar.fechas)) {
+      if (puente.dias !== 3 || esTresComun(puente)) continue;
+      const grupo = grupos.get(claveRango(puente));
+      if (!grupo) continue;
+      grupo.lugares.push({ lugar, nombres: nombresEntreSemana(lugar, puente.inicio, puente.fin) });
+    }
+  }
+  return [...grupos.values()].sort((a, b) => a.inicio.localeCompare(b.inicio));
+}
+
+function escapar(texto: string): string {
+  return texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function htmlDonde(lugares: { lugar: Lugar; nombres: string[] }[]): string {
+  return lugares
+    .map((item) => {
+      const enlace = `<a href="${item.lugar.href}" class="text-primary hover:underline">${escapar(item.lugar.nombre)}</a>`;
+      return item.nombres.length ? `${enlace} (${escapar(item.nombres.join(', '))})` : enlace;
+    })
+    .join(', ');
+}
+
+function agruparDias(lugares: Lugar[]): GrupoDia[] {
+  const grupos = new Map<string, GrupoDia>();
+  for (const lugar of lugares) {
+    for (const puente of puentesConUnDia(lugar.fechas)) {
+      if (esDiaComun(puente)) continue;
+      const k = claveDia(puente);
+      let grupo = grupos.get(k);
+      if (!grupo) {
+        grupo = {
+          fecha: puente.fecha,
+          inicio: puente.inicio,
+          fin: puente.fin,
+          dias: puente.dias,
+          lugares: [],
+        };
+        grupos.set(k, grupo);
+      }
+      grupo.lugares.push({ lugar, nombres: nombresEntreSemana(lugar, puente.inicio, puente.fin) });
+    }
+  }
+  return [...grupos.values()].sort((a, b) => a.fecha.localeCompare(b.fecha) || a.inicio.localeCompare(b.inicio));
+}
+
+const filasCuatro = comunidades.map((lugar) => ({
+  lugar,
+  texto: textoLargos(
+    lugar,
+    puentesSinVacaciones(lugar.fechas).filter((p) => p.dias >= 4),
+  ),
+}));
+
+const filasTres = agruparTres(comunidades, ciudades);
+const filasDia = agruparDias([...comunidades, ...ciudades]);
+
+function tieneLibre(id: string, inicio: string, fin: string, dias: number): boolean {
+  return puentesSinVacaciones(porId[id].fechas).some((p) => p.inicio === inicio && p.fin === fin && p.dias === dias);
+}
+
+function tieneDia(id: string, fecha: string, inicio: string, fin: string, dias: number): boolean {
+  return puentesConUnDia(porId[id].fechas).some(
+    (p) => p.fecha === fecha && p.inicio === inicio && p.fin === fin && p.dias === dias,
+  );
+}
+
+function exige(condicion: boolean, mensaje: string): void {
+  if (!condicion) throw new Error(`Puentes 2027: el cálculo no coincide con el texto. ${mensaje}`);
+}
+
+const diasClave: Record<string, number> = {
+  '2027-01-01': 5,
+  '2027-03-19': 5,
+  '2027-03-25': 4,
+  '2027-03-26': 5,
+  '2027-03-29': 1,
+  '2027-05-01': 6,
+  '2027-08-15': 0,
+  '2027-08-16': 1,
+  '2027-10-11': 1,
+  '2027-10-12': 2,
+  '2027-11-01': 1,
+  '2027-12-03': 5,
+  '2027-12-06': 1,
+  '2027-12-07': 2,
+  '2027-12-08': 3,
+  '2027-12-25': 6,
+};
+for (const [iso, dia] of Object.entries(diasClave)) {
+  exige(parseFecha(iso).getDay() === dia, `${iso} no cae en el día esperado`);
+}
+
+exige(comunidades.length === 19, `hay ${comunidades.length} comunidades, no 19`);
+for (const lugar of comunidades) {
+  exige(tieneLibre(lugar.id, '2027-01-01', '2027-01-03', 3), `${lugar.id} no tiene el 1–3 de enero`);
+  exige(tieneLibre(lugar.id, '2027-10-30', '2027-11-01', 3), `${lugar.id} no tiene el 30 de octubre–1 de noviembre`);
+  if (lugar.id === 'navarra') {
+    exige(tieneLibre(lugar.id, '2027-12-03', '2027-12-06', 4), 'Navarra no tiene el 3–6 de diciembre');
+    exige(!tieneLibre(lugar.id, '2027-12-04', '2027-12-06', 3), 'Navarra aún separa el 4–6 de diciembre');
+    exige(tieneDia(lugar.id, '2027-12-07', '2027-12-03', '2027-12-08', 6), 'Navarra no une el 3–8 de diciembre');
+  } else {
+    exige(tieneLibre(lugar.id, '2027-12-04', '2027-12-06', 3), `${lugar.id} no tiene el 4–6 de diciembre`);
+    exige(tieneDia(lugar.id, '2027-12-07', '2027-12-04', '2027-12-08', 5), `${lugar.id} no tiene el 4–8 de diciembre`);
+  }
+  if (lugar.id === 'extremadura') {
+    exige(tieneLibre(lugar.id, '2027-10-09', '2027-10-12', 4), 'Extremadura no tiene el 9–12 de octubre sin vacaciones');
+    exige(!puentesConUnDia(lugar.fechas).some((p) => p.fecha === '2027-10-11'), 'Extremadura aún pide el lunes 11');
+  } else {
+    exige(tieneDia(lugar.id, '2027-10-11', '2027-10-09', '2027-10-12', 4), `${lugar.id} no tiene el 9–12 de octubre`);
+  }
+}
+
+const cincoDias = ['islas_baleares', 'navarra', 'pais_vasco', 'la_rioja'];
+const cuatroDesdeEl26 = ['cataluna', 'valencia'];
+for (const lugar of comunidades) {
+  if (cincoDias.includes(lugar.id)) {
+    exige(tieneLibre(lugar.id, '2027-03-25', '2027-03-29', 5), `${lugar.id} no tiene Semana Santa de 5 días`);
+  } else if (cuatroDesdeEl26.includes(lugar.id)) {
+    exige(tieneLibre(lugar.id, '2027-03-26', '2027-03-29', 4), `${lugar.id} no tiene el 26–29 de marzo`);
+    exige(!lugar.fechas.has('2027-03-25'), `${lugar.id} sí tiene Jueves Santo`);
+  } else {
+    exige(tieneLibre(lugar.id, '2027-03-25', '2027-03-28', 4), `${lugar.id} no tiene el 25–28 de marzo`);
+  }
+}
+
+const trasladoAgosto = ['andalucia', 'aragon', 'asturias', 'canarias', 'castilla_y_leon', 'madrid'];
+const conAgosto = comunidades.filter((c) => tieneLibre(c.id, '2027-08-14', '2027-08-16', 3)).map((c) => c.id);
+exige(
+  conAgosto.join() === trasladoAgosto.join(),
+  `el 14–16 de agosto sale en ${conAgosto.join(', ')}`,
+);
+exige(!tieneLibre('cantabria', '2027-08-14', '2027-08-16', 3), 'Cantabria tiene puente de agosto');
+exige(porId.cantabria.fechas.has('2027-09-15'), 'Cantabria no tiene el 15 de septiembre');
+exige(porId.pais_vasco.fechas.has('2027-10-07') && parseFecha('2027-10-07').getDay() === 4, 'el 7 de octubre no es jueves en el País Vasco');
+exige(tieneDia('pais_vasco', '2027-10-08', '2027-10-07', '2027-10-10', 4), 'País Vasco no tiene el 7–10 de octubre');
+
+function diasInclusive(inicio: string, fin: string): number {
+  return (parseFecha(fin).getTime() - parseFecha(inicio).getTime()) / 86400000 + 1;
+}
+exige(diasInclusive('2027-03-19', '2027-03-28') === 10, 'del 19 al 28 no son 10 días');
+exige(diasInclusive('2027-03-19', '2027-03-29') === 11, 'del 19 al 29 no son 11 días');
+for (const id of ['galicia', 'madrid', 'murcia']) {
+  exige(porId[id].fechas.has('2027-03-19') && porId[id].fechas.has('2027-03-25'), `${id} no junta San José y Jueves Santo`);
+  exige(!porId[id].fechas.has('2027-03-29'), `${id} tiene Lunes de Pascua`);
+}
+exige(
+  porId.navarra.fechas.has('2027-03-19') && porId.navarra.fechas.has('2027-03-25') && porId.navarra.fechas.has('2027-03-29'),
+  'Navarra no junta San José, Jueves Santo y Lunes de Pascua',
+);
+exige(porId.valencia.fechas.has('2027-03-19') && porId.valencia.fechas.has('2027-03-29') && !porId.valencia.fechas.has('2027-03-25'), 'Comunitat Valenciana');
+for (const iso of ['2027-03-22', '2027-03-23', '2027-03-24', '2027-03-25']) {
+  exige(!porId.valencia.fechas.has(iso), `Valencia tiene festivo el ${iso}`);
+}
+
+function ciudadFechas(id: string): Set<string> {
+  const ciudad = ciudades.find((c) => c.id === id);
+  if (!ciudad) throw new Error(`Sin ciudad ${id}`);
+  return ciudad.fechas;
+}
+function ciudadTiene(id: string, inicio: string, fin: string, dias: number): boolean {
+  return puentesSinVacaciones(ciudadFechas(id)).some((p) => p.inicio === inicio && p.fin === fin && p.dias === dias);
+}
+function ciudadDia(id: string, fecha: string, inicio: string, fin: string, dias: number): boolean {
+  return puentesConUnDia(ciudadFechas(id)).some(
+    (p) => p.fecha === fecha && p.inicio === inicio && p.fin === fin && p.dias === dias,
+  );
+}
+exige(ciudadTiene('valencia', '2027-01-22', '2027-01-24', 3), 'Valencia 22–24 de enero');
+exige(ciudadTiene('valencia', '2027-04-03', '2027-04-05', 3), 'Valencia 3–5 de abril');
+exige(ciudadTiene('zaragoza', '2027-01-29', '2027-01-31', 3), 'Zaragoza 29–31 de enero');
+exige(ciudadTiene('zaragoza', '2027-03-05', '2027-03-07', 3), 'Zaragoza 5–7 de marzo');
+exige(ciudadTiene('vigo', '2027-03-25', '2027-03-29', 5), 'Vigo no alarga Semana Santa al 25–29');
+exige(ciudadTiene('vigo', '2027-08-14', '2027-08-16', 3), 'Vigo no tiene el 14–16 de agosto');
+exige(!tieneLibre('galicia', '2027-08-14', '2027-08-16', 3), 'Galicia traslada la Asunción');
+exige(ciudadDia('sevilla', '2027-05-28', '2027-05-27', '2027-05-30', 4), 'Sevilla Corpus');
+exige(!puentesConUnDia(ciudadFechas('sevilla')).some((p) => p.inicio <= '2027-04-14' && p.fin >= '2027-04-14'), 'La Feria de Abril abre un puente de un día');
+exige(ciudadDia('alicante', '2027-04-09', '2027-04-08', '2027-04-11', 4), 'Santa Faz');
+exige(ciudadDia('alicante', '2027-06-25', '2027-06-24', '2027-06-27', 4), 'Fogueres');
+exige(ciudadDia('malaga', '2027-08-20', '2027-08-19', '2027-08-22', 4), 'Málaga 19 de agosto');
+exige(!puentesConUnDia(ciudadFechas('malaga')).some((p) => p.fecha.startsWith('2027-09')), 'El 8 de septiembre abre un puente de un día en Málaga');
+
+const autor = { '@type': 'Organization', name: 'Equipo de diashabiles.es' };
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: h1,
+    description,
+    author: autor,
+    publisher: autor,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    datePublished: fechaPublicacion,
+    dateModified: fechaPublicacion,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://diashabiles.es/' },
+      { '@type': 'ListItem', position: 2, name: 'Puentes 2027', item: canonical },
+    ],
+  },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <Fragment slot="json-ld">
+    {jsonLd.map((bloque) => (
+      <script type="application/ld+json" set:html={JSON.stringify(bloque)} />
+    ))}
+  </Fragment>
+
+  <main class="max-w-3xl mx-auto px-4 py-12 sm:py-16">
+    <nav class="mb-8 text-sm text-text-secondary" aria-label="Migas">
+      <a href="/" class="hover:text-primary transition-colors">Inicio</a>
+      <span class="mx-2" aria-hidden="true">›</span>
+      <span class="text-on-surface">Puentes 2027</span>
+    </nav>
+
+    <article>
+      <header class="mb-8">
+        <p class="flex flex-wrap items-center gap-2 mb-3 text-sm text-text-secondary">
+          <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+          <span>Publicado el <time datetime={fechaPublicacion}>5 de diciembre de 2026</time></span>
+          <span aria-hidden="true">·</span>
+          <span>Actualizado el <time datetime={fechaPublicacion}>5 de diciembre de 2026</time></span>
+        </p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-on-surface leading-tight">{h1}</h1>
+      </header>
+
+      <div class="space-y-6 text-on-surface leading-relaxed">
+        <p>
+          En 2027 hay tres puentes que se repiten en casi toda España, dos festivos nacionales que caen en sábado y varios puentes que solo existen en algunas comunidades. Esta página los calcula a partir del mismo calendario que usamos en las <a href="/calendario-laboral-2027/" class="text-primary hover:underline">fichas autonómicas</a> y en la <a href="/" class="text-primary hover:underline">calculadora de días laborables</a>. No hay que fiarse de una tabla genérica: el Jueves Santo, el Lunes de Pascua, San José o el traslado de la Asunción cambian el recuento.
+        </p>
+        <p>
+          Un puente, aquí, es un bloque de días seguidos sin trabajar que incluye un festivo entre semana. Si el bloque sale solo con festivos y fin de semana, no hace falta gastar vacaciones. Si entre dos descansos queda un laborable, lo señalamos como puente de un día. Los sábados festivos no alargan el fin de semana: el 1 de mayo (Fiesta del Trabajo) y el 25 de diciembre (Natividad del Señor) caen en sábado y no se trasladan. En la Comunitat Valenciana, además, el 9 de octubre (Día de la Comunitat Valenciana) cae en sábado. El detalle está en <a href="/festivos-perdidos-2027/" class="text-primary hover:underline">Festivos perdidos 2027</a>.
+        </p>
+        <p>
+          El 15 de agosto, Asunción de la Virgen, cae en domingo. Cada comunidad decide el descanso: Andalucía, Aragón, Asturias, Canarias, Castilla y León y la <a href={urlComunidad('madrid')} class="text-primary hover:underline">Comunidad de Madrid</a> lo trasladan al lunes 16 de agosto. Extremadura lo traslada al lunes 11 de octubre (y con el 12 de octubre, martes, cierra un puente de cuatro días sin vacaciones). El resto lo sustituye por otra fecha o no lo incluye en el calendario aprobado.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Lo que se repite en casi toda España</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Año Nuevo:</strong> viernes 1 de enero. En las 19 comunidades el fin de semana largo es del viernes 1 al domingo 3 de enero (3 días), sin vacaciones.</li>
+          <li><strong>Semana Santa:</strong> el Viernes Santo (26 de marzo) es común. El Jueves Santo (25 de marzo) y el Lunes de Pascua (29 de marzo) no lo son, y por eso el puente no mide lo mismo en todas partes (tabla de abajo).</li>
+          <li><strong>Todos los Santos:</strong> lunes 1 de noviembre. Del sábado 30 de octubre al lunes 1 de noviembre (3 días) en todas las comunidades.</li>
+          <li>
+            <strong>Constitución e Inmaculada:</strong> el 6 de diciembre es lunes y el 8 es miércoles. En casi todas las comunidades, sin gastar vacaciones, solo hay fin de semana largo del sábado 4 al lunes 6. Cogiendo el martes 7 se une la Inmaculada y el bloque pasa a ser del sábado 4 al miércoles 8 (5 días). En Navarra el recuento de diciembre es distinto (ver más abajo). El puente de diciembre de 2026 está contado en <a href="/puentes-diciembre-2026/" class="text-primary hover:underline">puentes de diciembre de 2026</a>.
+          </li>
+          <li><strong>Fiesta Nacional:</strong> el 12 de octubre es martes. En casi todas las comunidades, cogiendo el lunes 11, el puente es del sábado 9 al martes 12 (4 días). En Extremadura el 11 de octubre ya es festivo (traslado de la Asunción), así que esos cuatro días salen sin gastar vacaciones. En el País Vasco el 7 de octubre (Aniversario del primer Gobierno de Euskadi) es jueves: se puede coger el viernes 8 (del 7 al 10) o, con dos días, unir el 7 y el 12 (del jueves 7 al martes 12, 6 días).</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Puentes de 4 días o más sin gastar vacaciones, por comunidad</h2>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-sm" id="puentes-sin-vacaciones">
+            <thead>
+              <tr class="border-b-2 border-outline-variant">
+                <th class="text-left py-2 font-semibold">Comunidad</th>
+                <th class="text-left py-2 font-semibold">Puentes de 4+ días sin vacaciones</th>
+                <th class="text-left py-2 font-semibold">Ficha</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filasCuatro.map(({ lugar, texto }) => (
+                <tr class="border-b border-outline-variant" data-ccaa={lugar.id}>
+                  <td class="py-2 align-top pr-3">
+                    <a href={lugar.href} class="text-primary hover:underline font-semibold">{lugar.nombre}</a>
+                  </td>
+                  <td class="py-2 align-top text-text-secondary">{texto}</td>
+                  <td class="py-2 align-top">
+                    <a href={lugar.href} class="text-primary hover:underline">{lugar.href}</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Semana Santa, en resumen: <strong>5 días</strong> (25–29 de marzo) en Illes Balears, Navarra, País Vasco y La Rioja; <strong>4 días</strong> (25–28) donde hay Jueves Santo y no Lunes de Pascua; <strong>4 días</strong> (26–29) en Cataluña y la Comunitat Valenciana.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Fines de semana largos de 3 días, sin vacaciones, que no son comunes a todas</h2>
+        <p>
+          Además del 1–3 de enero, el 30 de octubre–1 de noviembre y el 4–6 de diciembre (este último, en Navarra, queda absorbido por el 3–6), salen estos de 3 días:
+        </p>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-sm" id="fines-de-semana-tres">
+            <thead>
+              <tr class="border-b-2 border-outline-variant">
+                <th class="text-left py-2 font-semibold">Fechas</th>
+                <th class="text-left py-2 font-semibold">Días</th>
+                <th class="text-left py-2 font-semibold">Dónde</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filasTres.map((grupo) => (
+                <tr class="border-b border-outline-variant" data-rango={`${grupo.inicio}..${grupo.fin}`}>
+                  <td class="py-2 align-top pr-3">{etiquetaRango(grupo.inicio, grupo.fin, grupo.dias)}</td>
+                  <td class="py-2 align-top pr-3">{grupo.dias}</td>
+                  <td class="py-2 align-top text-text-secondary" set:html={htmlDonde(grupo.lugares)} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Cantabria no tiene el puente de agosto de la Asunción: sustituye el 15 de agosto por el 15 de septiembre (La Bien Aparecida).
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Puentes de un día de vacaciones (4 días o más)</h2>
+        <p>En casi todas las comunidades se repiten dos:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Coger el <strong>lunes 11 de octubre</strong> → sábado 9–martes 12 de octubre (4 días). No aplica en Extremadura, donde el 11 ya es festivo.</li>
+          <li>Coger el <strong>martes 7 de diciembre</strong> → sábado 4–miércoles 8 de diciembre (5 días). En Navarra ese mismo día 7 une San Francisco Javier, el fin de semana, la Constitución y la Inmaculada: <strong>viernes 3–miércoles 8 (6 días)</strong>.</li>
+        </ul>
+        <p>El resto, solo en algunas comunidades (o ciudades):</p>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-sm" id="puentes-un-dia">
+            <thead>
+              <tr class="border-b-2 border-outline-variant">
+                <th class="text-left py-2 font-semibold">Día que se coge</th>
+                <th class="text-left py-2 font-semibold">Bloque resultante</th>
+                <th class="text-left py-2 font-semibold">Dónde</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filasDia.map((grupo) => (
+                <tr class="border-b border-outline-variant" data-puente={`${grupo.fecha}|${grupo.inicio}|${grupo.fin}`}>
+                  <td class="py-2 align-top pr-3">{diaLargo(grupo.fecha)}</td>
+                  <td class="py-2 align-top pr-3">{etiquetaRango(grupo.inicio, grupo.fin, grupo.dias)}</td>
+                  <td class="py-2 align-top text-text-secondary" set:html={htmlDonde(grupo.lugares)} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Cómo alargar Semana Santa con vacaciones</h2>
+        <p>
+          Donde coinciden San José (viernes 19 de marzo) y el Jueves Santo (25 de marzo), cogiendo el lunes 22, el martes 23 y el miércoles 24 se encadenan 10 días, del viernes 19 al domingo 28 de marzo. Eso ocurre en <a href={urlComunidad('galicia')} class="text-primary hover:underline">Galicia</a>, la <a href={urlComunidad('madrid')} class="text-primary hover:underline">Comunidad de Madrid</a> y la <a href={urlComunidad('murcia')} class="text-primary hover:underline">Región de Murcia</a>.
+        </p>
+        <p>
+          En <a href={urlComunidad('navarra')} class="text-primary hover:underline">Navarra</a> además es festivo el Lunes de Pascua: con los mismos tres días de vacaciones el bloque es del viernes 19 al lunes 29 de marzo (11 días).
+        </p>
+        <p>
+          En la <a href={urlComunidad('valencia')} class="text-primary hover:underline">Comunitat Valenciana</a> hay San José y Lunes de Pascua, pero no Jueves Santo. Unir el viernes 19 con el lunes 29 pide cuatro laborables (22–25 de marzo) y suma también 11 días.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Ciudades de la oleada 1</h2>
+        <p>
+          Estas fechas salen de añadir las fiestas locales ya publicadas al calendario autonómico. El detalle y las fuentes están en cada ficha de ciudad. No repetimos aquí el calendario completo: solo lo que el municipio añade a los puentes de su comunidad.
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>
+            <a href={hrefCiudad.valencia} class="text-primary hover:underline">Valencia</a>: San Vicente Mártir, patrón de la ciudad de València, viernes 22 de enero (22–24 de enero, 3 días) y San Vicente Ferrer, patrón de la Comunidad Valenciana, lunes 5 de abril (3–5 de abril, 3 días), además de los puentes de la Comunitat Valenciana.
+          </li>
+          <li>
+            <a href={hrefCiudad.zaragoza} class="text-primary hover:underline">Zaragoza</a>: San Valero, viernes 29 de enero (29–31 de enero, 3 días) y Cincomarzada, viernes 5 de marzo (5–7 de marzo, 3 días), además de los de Aragón.
+          </li>
+          <li>
+            <a href={hrefCiudad.vigo} class="text-primary hover:underline">Vigo</a>: el 29 de marzo (lunes, fiesta local) alarga Semana Santa al 25–29 de marzo (5 días), frente a los 4 de Galicia. El 16 de agosto (lunes, fiesta local) abre el 14–16 de agosto (3 días), que Galicia no tiene. En el DOG y en el acuerdo del pleno no figura el nombre de esas fiestas; en la ficha se llaman «Fiesta local».
+          </li>
+          <li>
+            <a href={hrefCiudad.sevilla} class="text-primary hover:underline">Sevilla</a>: Corpus Christi, jueves 27 de mayo; al coger el viernes 28, puente del 27 al 30 de mayo (4 días). La Feria de Abril es el miércoles 14 de abril y no genera un puente de este tipo.
+          </li>
+          <li>
+            <a href={hrefCiudad.alicante} class="text-primary hover:underline">Alicante</a>: Festividad de Santa Faz, jueves 8 de abril (al coger el viernes 9: 8–11 de abril, 4 días) y Sant Joan, Fogueres de Sant Joan, fiestas oficiales de la ciudad, jueves 24 de junio (al coger el viernes 25: 24–27 de junio, 4 días), además de los de la Comunitat.
+          </li>
+          <li>
+            <a href={hrefCiudad.malaga} class="text-primary hover:underline">Málaga</a>: jueves 19 de agosto (Incorporación de Málaga a la corona de Castilla); al coger el viernes 20, puente del 19 al 22 de agosto (4 días). El 8 de septiembre es miércoles y no abre un puente de un día con estas reglas.
+          </li>
+        </ul>
+        <p>
+          La <a href={urlComunidad('madrid')} class="text-primary hover:underline">Comunidad de Madrid</a> tiene, a escala autonómica, los mismos puentes de 4+ días que la tabla (Semana Santa 25–28 de marzo) más San José (19–21 de marzo) y la Asunción trasladada (14–16 de agosto). Lo local de la capital, si el BOCM lo confirma, se actualiza en ese artículo; no lo anticipamos aquí.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Preguntas frecuentes</h2>
+        <div class="space-y-5">
+          <div>
+            <h3 class="font-bold text-on-surface">¿Cuándo es el puente de diciembre de 2027?</h3>
+            <p class="text-text-secondary">El 6 de diciembre es lunes y el 8 es miércoles. En casi toda España, sin vacaciones, el descanso es del sábado 4 al lunes 6. Cogiendo el martes 7, el bloque es del sábado 4 al miércoles 8 (5 días). En Navarra, con San Francisco Javier el viernes 3, el puente sin vacaciones es del 3 al 6, y cogiendo el 7 queda del 3 al 8 (6 días).</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-on-surface">¿El 12 de octubre de 2027 es puente?</h3>
+            <p class="text-text-secondary">Sí, es martes. En casi todas las comunidades se coge el lunes 11 y el bloque es del 9 al 12. En Extremadura el 11 ya es festivo y esos cuatro días salen sin gastar vacaciones. En el País Vasco se puede, además, coger el viernes 8 (el 7 es jueves) o unir ambas fiestas con dos días.</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-on-surface">¿Qué festivos nacionales se pierden en sábado?</h3>
+            <p class="text-text-secondary">El 1 de mayo y el 25 de diciembre. No hay traslado. La lista completa, también la de las comunidades, está en <a href="/festivos-perdidos-2027/" class="text-primary hover:underline">Festivos perdidos 2027</a>.</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-on-surface">¿En qué comunidades dura Semana Santa cinco días sin vacaciones?</h3>
+            <p class="text-text-secondary">En Illes Balears, Navarra, País Vasco y La Rioja: del jueves 25 al lunes 29 de marzo. En Vigo, el lunes 29 de marzo es además fiesta local, así que la ciudad también llega a esos cinco días.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+</Layout>
