@@ -309,7 +309,8 @@ describe('puentes 2027 y titles de comunidad', () => {
     expect(parseFecha('2027-01-01').getDay()).toBe(5);
     expect(parseFecha('2027-12-08').getDay()).toBe(3);
     expect(pagina).toContain('San Jorge / Día de Aragón');
-    expect(pagina).toContain('Fiesta de Castilla y León');
+    expect(pagina).toContain('Fiesta de la Comunidad Autónoma');
+    expect(pagina).not.toContain('Fiesta de Castilla y León');
     expect(pagina).not.toContain('San Jorge / Día de Castilla y León');
   });
 
@@ -382,7 +383,8 @@ describe('puentes 2027 y titles de comunidad', () => {
       .slice(andalucia.indexOf('Festivos nacionales'), andalucia.indexOf('Calendario anual'))
       .replace(/<[^>]+>/g, ' ')
       .replace(/\s+/g, ' ');
-    expect(listasAndalucia).toContain('lunes, 16 de agosto — Asunción de la Virgen (Traslado desde el domingo 15 de agosto');
+    expect(listasAndalucia).toContain('lunes, 16 de agosto — Asunción de la Virgen (Traslado desde el domingo 15 de agosto de 2027; calendario autonómico aprobado)');
+    expect(listasAndalucia).not.toContain('(calendario autonómico aprobado)');
     expect(listasAndalucia).not.toContain('domingo, 15 de agosto');
 
     const agosto = andalucia.split('Agosto 2027')[1].split('Septiembre 2027')[0];
