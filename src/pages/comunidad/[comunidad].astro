@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CalendarioAnual from '../../components/CalendarioAnual.astro';
+import festivosData from '../../data/festivos-2027.json';
 import { ciudadesDe } from '../../lib/calendario-municipio';
 import { calcularDias, COMUNIDADES } from '../../lib/calculadora';
 import { urlComunidad } from '../../lib/rutas';
@@ -16,10 +17,16 @@ const { nombre, id } = Astro.props;
 const ciudades = ciudadesDe(id);
 
 const resultado = calcularDias('2027-01-01', '2027-12-31', id);
-const festivos = resultado.festivosEnRango;
 
-const soloNacionales = calcularDias('2027-01-01', '2027-12-31');
-const festivosAutonomicos = festivos.filter(f => !soloNacionales.festivosEnRango.some(n => n.fecha === f.fecha));
+// Total, listas y rejilla: filas de esta comunidad en el JSON. calcularDias
+// sigue sumando el domingo nacional (15/8) al lunes al que el decreto lo
+// traslada, y eso contaría un festivo de más. Los laborables y los hábiles
+// sí salen de calcularDias.
+type FestivoCalendario = { fecha: string; nombre: string; nota?: string };
+const calendario = (festivosData.comunidades as Record<string, { festivos: FestivoCalendario[] }>)[id].festivos;
+const fechasNacionales = new Set(festivosData.nacionales.map((f) => f.fecha));
+const festivosNacionales = calendario.filter((f) => fechasNacionales.has(f.fecha));
+const festivosAutonomicos = calendario.filter((f) => !fechasNacionales.has(f.fecha));
 
 const siglas: Record<string, string> = {
   andalucia: 'AN', aragon: 'AR', asturias: 'AS', islas_baleares: 'IB', baleares: 'IB', canarias: 'CN',
@@ -251,7 +258,7 @@ const description = seo.meta(resultado.diasLaborables);
             <span class="font-caption-legal text-caption-legal text-text-muted mt-0.5 block">Nacionales + autonómicos</span>
           </div>
           <div class="my-space-md">
-            <span class="text-metric-display-mobile md:text-metric-display text-on-surface tracking-tight font-display">{festivos.length}</span>
+            <span class="text-metric-display-mobile md:text-metric-display text-on-surface tracking-tight font-display">{calendario.length}</span>
           </div>
           <p class="font-body-sm text-body-sm text-text-secondary">
             {festivosAutonomicos.length} festivos autonómicos de {nombre}
@@ -289,7 +296,7 @@ const description = seo.meta(resultado.diasLaborables);
           Festivos nacionales
         </h2>
         <div class="bg-surface-card rounded-xl border border-border-subtle shadow-sm divide-y divide-border-subtle">
-          {soloNacionales.festivosEnRango.map(f => (
+          {festivosNacionales.map(f => (
             <div class="flex items-center gap-space-sm p-space-md">
               <span class="w-2 h-2 rounded-full bg-error shrink-0"></span>
               <div class="flex-1">
@@ -298,6 +305,7 @@ const description = seo.meta(resultado.diasLaborables);
                 </span>
                 <span class="text-text-muted mx-1">—</span>
                 <span class="font-body-md text-body-md text-on-surface-variant">{f.nombre}</span>
+                {f.nota && <span class="font-caption-legal text-caption-legal text-text-muted"> ({f.nota})</span>}
               </div>
               <span class="text-[10px] px-1.5 py-0.5 bg-error-container text-on-error-container rounded font-bold uppercase">Nacional</span>
             </div>
@@ -365,7 +373,7 @@ const description = seo.meta(resultado.diasLaborables);
           </span>
           Calendario anual {nombre} 2027
         </h2>
-        <CalendarioAnual comunidad={id} year={2027} />
+        <CalendarioAnual comunidad={id} year={2027} festivosLista={calendario} />
       </section>
 
       <!-- What are laborable vs hábil -->

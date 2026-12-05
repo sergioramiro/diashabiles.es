@@ -346,4 +346,47 @@ describe('puentes 2027 y titles de comunidad', () => {
       expect(ficha).not.toContain('href="/puentes-2027/"');
     }
   });
+
+  it('el total y las listas siguen el JSON: Andalucía 12, Navarra 13, Ceuta 14, y el 15/8 no es otro festivo', () => {
+    const fechasNacionales = new Set(festivosData.nacionales.map((f) => f.fecha));
+    expect(comunidadesJson.andalucia.festivos).toHaveLength(12);
+    expect(comunidadesJson.navarra.festivos).toHaveLength(13);
+    expect(comunidadesJson.ceuta.festivos).toHaveLength(14);
+
+    for (const [id, com] of Object.entries(comunidadesJson)) {
+      if (id === 'madrid') continue;
+      const ficha = html(`dist/comunidad/${id}/index.html`);
+      const laborables = calcularDias('2027-01-01', '2027-12-31', id).diasLaborables;
+      const plano = (fragmento: string) => fragmento.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      const tarjetaLaborables = plano(ficha.slice(ficha.indexOf('Días laborables'), ficha.indexOf('Días hábiles')));
+      const tarjetaFestivos = plano(ficha.slice(ficha.indexOf('Festivos totales'), ficha.indexOf('Año completo')));
+      const listas = plano(ficha.slice(ficha.indexOf('Festivos nacionales'), ficha.indexOf('Calendario anual')));
+      const autonomicos = com.festivos.filter((f) => !fechasNacionales.has(f.fecha)).length;
+
+      expect(tarjetaLaborables, id).toContain(String(laborables));
+      expect(tarjetaFestivos, id).toContain(`Nacionales + autonómicos ${com.festivos.length}`);
+      expect(tarjetaFestivos, id).toContain(`${autonomicos} festivos autonómicos`);
+      expect(listas, id).not.toMatch(/domingo, 15 de agosto\s+—/);
+      for (const festivo of com.festivos) {
+        const dia = new Date(`${festivo.fecha}T00:00:00`).toLocaleDateString('es-ES', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+        });
+        expect(listas, `${id} ${festivo.fecha}`).toContain(dia);
+      }
+    }
+
+    const andalucia = html('dist/comunidad/andalucia/index.html');
+    const listasAndalucia = andalucia
+      .slice(andalucia.indexOf('Festivos nacionales'), andalucia.indexOf('Calendario anual'))
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+    expect(listasAndalucia).toContain('lunes, 16 de agosto — Asunción de la Virgen (Traslado desde el domingo 15 de agosto');
+    expect(listasAndalucia).not.toContain('domingo, 15 de agosto');
+
+    const agosto = andalucia.split('Agosto 2027')[1].split('Septiembre 2027')[0];
+    expect(agosto).not.toMatch(/title="[^"]+"[^>]*>\s*15\s*</);
+    expect(agosto).toMatch(/title="Asunción de la Virgen"[^>]*>\s*16\s*</);
+  });
 });

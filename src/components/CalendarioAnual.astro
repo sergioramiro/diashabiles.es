@@ -6,19 +6,30 @@ interface Local {
   nombre: string;
 }
 
+interface FestivoLista {
+  fecha: string;
+  nombre: string;
+}
+
 interface Props {
   comunidad: string;
   year: number;
   /** Fiestas locales del municipio. Sin esta prop, la rejilla es la de la comunidad. */
   locales?: Local[];
+  /**
+   * Calendario ya cerrado (filas del JSON de la comunidad). Solo lo pasa
+   * /comunidad/[comunidad]. Sin esta prop, la rejilla sigue siendo calcularDias.
+   */
+  festivosLista?: FestivoLista[];
 }
 
-const { comunidad, year, locales = [] } = Astro.props;
+const { comunidad, year, locales = [], festivosLista } = Astro.props;
 
 const inicio = `${year}-01-01`;
 const fin = `${year}-12-31`;
-const festivos = calcularDias(inicio, fin, comunidad).festivosEnRango;
+const festivosCalculados = calcularDias(inicio, fin, comunidad).festivosEnRango;
 const soloNacionales = calcularDias(inicio, fin);
+const festivos = festivosLista ?? festivosCalculados;
 const festivosAutonomicos = festivos.filter(
   (f) => !soloNacionales.festivosEnRango.some((n) => n.fecha === f.fecha),
 );
