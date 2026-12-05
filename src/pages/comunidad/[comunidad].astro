@@ -30,30 +30,105 @@ const siglas: Record<string, string> = {
 };
 const sigla = siglas[id] || id.slice(0, 2).toUpperCase();
 
-// Títulos diferenciados por comunidad para SEO
-const titulosPorComunidad: Record<string, string> = {
-  andalucia: 'Calendario Laboral Andalucía 2027 — Festivos y Días Hábiles',
-  aragon: 'Festivos Aragón 2027 — Calendario Laboral Comunitario',
-  asturias: 'Calendario Laboral Asturias 2027 — Días Festivos y Hábiles',
-  canarias: 'Festivos Canarias 2027 — Calendario Laboral Completo',
-  cantabria: 'Calendario Laboral Cantabria 2027 — Días Festivos',
-  castilla_la_mancha: 'Festivos Castilla-La Mancha 2027 — Calendario Laboral y Corpus',
-  castilla_y_leon: 'Festivos Castilla y León 2027 — Calendario Laboral',
-  cataluna: 'Calendario Laboral Cataluña 2027 — Festivos y Hábiles',
-  ceuta: 'Calendario laboral Ceuta 2027: festivos y días laborables',
-  extremadura: 'Calendario Laboral Extremadura 2027 — Días Festivos',
-  galicia: 'Festivos Galicia 2027 — Calendario Laboral Comunitario',
-  islas_baleares: 'Calendario Laboral Islas Baleares 2027 — Festivos',
-  la_rioja: 'Festivos La Rioja 2027 — Calendario Laboral',
-  melilla: 'Festivos Melilla 2027 — Calendario Laboral Ciudad Autónoma',
-  murcia: 'Calendario Laboral Murcia 2027 — Días Festivos',
-  navarra: 'Calendario laboral Navarra 2027: festivos y días laborables',
-  pais_vasco: 'Calendario Laboral País Vasco 2027 — Festivos y Hábiles',
-  valencia: 'Festivos Valencia 2027 — Calendario Laboral Comunitario'
+// Title, meta y H1 por comunidad. El número de laborables sale de calcularDias.
+const seoPorComunidad: Record<string, { title: string; h1: string; meta: (laborables: number) => string }> = {
+  andalucia: {
+    title: 'Festivos Andalucía 2027: calendario laboral y puentes',
+    h1: 'Festivos de Andalucía 2027: calendario laboral y puentes',
+    meta: (n) => `Los 12 festivos de Andalucía en 2027, con su día de la semana, los puentes y los ${n} días laborables. Calculadora por fechas.`,
+  },
+  aragon: {
+    title: 'Festivos Aragón 2027: calendario laboral y puentes',
+    h1: 'Festivos de Aragón 2027: calendario laboral y puentes',
+    meta: (n) => `Los 12 festivos de Aragón en 2027, con su día de la semana, los puentes (San Jorge en viernes) y ${n} días laborables. Calculadora por fechas.`,
+  },
+  asturias: {
+    title: 'Calendario laboral Asturias 2027: festivos y puentes',
+    h1: 'Calendario laboral de Asturias 2027: festivos y puentes',
+    meta: (n) => `Calendario laboral de Asturias 2027: los 12 festivos con su día de la semana, los puentes y ${n} días laborables. Calculadora por fechas.`,
+  },
+  islas_baleares: {
+    title: 'Festivos Baleares 2027: calendario laboral y puentes',
+    h1: 'Festivos de las Illes Balears 2027: calendario laboral y puentes',
+    meta: (n) => `Los 12 festivos de las Illes Balears en 2027, con Semana Santa de 5 días, los puentes y ${n} laborables. Calculadora por fechas.`,
+  },
+  canarias: {
+    title: 'Festivos Canarias 2027: calendario laboral y puentes',
+    h1: 'Festivos de Canarias 2027: calendario laboral y puentes',
+    meta: (n) => `Los festivos de Canarias en 2027, con su día de la semana, el puente de la Asunción, ${n} laborables y la calculadora por fechas.`,
+  },
+  cantabria: {
+    title: 'Calendario laboral Cantabria 2027: festivos y puentes',
+    h1: 'Calendario laboral de Cantabria 2027: festivos y puentes',
+    meta: (n) => `Calendario laboral de Cantabria 2027: los 12 festivos con su día de la semana, los puentes y ${n} días laborables. Calculadora por fechas.`,
+  },
+  castilla_la_mancha: {
+    title: 'Calendario laboral Castilla-La Mancha 2027: festivos',
+    h1: 'Calendario laboral de Castilla-La Mancha 2027: festivos y puentes',
+    meta: (n) => `Calendario laboral de Castilla-La Mancha 2027: festivos, el Corpus del 27 de mayo, puentes y ${n} días laborables. Calculadora por fechas.`,
+  },
+  castilla_y_leon: {
+    title: 'Festivos Castilla y León 2027: calendario laboral y puentes',
+    h1: 'Festivos de Castilla y León 2027: calendario laboral y puentes',
+    meta: (n) => `Los 12 festivos de Castilla y León en 2027, con su día de la semana, los puentes y ${n} días laborables. Calculadora por fechas.`,
+  },
+  cataluna: {
+    title: 'Festivos Cataluña 2027: calendario laboral y puentes',
+    h1: 'Festivos de Cataluña 2027: calendario laboral y puentes',
+    meta: (n) => `Los 12 festivos de Cataluña en 2027, con Semana Santa hasta el lunes 29, puentes y ${n} días laborables. Calculadora por fechas.`,
+  },
+  extremadura: {
+    title: 'Calendario laboral Extremadura 2027: festivos y puentes',
+    h1: 'Calendario laboral de Extremadura 2027: festivos y puentes',
+    meta: (n) => `Calendario laboral de Extremadura 2027: festivos, el puente del 9 al 12 de octubre sin gastar vacaciones y ${n} laborables. Calculadora por fechas.`,
+  },
+  galicia: {
+    title: 'Festivos Galicia 2027: calendario laboral y puentes',
+    h1: 'Festivos de Galicia 2027: calendario laboral y puentes',
+    meta: (n) => `Los 12 festivos de Galicia en 2027, con San José en viernes, Letras Galegas, puentes y ${n} días laborables. Calculadora por fechas.`,
+  },
+  murcia: {
+    title: 'Calendario laboral Murcia 2027: festivos y puentes',
+    h1: 'Calendario laboral de Murcia 2027: festivos y puentes',
+    meta: (n) => `Calendario laboral de la Región de Murcia 2027: los 12 festivos con su día de la semana, puentes y ${n} laborables. Calculadora por fechas.`,
+  },
+  navarra: {
+    title: 'Calendario laboral Navarra 2027: festivos y puentes',
+    h1: 'Calendario laboral de Navarra 2027: festivos y puentes',
+    meta: (n) => `Calendario laboral de Navarra 2027: 13 festivos (San Francisco Javier el 3 de diciembre), puentes y ${n} laborables. Calculadora por fechas.`,
+  },
+  pais_vasco: {
+    title: 'Festivos País Vasco 2027: calendario laboral y puentes',
+    h1: 'Festivos del País Vasco 2027: calendario laboral y puentes',
+    meta: (n) => `Los 12 festivos del País Vasco en 2027, con Semana Santa de 5 días, el 7 de octubre, puentes y ${n} laborables. Calculadora por fechas.`,
+  },
+  la_rioja: {
+    title: 'Calendario laboral La Rioja 2027: festivos y puentes',
+    h1: 'Calendario laboral de La Rioja 2027: festivos y puentes',
+    meta: (n) => `Calendario laboral de La Rioja 2027: los 12 festivos con su día de la semana, Semana Santa de 5 días, puentes y ${n} laborables. Calculadora por fechas.`,
+  },
+  valencia: {
+    title: 'Festivos Comunitat Valenciana 2027: calendario y puentes',
+    h1: 'Festivos de la Comunitat Valenciana 2027: calendario y puentes',
+    meta: (n) => `Los 12 festivos de la Comunitat Valenciana en 2027, con San José en viernes, puentes y ${n} días laborables. Calculadora por fechas.`,
+  },
+  ceuta: {
+    title: 'Calendario laboral Ceuta 2027: festivos y puentes',
+    h1: 'Calendario laboral de Ceuta 2027: festivos y puentes',
+    meta: (n) => `Calendario laboral de Ceuta 2027: los 14 festivos con su día de la semana, puentes y ${n} días laborables. Calculadora por fechas.`,
+  },
+  melilla: {
+    title: 'Calendario laboral Melilla 2027: festivos y puentes',
+    h1: 'Calendario laboral de Melilla 2027: festivos y puentes',
+    meta: (n) => `Calendario laboral de Melilla 2027: los 14 festivos con su día de la semana, puentes y ${n} días laborables. Calculadora por fechas.`,
+  },
 };
 
-const tituloSEO = titulosPorComunidad[id] || `Días laborables y festivos ${nombre} 2027 — diashabiles.es`;
-const description = `${nombre}: festivos oficiales de 2027, calendario mes a mes y los ${resultado.diasLaborables} días laborables del año. Con enlace a la calculadora por fechas.`;
+const seo = seoPorComunidad[id];
+if (!seo) throw new Error(`Sin ficha SEO para «${id}».`);
+const tituloSEO = seo.title;
+const h1 = seo.h1;
+const description = seo.meta(resultado.diasLaborables);
 ---
 
 <Layout
@@ -64,7 +139,7 @@ const description = `${nombre}: festivos oficiales de 2027, calendario mes a mes
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": `Calendario Laboral ${nombre} 2027 — Festivos y Días Hábiles`,
+      "name": tituloSEO,
       "url": `https://diashabiles.es/comunidad/${id}/`,
       "description": description,
       "breadcrumb": {
@@ -124,7 +199,7 @@ const description = `${nombre}: festivos oficiales de 2027, calendario mes a mes
           <span class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold text-sm font-display">{sigla}</span>
           <div>
             <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-              Festivos {nombre} 2027
+              {h1}
             </h1>
             <p class="font-body-md text-body-md text-on-surface-variant">
               Días laborables, hábiles y festivos en {nombre} para el año 2027

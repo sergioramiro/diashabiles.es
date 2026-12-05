@@ -195,6 +195,7 @@ igualCuenta(entrantes, {
   [path.join('festivos-perdidos-2027', 'index.html')]: 1,
   [path.join('dias-inhabiles-2027', 'index.html')]: 1,
   [path.join('festivos-locales-espana', 'index.html')]: 2,
+  [path.join('puentes-2027', 'index.html')]: 7,
 }, 'enlaces que llegan al artículo');
 
 const AUTOR_ORGANIZACION = { '@type': 'Organization', name: 'Equipo de diashabiles.es' };
@@ -229,9 +230,9 @@ for (const f of htmlFiles) {
     if (bloque['@type'] === 'Article') articulos.push(rel(f));
   }
 }
-// 14 artículos que pasaron de persona a organización, Madrid y las seis ciudades.
-if (articulos.length !== 21) {
-  falla(`se esperaban 21 Article con autor Organization y hay ${articulos.length}: ${articulos.join(', ')}`);
+// 14 artículos que pasaron de persona a organización, Madrid, las seis ciudades y puentes 2027.
+if (articulos.length !== 22) {
+  falla(`se esperaban 22 Article con autor Organization y hay ${articulos.length}: ${articulos.join(', ')}`);
 }
 
 if (errores.length) {
@@ -243,5 +244,5 @@ if (errores.length) {
 console.log('comprobar-madrid-2027: OK');
 console.log('- dist/comunidad/madrid/ no existe; el 301 está al principio de _redirects');
 console.log('- sitemap-0.xml incluye el artículo y no la ficha');
-console.log('- 8 enlaces al artículo desde 4 páginas; 10 enlaces internos en <main>');
+console.log('- 15 enlaces al artículo desde 5 páginas; 10 enlaces internos en <main>');
 console.log('- title de 59 caracteres, canónica propia, 5 FAQ idénticas, autor Equipo de diashabiles.es');
