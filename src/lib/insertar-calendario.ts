@@ -11,6 +11,7 @@ import {
   nombreLocal,
   type Municipio,
 } from './calendario-municipio';
+import { urlComunidad } from './rutas';
 
 export const ANIO = festivosData._metadata.ano;
 export const SITIO = 'https://diashabiles.es';
@@ -94,6 +95,22 @@ function lineaActualizado(isoExtra?: string): string {
   return `Actualizado el ${fechaLarga(iso)}.`;
 }
 
+/** Nombre corto de la ancla. El resto de textos sigue con el nombre del JSON. */
+const NOMBRE_CORTO: Record<string, string> = {
+  islas_baleares: 'Baleares',
+};
+
+export function nombreCortoComunidad(id: string, oficial: string): string {
+  const fijo = NOMBRE_CORTO[id];
+  if (fijo) return fijo;
+  return oficial
+    .replace(/^Ciudad Autónoma de /, '')
+    .replace(/^Comunidad Foral de /, '')
+    .replace(/^Comunidad de /, '')
+    .replace(/^Región de /, '')
+    .replace(/^Principado de /, '');
+}
+
 function anclaDe(tipo: Insertable['tipo'], nombre: string): string {
   if (tipo === 'nacional') return `Calendario laboral ${ANIO} – diashabiles.es`;
   if (tipo === 'ciudad') return `Festivos de ${nombre} ${ANIO} – diashabiles.es`;
@@ -123,24 +140,22 @@ export function insertableNacional(): Insertable {
 }
 
 export function insertablesComunidad(): Insertable[] {
-  return Object.entries(festivosData.comunidades)
-    .filter(([id]) => id !== 'madrid')
-    .map(([id, datos]) => {
-      const tipo = 'comunidad' as const;
-      return {
-        clave: `comunidad/${id}`,
-        id,
-        tipo,
-        nombre: datos.nombre,
-        festivos: festivosDeComunidad(id),
-        rutaInsertar: `/insertar/comunidad/${id}/`,
-        rutaDestino: `/comunidad/${id}/`,
-        ancla: anclaDe(tipo, datos.nombre),
-        titulo: `Calendario laboral ${ANIO} de ${datos.nombre}`,
-        fuente: conBoe(datos.fuente),
-        actualizado: lineaActualizado(),
-      };
-    });
+  return Object.entries(festivosData.comunidades).map(([id, datos]) => {
+    const tipo = 'comunidad' as const;
+    return {
+      clave: `comunidad/${id}`,
+      id,
+      tipo,
+      nombre: datos.nombre,
+      festivos: festivosDeComunidad(id),
+      rutaInsertar: `/insertar/comunidad/${id}/`,
+      rutaDestino: urlComunidad(id),
+      ancla: anclaDe(tipo, nombreCortoComunidad(id, datos.nombre)),
+      titulo: `Calendario laboral ${ANIO} de ${datos.nombre}`,
+      fuente: conBoe(datos.fuente),
+      actualizado: lineaActualizado(),
+    };
+  });
 }
 
 function festivosDeCiudad(ccaa: string, locales: Municipio['locales']): FestivoInsertar[] {

@@ -10,6 +10,7 @@ import {
   insertables,
   insertablesCiudad,
   insertablesComunidad,
+  nombreCortoComunidad,
   snippetHtml,
   snippetIframe,
 } from './insertar-calendario';
@@ -83,13 +84,13 @@ function comprobarWidget(pagina: string, rutaDestino: string, ancla: string, fes
 describe('widgets /insertar/', () => {
   const sitemap = html('dist/sitemap-0.xml');
 
-  it('nacional, 18 comunidades y las ciudades salen de los datos, con noindex y sin scripts', () => {
+  it('nacional, las 19 comunidades y las ciudades salen de los datos, con noindex y sin scripts', () => {
     expect(ANIO).toBe(festivosData._metadata.ano);
     expect(ANIO).toBe(2027);
     const comunidades = insertablesComunidad();
     const ciudades = insertablesCiudad();
-    expect(comunidades).toHaveLength(18);
-    expect(comunidades.map((item) => item.id)).not.toContain('madrid');
+    expect(comunidades).toHaveLength(19);
+    expect(comunidades.map((item) => item.id)).toContain('madrid');
     expect(ciudades.map((item) => item.id)).toEqual([
       'madrid',
       ...municipiosPublicados().map((municipio) => municipio.id),
@@ -112,14 +113,25 @@ describe('widgets /insertar/', () => {
     expect(statSync('dist/insertar/index.html').size).toBeLessThan(LIMITE_BYTES);
 
     for (const item of comunidades) {
+      const corto = nombreCortoComunidad(item.id, item.nombre);
       const pagina = html(`dist/insertar/comunidad/${item.id}/index.html`);
       comprobarWidget(pagina, item.rutaDestino, item.ancla, comunidadesJson[item.id].festivos);
-      expect(item.ancla).toBe(`Calendario laboral ${ANIO} de ${item.nombre}, en diashabiles.es`);
+      expect(item.ancla).toBe(`Calendario laboral ${ANIO} de ${corto}, en diashabiles.es`);
+      expect(item.ancla).not.toMatch(/Ciudad Autónoma|Comunidad Foral|Comunidad de |Región de |Principado de |Illes /);
+      expect(snippetIframe(item)).toContain(`>${item.ancla}</a>`);
+      expect(snippetHtml(item)).toContain(`>${item.ancla}</a>`);
       expect(item.rutaInsertar).toBe(`/insertar/comunidad/${item.id}/`);
       expect(item.rutaInsertar).not.toContain('2027');
       expect(pagina).toContain(comunidadesJson[item.id].fuente.split('.')[0]);
       expect(statSync(`dist/insertar/comunidad/${item.id}/index.html`).size).toBeLessThan(LIMITE_BYTES);
     }
+
+    expect(nombreCortoComunidad('navarra', 'Comunidad Foral de Navarra')).toBe('Navarra');
+    expect(nombreCortoComunidad('ceuta', 'Ciudad Autónoma de Ceuta')).toBe('Ceuta');
+    expect(nombreCortoComunidad('melilla', 'Ciudad Autónoma de Melilla')).toBe('Melilla');
+    expect(nombreCortoComunidad('murcia', 'Región de Murcia')).toBe('Murcia');
+    expect(nombreCortoComunidad('islas_baleares', 'Illes Balears')).toBe('Baleares');
+    expect(nombreCortoComunidad('valencia', 'Comunitat Valenciana')).toBe('Comunitat Valenciana');
 
     const andalucia = html('dist/insertar/comunidad/andalucia/index.html');
     expect(andalucia).toContain('(Traslado desde el domingo 15 de agosto de 2027; calendario autonómico aprobado)');
@@ -143,7 +155,18 @@ describe('widgets /insertar/', () => {
     expect(madrid).not.toContain('/comunidad/madrid');
     expect(madrid).toContain('Decreto 82/2026');
     expect([...madrid.matchAll(/<time datetime="/g)]).toHaveLength(12);
-    expect(existsSync('dist/insertar/comunidad/madrid/index.html')).toBe(false);
+
+    const madridComunidad = html('dist/insertar/comunidad/madrid/index.html');
+    const fichaMadrid = comunidades.find((item) => item.id === 'madrid')!;
+    expect(fichaMadrid.rutaDestino).toBe('/calendario-laboral-madrid-2027/');
+    expect(fichaMadrid.ancla).toBe(`Calendario laboral ${ANIO} de Madrid, en diashabiles.es`);
+    expect(fichaMadrid.festivos).toHaveLength(12);
+    comprobarWidget(madridComunidad, fichaMadrid.rutaDestino, fichaMadrid.ancla, comunidadesJson.madrid.festivos);
+    expect(madridComunidad).toContain('Decreto 82/2026');
+    expect(madridComunidad).not.toContain('href="https://diashabiles.es/comunidad/madrid/');
+    expect(snippetIframe(fichaMadrid)).toContain('https://diashabiles.es/calendario-laboral-madrid-2027/');
+    expect(snippetIframe(fichaMadrid)).not.toContain('href="https://diashabiles.es/comunidad/madrid/');
+    expect(snippetHtml(fichaMadrid)).not.toContain('href="https://diashabiles.es/comunidad/madrid/');
 
     for (const municipio of municipiosPublicados()) {
       const pagina = html(`dist/insertar/ciudad/${municipio.id}/index.html`);
@@ -212,6 +235,23 @@ describe('página /calendario-para-tu-web/', () => {
     const autores = bloquesLd(pagina).map((bloque) => bloque.author).filter(Boolean);
     expect(autores).toEqual([{ '@type': 'Organization', name: 'Equipo de diashabiles.es' }]);
     expect(pagina).not.toContain('"@type":"Person"');
+
+    const opciones = [...pagina.matchAll(/<option value="([^"]+)">/g)].map((m) => m[1]);
+    const catalogo = JSON.parse(
+      pagina.match(/<script type="application\/json" id="catalogo-insertar">([\s\S]*?)<\/script>/)![1],
+    ) as Record<string, { src: string; iframe: string; html: string }>;
+    expect(opciones).toHaveLength(insertables().length);
+    expect(new Set(opciones)).toEqual(new Set(Object.keys(catalogo)));
+    expect(opciones).toContain('comunidad/madrid');
+    for (const clave of opciones) {
+      const src = catalogo[clave].src;
+      expect(src.startsWith('/insertar/')).toBe(true);
+      const archivo = src === '/insertar/' ? 'dist/insertar/index.html' : `dist${src}index.html`;
+      expect(existsSync(archivo), src).toBe(true);
+      expect(html(archivo).startsWith('<!DOCTYPE html>')).toBe(true);
+      expect(catalogo[clave].iframe).toContain(`src="https://diashabiles.es${src}"`);
+      expect(catalogo[clave].html).toContain('<table>');
+    }
   });
 
   it('el enlace interno solo sale de /calendario-laboral-2027/', () => {
