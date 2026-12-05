@@ -118,8 +118,13 @@ describe('widgets /insertar/', () => {
       comprobarWidget(pagina, item.rutaDestino, item.ancla, comunidadesJson[item.id].festivos);
       expect(item.ancla).toBe(`Calendario laboral ${ANIO} de ${corto}, en diashabiles.es`);
       expect(item.ancla).not.toMatch(/Ciudad Autónoma|Comunidad Foral|Comunidad de |Región de |Principado de |Illes /);
+      expect(snippetIframe(item)).toContain(`title="${item.titulo}"`);
       expect(snippetIframe(item)).toContain(`>${item.ancla}</a>`);
+      expect(snippetHtml(item)).toContain(`<p class="dh-titulo">${item.encabezado}</p>`);
       expect(snippetHtml(item)).toContain(`>${item.ancla}</a>`);
+      expect(snippetHtml(item)).not.toContain('<h1');
+      expect(pagina).toContain(`<h1>${item.encabezado}</h1>`);
+      expect(pagina).toContain(`<title>${item.titulo}</title>`);
       expect(item.rutaInsertar).toBe(`/insertar/comunidad/${item.id}/`);
       expect(item.rutaInsertar).not.toContain('2027');
       expect(pagina).toContain(comunidadesJson[item.id].fuente.split('.')[0]);
@@ -131,7 +136,33 @@ describe('widgets /insertar/', () => {
     expect(nombreCortoComunidad('melilla', 'Ciudad Autónoma de Melilla')).toBe('Melilla');
     expect(nombreCortoComunidad('murcia', 'Región de Murcia')).toBe('Murcia');
     expect(nombreCortoComunidad('islas_baleares', 'Illes Balears')).toBe('Baleares');
-    expect(nombreCortoComunidad('valencia', 'Comunitat Valenciana')).toBe('Comunitat Valenciana');
+    expect(nombreCortoComunidad('valencia', 'Comunitat Valenciana')).toBe('Comunidad Valenciana');
+
+    const frases: Record<string, string> = {
+      andalucia: 'de Andalucía',
+      aragon: 'de Aragón',
+      asturias: 'del Principado de Asturias',
+      islas_baleares: 'de las Illes Balears',
+      canarias: 'de Canarias',
+      cantabria: 'de Cantabria',
+      castilla_la_mancha: 'de Castilla-La Mancha',
+      castilla_y_leon: 'de Castilla y León',
+      cataluna: 'de Cataluña',
+      extremadura: 'de Extremadura',
+      galicia: 'de Galicia',
+      madrid: 'de la Comunidad de Madrid',
+      murcia: 'de la Región de Murcia',
+      navarra: 'de la Comunidad Foral de Navarra',
+      pais_vasco: 'del País Vasco',
+      la_rioja: 'de La Rioja',
+      valencia: 'de la Comunitat Valenciana',
+      ceuta: 'de la Ciudad Autónoma de Ceuta',
+      melilla: 'de la Ciudad Autónoma de Melilla',
+    };
+    for (const item of comunidades) {
+      expect(item.encabezado).toBe(`Festivos ${frases[item.id]} en ${ANIO}`);
+      expect(item.titulo).toBe(item.encabezado);
+    }
 
     const andalucia = html('dist/insertar/comunidad/andalucia/index.html');
     expect(andalucia).toContain('(Traslado desde el domingo 15 de agosto de 2027; calendario autonómico aprobado)');
@@ -147,6 +178,13 @@ describe('widgets /insertar/', () => {
       expect(item.rutaInsertar).toBe(`/insertar/ciudad/${item.id}/`);
       expect(item.rutaInsertar).not.toContain('2027');
       expect(pagina).not.toContain('/comunidad/madrid');
+      expect(pagina).toContain(`<h1>${item.encabezado}</h1>`);
+      if (item.id === 'madrid') {
+        expect(pagina).toContain('Las dos fiestas locales de la ciudad aún no están publicadas en el BOCM.');
+        expect(snippetHtml(item)).toContain('Las dos fiestas locales de la ciudad aún no están publicadas en el BOCM.');
+      } else {
+        expect(snippetHtml(item)).not.toContain('no están publicadas en el BOCM');
+      }
       expect(statSync(`dist/insertar/ciudad/${item.id}/index.html`).size).toBeLessThan(LIMITE_BYTES);
     }
 
@@ -167,6 +205,8 @@ describe('widgets /insertar/', () => {
     expect(snippetIframe(fichaMadrid)).toContain('https://diashabiles.es/calendario-laboral-madrid-2027/');
     expect(snippetIframe(fichaMadrid)).not.toContain('href="https://diashabiles.es/comunidad/madrid/');
     expect(snippetHtml(fichaMadrid)).not.toContain('href="https://diashabiles.es/comunidad/madrid/');
+    expect(snippetHtml(fichaMadrid)).not.toContain('no están publicadas en el BOCM');
+    expect(snippetIframe(fichaMadrid)).toContain('title="Festivos de la Comunidad de Madrid en 2027"');
 
     for (const municipio of municipiosPublicados()) {
       const pagina = html(`dist/insertar/ciudad/${municipio.id}/index.html`);
@@ -219,11 +259,23 @@ describe('página /calendario-para-tu-web/', () => {
     expect(codigoIframe).toContain('style="border:0"');
     expect(codigoIframe).toContain(`<p><a href="https://diashabiles.es${nacional.rutaDestino}">${nacional.ancla}</a></p>`);
     expect(codigoIframe).not.toContain('nofollow');
+    expect(codigoHtml).toContain('<div class="dh-calendario">');
+    expect(codigoHtml).toContain(`<p class="dh-titulo">${nacional.encabezado}</p>`);
     expect(codigoHtml).toContain('<table>');
     expect(codigoHtml).toContain(`<a href="https://diashabiles.es${nacional.rutaDestino}">${nacional.ancla}</a>`);
     expect(codigoHtml).not.toContain('<iframe');
+    expect(codigoHtml).not.toContain('<h1');
     expect(codigoHtml).not.toContain('<script');
     expect(codigoHtml).not.toContain('nofollow');
+    const css = codigoHtml.match(/<style>([^<]*)<\/style>/)![1];
+    for (const regla of css.split('}')) {
+      const selector = regla.split('{')[0];
+      if (!selector) continue;
+      for (const parte of selector.split(',')) {
+        expect(parte.startsWith('.dh-calendario')).toBe(true);
+      }
+    }
+    expect(css).not.toMatch(/(^|})(body|html|h1|main|footer)\{/);
     expect(codigoHtml).not.toMatch(/[?&]utm_/);
 
     const sevilla = insertablesCiudad().find((item) => item.id === 'sevilla')!;
@@ -243,6 +295,7 @@ describe('página /calendario-para-tu-web/', () => {
     expect(opciones).toHaveLength(insertables().length);
     expect(new Set(opciones)).toEqual(new Set(Object.keys(catalogo)));
     expect(opciones).toContain('comunidad/madrid');
+    expect(pagina).toContain('value="comunidad/valencia">Comunitat Valenciana');
     for (const clave of opciones) {
       const src = catalogo[clave].src;
       expect(src.startsWith('/insertar/')).toBe(true);

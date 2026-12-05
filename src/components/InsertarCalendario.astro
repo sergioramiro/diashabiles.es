@@ -44,6 +44,7 @@ const destino = urlAbsoluta(item.rutaDestino);
     </table>
     <p>Fuente: {item.fuente}</p>
     <p>{item.actualizado}</p>
+    {item.aviso && <p>{item.aviso}</p>}
   </main>
   <footer>
     <a href={destino} target="_blank" rel="noopener">{item.ancla}</a>
