@@ -457,7 +457,7 @@ const jsonLd = [
           <a href={municipio.fuente.url} class="text-primary hover:underline" target="_blank" rel="noopener">{municipio.fuente.boletin} n.º {municipio.fuente.numero}</a>
           {' · '}
           <a href={municipio.fuente.url_pdf} class="text-primary hover:underline" target="_blank" rel="noopener">PDF</a>
-          {municipio.fuente.url_original && (
+          {municipio.fuente.url_original && municipio.id !== 'burgos' && (
             <>
               {' · '}
               <a href={municipio.fuente.url_original} class="text-primary hover:underline" target="_blank" rel="noopener">Boletín anterior, sustituido por la corrección</a>

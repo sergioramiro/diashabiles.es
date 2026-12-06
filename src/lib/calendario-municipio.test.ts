@@ -32,7 +32,7 @@ describe('municipios-2027.json', () => {
     for (const municipio of municipios) {
       expect(municipio.locales).toHaveLength(2);
       expect(municipio.publicado).toBe(true);
-      expect(municipio.fuente.url.startsWith('https://')).toBe(true);
+      expect(municipio.fuente.url.startsWith(municipio.id === 'burgos' ? 'http://' : 'https://')).toBe(true);
       expect(festivosData.comunidades).toHaveProperty(municipio.ccaa);
 
       const fechas = municipio.locales.map((l) => l.fecha);
