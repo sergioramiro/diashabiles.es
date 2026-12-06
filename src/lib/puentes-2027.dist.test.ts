@@ -314,7 +314,7 @@ describe('puentes 2027 y titles de comunidad', () => {
     expect(pagina).not.toContain('San Jorge / Día de Castilla y León');
   });
 
-  it('solo enlazan a /puentes-2027/ el hub, las ciudades, festivos perdidos y el puente de diciembre de 2026', () => {
+  it('solo enlazan a /puentes-2027/ el hub, las ciudades, días laborables 2027, festivos perdidos y el puente de diciembre de 2026', () => {
     const conEnlace = listarHtml('dist')
       .filter((ruta) => html(ruta).includes('href="/puentes-2027/"'))
       .map((ruta) => path.relative('dist', ruta).split(path.sep).join('/'))
@@ -322,6 +322,7 @@ describe('puentes 2027 y titles de comunidad', () => {
     expect(conEnlace).toEqual([
       'calendario-laboral-2027/index.html',
       ...municipiosPublicados().map((m) => `calendario-laboral-${m.id}-2027/index.html`),
+      'dias-laborables-2027/index.html',
       'festivos-perdidos-2027/index.html',
       'puentes-diciembre-2026/index.html',
     ].sort());
