@@ -81,10 +81,10 @@ if (!home.includes('href="/comunidad/madrid/"')) {
 const titleHome = home.match(/<title>([^<]*)<\/title>/)?.[1];
 const descHome = home.match(/<meta name="description" content="([^"]*)"/)?.[1];
 const h1Home = texto(home.match(/<h1[\s\S]*?<\/h1>/)?.[0] || '');
-if (titleHome !== 'Calculadora de días laborables y hábiles en España') {
+if (titleHome !== 'Días laborables y hábiles: calculadora entre dos fechas') {
   falla(`title de la portada distinto: ${titleHome}`);
 }
-if (descHome !== 'Cuenta los días laborables o hábiles entre dos fechas o en un mes, con festivos nacionales y de tu comunidad en 2026 y 2027. Gratis y sin registro.') {
+if (descHome !== 'Cuenta los días laborables o hábiles entre dos fechas, en un mes o desde hoy, con los festivos de tu comunidad. Para 2026 y 2027. Gratis y sin registro.') {
   falla('meta description de la portada distinta');
 }
 if (h1Home !== 'Calculadora de días laborables y hábiles 2027') {
