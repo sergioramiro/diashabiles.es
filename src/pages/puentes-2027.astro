@@ -305,7 +305,7 @@ exige(porId.pais_vasco.fechas.has('2027-10-07') && parseFecha('2027-10-07').getD
 exige(tieneDia('pais_vasco', '2027-10-08', '2027-10-07', '2027-10-10', 4), 'País Vasco no tiene el 7–10 de octubre');
 
 function diasInclusive(inicio: string, fin: string): number {
-  return (parseFecha(fin).getTime() - parseFecha(inicio).getTime()) / 86400000 + 1;
+  return Math.round((parseFecha(fin).getTime() - parseFecha(inicio).getTime()) / 86400000) + 1;
 }
 exige(diasInclusive('2027-03-19', '2027-03-28') === 10, 'del 19 al 28 no son 10 días');
 exige(diasInclusive('2027-03-19', '2027-03-29') === 11, 'del 19 al 29 no son 11 días');
