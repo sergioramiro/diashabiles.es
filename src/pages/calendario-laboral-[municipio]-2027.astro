@@ -70,6 +70,56 @@ const seo: Record<string, { title: string; h1: string; meta: (laborables: number
     h1: 'Calendario laboral de Málaga 2027: los 14 festivos y los puentes',
     meta: (n) => `Los 14 festivos de Málaga en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y ${n} días laborables.`,
   },
+  toledo: {
+    title: 'Calendario laboral Toledo 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Toledo 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Toledo en 2027 con su día de la semana: los 12 de Castilla-La Mancha y las 2 fiestas locales del BOP. Puentes y ${n} días laborables.`,
+  },
+  bilbao: {
+    title: 'Calendario laboral Bilbao 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Bilbao 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Bilbao en 2027 con su día de la semana: los 12 del País Vasco y las 2 fiestas locales del BOB. Puentes y ${n} días laborables.`,
+  },
+  valladolid: {
+    title: 'Calendario laboral Valladolid 2027: festivos y puentes',
+    h1: 'Calendario laboral de Valladolid 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Valladolid en 2027 con su día de la semana: los 12 de Castilla y León y las 2 fiestas locales del BOP. Puentes y ${n} días laborables.`,
+  },
+  albacete: {
+    title: 'Calendario laboral Albacete 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Albacete 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Albacete en 2027 con su día de la semana: los 12 de Castilla-La Mancha y las 2 fiestas locales del BOP. Puentes y ${n} días laborables.`,
+  },
+  granada: {
+    title: 'Calendario laboral Granada 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Granada 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Granada en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y ${n} días laborables.`,
+  },
+  santander: {
+    title: 'Calendario laboral Santander 2027: festivos y puentes',
+    h1: 'Calendario laboral de Santander 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Santander en 2027 con su día de la semana: los 12 de Cantabria y las 2 fiestas locales del BOC. Puentes y ${n} días laborables.`,
+  },
+  salamanca: {
+    title: 'Calendario laboral Salamanca 2027: festivos y puentes',
+    h1: 'Calendario laboral de Salamanca 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Salamanca en 2027 con su día de la semana: los 12 de Castilla y León y las 2 fiestas locales del BOP. Puentes y ${n} días laborables.`,
+  },
+  elche: {
+    title: 'Calendario laboral Elche 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Elche 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Elche en 2027 con su día de la semana: los 12 autonómicos y las 2 fiestas locales del BOP. Puentes y ${n} días laborables.`,
+  },
+  burgos: {
+    title: 'Calendario laboral Burgos 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Burgos 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Burgos en 2027 con su día de la semana: los 12 de Castilla y León y las 2 fiestas locales del BOP. Puentes y ${n} días laborables.`,
+  },
+  guadalajara: {
+    title: 'Calendario laboral Guadalajara 2027: festivos y puentes',
+    h1: 'Calendario laboral de Guadalajara 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Guadalajara en 2027 con su día de la semana: los 12 de Castilla-La Mancha y las 2 fiestas locales del BOP. Puentes y ${n} días laborables.`,
+  },
 };
 
 const propio: Record<string, { parrafo: string; pregunta: string; respuesta: string }> = {
@@ -102,6 +152,56 @@ const propio: Record<string, { parrafo: string; pregunta: string; respuesta: str
     parrafo: 'Málaga concentra sus dos fiestas locales al final del verano. El jueves 19 de agosto es la Incorporación de Málaga a la corona de Castilla, tres días después del lunes 16, cuando Andalucía descansa por la Asunción. El miércoles 8 de septiembre es el Día de Nuestra Señora de la Victoria, según la ficha de días festivos del Ayuntamiento. Agosto se queda en 20 laborables y septiembre en 21, uno menos en cada mes que en Sevilla. Cogiendo el viernes 20 de agosto sale un puente de cuatro días.',
     pregunta: '¿El 19 de agosto de 2027 es festivo en Málaga?',
     respuesta: 'Sí, es la Incorporación de Málaga a la corona de Castilla, fiesta local de Málaga en 2027 (BOJA n.º 210, de 29 de octubre de 2026).',
+  },
+  toledo: {
+    parrafo: 'Las dos fiestas locales de Toledo caen en marzo y las dos tocan la Semana Santa: el viernes 19 de marzo y el lunes 29 de marzo. El boletín solo da las fechas, sin nombre, pero el 19 de marzo es el día de San José y el 29 es el Lunes de Pascua. Con el Jueves Santo (25) y el Viernes Santo (26), la Semana Santa va del jueves 25 al lunes 29, cinco días seguidos sin trabajar. Cogiendo los tres laborables del 22 al 24 se enlazan 11 días, del 19 al 29 de marzo. En Castilla-La Mancha ni San José ni el Lunes de Pascua son festivos autonómicos en 2027: el Decreto 34/2026 pone en su lugar el Corpus Christi (jueves 27 de mayo) y el Día de Castilla-La Mancha (lunes 31 de mayo), que sustituye a la Asunción del domingo 15 de agosto. Enero, marzo y mayo se quedan en 19 laborables.',
+    pregunta: '¿El 29 de marzo de 2027 es festivo en Toledo?',
+    respuesta: 'Sí, es una de las dos fiestas locales de Toledo en 2027 (BOP de Toledo n.º 203, de 22 de octubre de 2026). Es el Lunes de Pascua, que en Castilla-La Mancha no es festivo autonómico.',
+  },
+  bilbao: {
+    parrafo: 'Bilbao tiene dos fiestas locales, pero solo una da un día de descanso entre semana. El sábado 31 de julio, San Ignacio de Loyola, es fiesta local en todo el Territorio Histórico de Bizkaia, y en 2027 cae en sábado: el boletín no la traslada a otro día. La otra es el viernes 27 de agosto, el viernes de la Semana Grande, que da un fin de semana largo de tres días, del 27 al 29. En el calendario vasco el Lunes de Pascua sí es festivo: la Semana Santa va del jueves 25 al lunes 29 de marzo, cinco días. Y San José (19 de marzo) no figura entre los 12 festivos de 2027, pero sí el jueves 7 de octubre, Aniversario del primer Gobierno de Euskadi, que cogiendo el viernes 8 deja un puente de cuatro días.',
+    pregunta: '¿El 31 de julio de 2027 es festivo en Bilbao?',
+    respuesta: 'Es fiesta local (San Ignacio de Loyola, BOB n.º 181, de 22 de septiembre de 2026), pero en 2027 cae en sábado y el boletín no la traslada. Para quien trabaja de lunes a viernes no añade descanso.',
+  },
+  valladolid: {
+    parrafo: 'Las dos fiestas locales de Valladolid son el jueves 13 de mayo y el miércoles 8 de septiembre; el boletín solo da las fechas, sin nombre. Cogiendo el viernes 14 de mayo sale un puente de cuatro días, del 13 al 16. La del 8 de septiembre cae en miércoles y no forma puente. En Castilla y León el 15 de agosto cae en domingo y la Asunción se traslada al lunes 16 (Decreto 7/2026), con lo que el fin de semana del 14 al 16 de agosto es largo. El 23 de abril, Fiesta de la Comunidad, cae en viernes: otro fin de semana largo, del 23 al 25.',
+    pregunta: '¿El 13 de mayo de 2027 es festivo en Valladolid?',
+    respuesta: 'Sí, es una de las dos fiestas locales de Valladolid en 2027 (BOP de Valladolid n.º 2026/204, de 23 de octubre de 2026). Cae en jueves, y cogiendo el viernes 14 se enlazan cuatro días, del 13 al 16 de mayo.',
+  },
+  albacete: {
+    parrafo: 'Albacete tiene sus dos fiestas locales a mitad de semana: el jueves 24 de junio y el miércoles 8 de septiembre. El boletín solo da las fechas, sin nombre. Cogiendo el viernes 25 de junio sale un puente de cuatro días, del 24 al 27. En Castilla-La Mancha ni San José ni el Lunes de Pascua son festivos autonómicos en 2027: el Decreto 34/2026 pone el Corpus Christi el jueves 27 de mayo y el Día de Castilla-La Mancha el lunes 31 de mayo, en lugar de la Asunción del domingo 15 de agosto. Cogiendo el viernes 28 de mayo se enlazan cinco días, del 27 al 31. Mayo se queda en 19 laborables.',
+    pregunta: '¿El 8 de septiembre de 2027 es festivo en Albacete?',
+    respuesta: 'Sí, es una de las dos fiestas locales de Albacete en 2027, junto con el 24 de junio (BOP de Albacete n.º 137, de 25 de noviembre de 2026). Cae en miércoles.',
+  },
+  granada: {
+    parrafo: 'Granada concentra sus dos fiestas locales en mayo, con solo 24 días entre una y otra: el lunes 3 de mayo y el jueves 27 de mayo. El BOJA solo da las fechas, sin nombre; el 27 de mayo coincide con el jueves de Corpus. El 1 de mayo cae en sábado y no se traslada, pero el lunes 3 deja un fin de semana largo de tres días. Cogiendo el viernes 28 de mayo se enlazan cuatro días, del 27 al 30. El Día de Andalucía (28 de febrero) cae en domingo y se descansa el lunes 1 de marzo, según el Decreto 84/2026. Mayo se queda en 19 laborables, tres menos que junio.',
+    pregunta: '¿El 3 de mayo de 2027 es festivo en Granada?',
+    respuesta: 'Sí, es una de las dos fiestas locales de Granada en 2027, junto con el 27 de mayo (BOJA n.º 210, de 29 de octubre de 2026). Cae en lunes, justo después del sábado 1 de mayo.',
+  },
+  santander: {
+    parrafo: 'Las dos fiestas locales de Santander caen en lunes y las dos dan un fin de semana largo de tres días: la Virgen del Mar, el lunes 17 de mayo (del 15 al 17), y los Santos Mártires Emeterio y Celedonio, el lunes 30 de agosto (del 28 al 30). Cantabria tiene además dos festivos propios, los dos en miércoles: el Día de las Instituciones, el 28 de julio, y La Bien Aparecida, el 15 de septiembre, que sustituye a la Asunción del domingo 15 de agosto (Orden IND/29/2026). Por eso en Santander los únicos puentes cogiendo un día son los de octubre y diciembre.',
+    pregunta: '¿Cuándo es el día de la Virgen del Mar en 2027?',
+    respuesta: 'El lunes 17 de mayo. Es fiesta local de Santander según el BOC n.º 224, de 20 de noviembre de 2026.',
+  },
+  salamanca: {
+    parrafo: 'Salamanca tiene una fiesta local en sábado y otra entre semana: el sábado 12 de junio y el miércoles 8 de septiembre. El boletín solo da las fechas, sin nombre, y no traslada la del sábado, así que solo la del 8 de septiembre quita un día laborable. Por eso Salamanca se queda en 250 laborables, uno más que Valladolid y Burgos. En Castilla y León el 15 de agosto cae en domingo y la Asunción se traslada al lunes 16 (Decreto 7/2026), y el 23 de abril, Fiesta de la Comunidad, cae en viernes: dos fines de semana largos.',
+    pregunta: '¿El 12 de junio de 2027 es festivo en Salamanca?',
+    respuesta: 'Es una de las dos fiestas locales de Salamanca en 2027 (BOP de Salamanca n.º 129, de 8 de julio de 2026), pero cae en sábado y el boletín no la traslada. Para quien trabaja de lunes a viernes no añade descanso.',
+  },
+  elche: {
+    parrafo: 'Elche pone una fiesta local en primavera y otra casi al final del año: San Vicente Ferrer, el lunes 5 de abril, y la Venida de la Virgen, el miércoles 29 de diciembre. El 5 de abril cae una semana después del Lunes de Pascua (29 de marzo) y deja un fin de semana largo de tres días, del 3 al 5. Elche comparte con Alicante y Valencia los 12 festivos de la Comunitat Valenciana: el Jueves Santo no es festivo, la Semana Santa sin trabajar va del viernes 26 al lunes 29 de marzo y el 9 de octubre cae en sábado. La Venida de la Virgen cae a mitad de semana y deja diciembre en 20 laborables.',
+    pregunta: '¿Cuándo es la Venida de la Virgen en 2027?',
+    respuesta: 'El miércoles 29 de diciembre. Es fiesta local de Elche según el BOP de Alicante n.º 224, de 24 de noviembre de 2026.',
+  },
+  burgos: {
+    parrafo: 'Burgos tiene sus dos fiestas locales en junio: el Curpillos, el viernes 4, y San Pedro y San Pablo, el martes 29. El Curpillos da un fin de semana largo del 4 al 6 de junio, y cogiendo el lunes 28 se enlazan cuatro días, del 26 al 29. Burgos capital figura en la resolución complementaria de la Oficina Territorial de Trabajo publicada en el BOP de 23 de octubre de 2026, que añade las propuestas recibidas después del calendario provincial del 4 de agosto. En Castilla y León el 15 de agosto cae en domingo y la Asunción se traslada al lunes 16 (Decreto 7/2026). Junio se queda en 20 laborables.',
+    pregunta: '¿Cuándo es el Curpillos en 2027?',
+    respuesta: 'El viernes 4 de junio. Es fiesta local de Burgos según el BOP de Burgos n.º 202, de 23 de octubre de 2026.',
+  },
+  guadalajara: {
+    parrafo: 'Guadalajara tiene sus dos fiestas locales en septiembre: el miércoles 8 y el viernes 17. El boletín solo da las fechas, sin nombre. La del viernes deja un fin de semana largo de tres días, del 17 al 19 de septiembre; la del miércoles no forma puente. En Castilla-La Mancha ni San José ni el Lunes de Pascua son festivos autonómicos en 2027: el Decreto 34/2026 pone el Corpus Christi el jueves 27 de mayo y el Día de Castilla-La Mancha el lunes 31 de mayo, en lugar de la Asunción del domingo 15 de agosto. Cogiendo el viernes 28 de mayo se enlazan cinco días, del 27 al 31. Septiembre se queda en 20 laborables.',
+    pregunta: '¿El 17 de septiembre de 2027 es festivo en Guadalajara?',
+    respuesta: 'Sí, es una de las dos fiestas locales de Guadalajara en 2027, junto con el 8 de septiembre (BOP de Guadalajara n.º 221, de 18 de noviembre de 2026). Cae en viernes.',
   },
 };
 
@@ -305,7 +405,7 @@ const jsonLd = [
       <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Calendario 2027 de {municipio.nombre} mes a mes</h2>
       <CalendarioAnual comunidad={municipio.ccaa} year={2027} locales={locales.map((f) => ({ fecha: f.fecha, nombre: f.nombre }))} />
 
-      <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Otras ciudades de {deLaComunidad}</h2>
+      <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">{hermanas.length > 0 ? `Otras ciudades ${deLaComunidad}` : 'Más calendarios de 2027'}</h2>
       <ul class="list-disc pl-6 space-y-2">
         {hermanas.map((h) => (
           <li>
@@ -314,6 +414,12 @@ const jsonLd = [
         ))}
         <li>
           <a href={urlCcaa} class="text-primary hover:underline">Festivos {comunidad}</a>
+        </li>
+        <li>
+          <a href="/puentes-2027/" class="text-primary hover:underline">Puentes de 2027 por comunidad y ciudad</a>
+        </li>
+        <li>
+          <a href="/calendario-para-tu-web/" class="text-primary hover:underline">Pon el calendario de {municipio.nombre} en tu web</a>
         </li>
         <li>
           <a href="/festivos-locales-espana/" class="text-primary hover:underline">Festivos locales en España</a>
@@ -351,7 +457,7 @@ const jsonLd = [
           <a href={municipio.fuente.url} class="text-primary hover:underline" target="_blank" rel="noopener">{municipio.fuente.boletin} n.º {municipio.fuente.numero}</a>
           {' · '}
           <a href={municipio.fuente.url_pdf} class="text-primary hover:underline" target="_blank" rel="noopener">PDF</a>
-          {municipio.fuente.url_original && (
+          {municipio.fuente.url_original && municipio.id !== 'burgos' && (
             <>
               {' · '}
               <a href={municipio.fuente.url_original} class="text-primary hover:underline" target="_blank" rel="noopener">Boletín anterior, sustituido por la corrección</a>

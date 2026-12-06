@@ -114,10 +114,11 @@ export function nombreComunidad(ccaa: string): string {
   return com.nombre;
 }
 
-/** «los 12 de Andalucía»; la Comunitat lleva artículo. */
+/** «de Andalucía», «del País Vasco», «de la Comunitat Valenciana»: el complemento ya lleva la preposición. */
 export function deComunidad(ccaa: string): string {
-  if (ccaa === 'valencia') return 'la Comunitat Valenciana';
-  return nombreComunidad(ccaa);
+  if (ccaa === 'valencia') return 'de la Comunitat Valenciana';
+  if (ccaa === 'pais_vasco') return 'del País Vasco';
+  return `de ${nombreComunidad(ccaa)}`;
 }
 
 export function fuenteAutonomica(ccaa: string): string {
@@ -332,7 +333,7 @@ export function entradilla(municipio: Municipio, cal: CalendarioCiudad): string 
   const lugar = municipio.id === 'valencia'
     ? `${municipio.nombre} (el municipio de València)`
     : municipio.nombre;
-  return `${lugar} tiene 14 festivos en 2027: los 12 de ${deComunidad(municipio.ccaa)} y 2 fiestas locales, publicadas en el ${municipio.fuente.boletin} del ${fechaLarga(municipio.fuente.fecha)}. ${cal.entreSemana} caen entre semana. Aquí los tienes con su día de la semana, junto con los puentes y los ${cal.laborables} días laborables del año.`;
+  return `${lugar} tiene 14 festivos en 2027: los 12 ${deComunidad(municipio.ccaa)} y 2 fiestas locales, publicadas en el ${municipio.fuente.boletin} del ${fechaLarga(municipio.fuente.fecha)}. ${cal.entreSemana} caen entre semana. Aquí los tienes con su día de la semana, junto con los puentes y los ${cal.laborables} días laborables del año.`;
 }
 
 export function citaLocales(municipio: Municipio): string {

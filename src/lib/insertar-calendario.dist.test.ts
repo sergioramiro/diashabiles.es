@@ -307,12 +307,15 @@ describe('página /calendario-para-tu-web/', () => {
     }
   });
 
-  it('el enlace interno solo sale de /calendario-laboral-2027/', () => {
+  it('el enlace interno solo sale de /calendario-laboral-2027/ y de las páginas de ciudad', () => {
     const conEnlace = listarHtml('dist')
       .filter((ruta) => html(ruta).includes('href="/calendario-para-tu-web/"'))
       .map((ruta) => path.relative('dist', ruta).split(path.sep).join('/'))
       .sort();
-    expect(conEnlace).toEqual(['calendario-laboral-2027/index.html']);
+    expect(conEnlace).toEqual([
+      'calendario-laboral-2027/index.html',
+      ...municipiosPublicados().map((m) => `calendario-laboral-${m.id}-2027/index.html`),
+    ].sort());
     const portada = html('dist/index.html');
     expect(portada).not.toContain('/calendario-para-tu-web/');
     expect(portada).not.toContain('/insertar/');

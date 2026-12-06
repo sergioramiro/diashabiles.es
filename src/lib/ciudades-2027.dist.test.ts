@@ -33,6 +33,56 @@ const CIUDADES: Record<string, { title: string; h1: string; meta: string }> = {
     h1: 'Calendario laboral de Málaga 2027: los 14 festivos y los puentes',
     meta: 'Los 14 festivos de Málaga en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y 249 días laborables.',
   },
+  toledo: {
+    title: 'Calendario laboral Toledo 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Toledo 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Toledo en 2027 con su día de la semana: los 12 de Castilla-La Mancha y las 2 fiestas locales del BOP. Puentes y 249 días laborables.',
+  },
+  bilbao: {
+    title: 'Calendario laboral Bilbao 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Bilbao 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Bilbao en 2027 con su día de la semana: los 12 del País Vasco y las 2 fiestas locales del BOB. Puentes y 250 días laborables.',
+  },
+  valladolid: {
+    title: 'Calendario laboral Valladolid 2027: festivos y puentes',
+    h1: 'Calendario laboral de Valladolid 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Valladolid en 2027 con su día de la semana: los 12 de Castilla y León y las 2 fiestas locales del BOP. Puentes y 249 días laborables.',
+  },
+  albacete: {
+    title: 'Calendario laboral Albacete 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Albacete 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Albacete en 2027 con su día de la semana: los 12 de Castilla-La Mancha y las 2 fiestas locales del BOP. Puentes y 249 días laborables.',
+  },
+  granada: {
+    title: 'Calendario laboral Granada 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Granada 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Granada en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y 249 días laborables.',
+  },
+  santander: {
+    title: 'Calendario laboral Santander 2027: festivos y puentes',
+    h1: 'Calendario laboral de Santander 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Santander en 2027 con su día de la semana: los 12 de Cantabria y las 2 fiestas locales del BOC. Puentes y 249 días laborables.',
+  },
+  salamanca: {
+    title: 'Calendario laboral Salamanca 2027: festivos y puentes',
+    h1: 'Calendario laboral de Salamanca 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Salamanca en 2027 con su día de la semana: los 12 de Castilla y León y las 2 fiestas locales del BOP. Puentes y 250 días laborables.',
+  },
+  elche: {
+    title: 'Calendario laboral Elche 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Elche 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Elche en 2027 con su día de la semana: los 12 autonómicos y las 2 fiestas locales del BOP. Puentes y 250 días laborables.',
+  },
+  burgos: {
+    title: 'Calendario laboral Burgos 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Burgos 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Burgos en 2027 con su día de la semana: los 12 de Castilla y León y las 2 fiestas locales del BOP. Puentes y 249 días laborables.',
+  },
+  guadalajara: {
+    title: 'Calendario laboral Guadalajara 2027: festivos y puentes',
+    h1: 'Calendario laboral de Guadalajara 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Guadalajara en 2027 con su día de la semana: los 12 de Castilla-La Mancha y las 2 fiestas locales del BOP. Puentes y 249 días laborables.',
+  },
 };
 
 function html(ruta: string): string {
@@ -56,7 +106,7 @@ function bloquesLd(pagina: string): Record<string, unknown>[] {
   return scripts.map((m) => JSON.parse(m[1]) as Record<string, unknown>);
 }
 
-describe('HTML de las seis ciudades', () => {
+describe('HTML de las 16 ciudades', () => {
   const sitemap = html('dist/sitemap-0.xml');
 
   for (const [id, esperado] of Object.entries(CIUDADES)) {
@@ -103,7 +153,7 @@ describe('HTML de las seis ciudades', () => {
     expect(calendario).toContain('Por ciudades:');
     expect(calendario).toContain('href="/calendario-laboral-madrid-2027/"');
     expect(calendario).not.toContain('href="/comunidad/madrid');
-    for (const ciudad of ['valencia', 'zaragoza', 'vigo', 'sevilla', 'alicante', 'malaga']) {
+    for (const ciudad of Object.keys(CIUDADES)) {
       expect(calendario).toContain(`href="/calendario-laboral-${ciudad}-2027/"`);
     }
 
