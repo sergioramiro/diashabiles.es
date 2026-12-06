@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { etiquetaDia, municipiosPublicados, nombreLocal } from '../lib/calendario-municipio';
 
-const ordenCiudades = ['valencia', 'zaragoza', 'vigo', 'sevilla', 'alicante', 'malaga'];
+const ordenCiudades = ['valencia', 'zaragoza', 'vigo', 'sevilla', 'alicante', 'malaga', 'toledo', 'bilbao', 'valladolid', 'albacete', 'granada', 'santander', 'salamanca', 'elche', 'burgos', 'guadalajara'];
 const ciudadesLocales = ordenCiudades.map((id) => {
   const ciudad = municipiosPublicados().find((m) => m.id === id);
   if (!ciudad) throw new Error(`Falta ${id} en municipios-2027.json`);

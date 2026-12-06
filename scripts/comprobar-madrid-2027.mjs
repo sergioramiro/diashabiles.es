@@ -230,9 +230,9 @@ for (const f of htmlFiles) {
     if (bloque['@type'] === 'Article') articulos.push(rel(f));
   }
 }
-// 14 artículos que pasaron de persona a organización, Madrid, las seis ciudades y puentes 2027.
-if (articulos.length !== 22) {
-  falla(`se esperaban 22 Article con autor Organization y hay ${articulos.length}: ${articulos.join(', ')}`);
+// 14 artículos que pasaron de persona a organización, Madrid, las 16 ciudades y puentes 2027.
+if (articulos.length !== 32) {
+  falla(`se esperaban 32 Article con autor Organization y hay ${articulos.length}: ${articulos.join(', ')}`);
 }
 
 if (errores.length) {

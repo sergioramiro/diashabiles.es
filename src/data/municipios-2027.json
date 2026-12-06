@@ -168,5 +168,281 @@
     "comunicado_pleno": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179458/COMUNICADO.pdf",
     "publicado": true,
     "nombre_boletin": "MÁLAGA"
+  },
+  {
+    "id": "toledo",
+    "nombre": "Toledo",
+    "ccaa": "castilla_la_mancha",
+    "provincia": "Toledo",
+    "locales": [
+      {
+        "fecha": "2027-03-19",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-03-29",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Toledo",
+      "numero": 203,
+      "fecha": "2026-10-22",
+      "disposicion": "Anuncio I.-4840: Resolución de 16 de octubre de 2026 de la Delegación Provincial de la Consejería de Economía, Empresas y Empleo de Toledo, por la que se declaran inhábiles para el trabajo, retribuidos y no recuperables, los días de fiestas locales de 2027 en los municipios de la provincia de Toledo",
+      "pagina": "pág. 6",
+      "url": "https://dg6dvjjl6vlla.cloudfront.net/6ad9db9ae6f50_to-2026-4840-6ad9db9ad6d52.pdf",
+      "url_pdf": "https://dg6dvjjl6vlla.cloudfront.net/6ad9db9ae6f50_to-2026-4840-6ad9db9ad6d52.pdf",
+      "csv": "2026.00004840"
+    },
+    "publicado": true,
+    "nombre_boletin": "TOLEDO"
+  },
+  {
+    "id": "bilbao",
+    "nombre": "Bilbao",
+    "ccaa": "pais_vasco",
+    "provincia": "Bizkaia",
+    "locales": [
+      {
+        "fecha": "2027-07-31",
+        "nombre": "San Ignacio de Loyola"
+      },
+      {
+        "fecha": "2027-08-27",
+        "nombre": "Viernes de la Semana Grande"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de Bizkaia",
+      "numero": 181,
+      "fecha": "2026-09-22",
+      "disposicion": "Resolución de 12 de septiembre de 2026, de la delegada territorial de Trabajo y Seguridad Social de Bizkaia, del Departamento de Economía, Trabajo y Empleo del Gobierno Vasco, por la que se establece el Calendario de Fiestas Locales del Territorio Histórico de Bizkaia para el año 2027",
+      "pagina": "pág. 3",
+      "url": "https://www.euskadi.eus/contenidos/informacion/5907/es_2296/BOB-2026a-181.pdf",
+      "url_pdf": "https://www.euskadi.eus/contenidos/informacion/5907/es_2296/BOB-2026a-181.pdf",
+      "csv": "BOB-2026a181-(III-145)"
+    },
+    "publicado": true,
+    "nombre_boletin": "Bilbao"
+  },
+  {
+    "id": "valladolid",
+    "nombre": "Valladolid",
+    "ccaa": "castilla_y_leon",
+    "provincia": "Valladolid",
+    "locales": [
+      {
+        "fecha": "2027-05-13",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-09-08",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Valladolid",
+      "numero": 204,
+      "fecha": "2026-10-23",
+      "disposicion": "Resolución de 16 de octubre de 2026, de la Oficina Territorial de Trabajo de Valladolid, para la determinación de las fiestas locales, a efectos laborales, en los municipios de la provincia de Valladolid (amplía la determinación de fiestas locales de 2027 de la Resolución de 6 de julio de 2026, BOP n.º 2026/129, de 9/07/2026)",
+      "pagina": "pág. 31",
+      "url": "https://bop.sede.diputaciondevalladolid.es/boletines/2026/octubre/23/BOPVA-A-2026-03085.pdf",
+      "url_pdf": "https://bop.sede.diputaciondevalladolid.es/boletines/2026/octubre/23/BOPVA-A-2026-03085.pdf",
+      "csv": "BOPVA-A-2026-03085"
+    },
+    "publicado": true,
+    "nombre_boletin": "VALLADOLID"
+  },
+  {
+    "id": "albacete",
+    "nombre": "Albacete",
+    "ccaa": "castilla_la_mancha",
+    "provincia": "Albacete",
+    "locales": [
+      {
+        "fecha": "2027-06-24",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-09-08",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Albacete",
+      "numero": 137,
+      "fecha": "2026-11-25",
+      "disposicion": "Anuncio de la Delegación Provincial de la Consejería de Economía, Empresas y Empleo en Albacete: Resolución de 13 de noviembre de 2026 por la que se acuerda el calendario de fiestas laborales locales para el año 2027 en la provincia de Albacete",
+      "pagina": "pág. 3",
+      "url": "https://bop.dipualba.es/servicesajax/descargararchivopaginaBOP/300008",
+      "url_pdf": "https://bop.dipualba.es/servicesajax/descargararchivopaginaBOP/300008"
+    },
+    "publicado": true,
+    "nombre_boletin": "Albacete"
+  },
+  {
+    "id": "granada",
+    "nombre": "Granada",
+    "ccaa": "andalucia",
+    "provincia": "Granada",
+    "locales": [
+      {
+        "fecha": "2027-05-03",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-05-27",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Junta de Andalucía",
+      "numero": 210,
+      "fecha": "2026-10-29",
+      "disposicion": "Resolución de 23 de octubre de 2026, de la Dirección General de Trabajo, Seguridad y Salud Laboral, por la que se publica la relación de fiestas locales de los municipios de la Comunidad Autónoma de Andalucía para el año 2027",
+      "pagina": "página 14189/9",
+      "url": "https://www.juntadeandalucia.es/boja/2026/210/25",
+      "url_pdf": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "GRANADA"
+  },
+  {
+    "id": "santander",
+    "nombre": "Santander",
+    "ccaa": "cantabria",
+    "provincia": "Cantabria",
+    "locales": [
+      {
+        "fecha": "2027-05-17",
+        "nombre": "Virgen del Mar"
+      },
+      {
+        "fecha": "2027-08-30",
+        "nombre": "Santos Mártires Emeterio y Celedonio"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de Cantabria",
+      "numero": 224,
+      "fecha": "2026-11-20",
+      "disposicion": "CVE-2026-9104: Resolución de 16 de noviembre de 2026, de la Dirección General de Trabajo, Economía Social y Empleo Autónomo, por la que se dispone la publicación del calendario de fiestas nacionales, autonómicas y locales en el ámbito de la Comunidad Autónoma de Cantabria para el año 2027",
+      "pagina": "pág. 58467 (5/6 del PDF)",
+      "url": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=443286",
+      "url_pdf": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=443286",
+      "csv": "CVE-2026-9104"
+    },
+    "publicado": true,
+    "nombre_boletin": "SANTANDER"
+  },
+  {
+    "id": "salamanca",
+    "nombre": "Salamanca",
+    "ccaa": "castilla_y_leon",
+    "provincia": "Salamanca",
+    "locales": [
+      {
+        "fecha": "2027-06-12",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-09-08",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Salamanca",
+      "numero": 129,
+      "fecha": "2026-07-08",
+      "disposicion": "Acuerdo de 1 de julio de 2026, de la Oficina Territorial de Trabajo de Salamanca, para la determinación de las fiestas locales, a efectos laborales, en los municipios de la provincia de Salamanca para el año 2027",
+      "pagina": "pág. 9",
+      "url": "https://www.lasalina.es/documentacion/bop/2026/20260708/BOP-SA-20260708-001.pdf",
+      "url_pdf": "https://www.lasalina.es/documentacion/bop/2026/20260708/BOP-SA-20260708-001.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "SALAMANCA"
+  },
+  {
+    "id": "elche",
+    "nombre": "Elche",
+    "ccaa": "valencia",
+    "provincia": "Alicante",
+    "locales": [
+      {
+        "fecha": "2027-04-05",
+        "nombre": "Festividad de San Vicente Ferrer"
+      },
+      {
+        "fecha": "2027-12-29",
+        "nombre": "Festividad de la Venida de la Virgen"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Alicante",
+      "numero": 224,
+      "fecha": "2026-11-24",
+      "disposicion": "Edicto 8970/2026: Resolución de 18 de noviembre de 2026 de la Dirección Territorial de Vivienda, Empleo, Juventud e Igualdad de Alicante, de rectificación de errores, que publica el anexo definitivo y sustituye al de la Resolución de 29 de octubre de 2026 (BOP n.º 210, de 04/11/2026, edicto 8352/2026)",
+      "pagina": "pág. 9",
+      "url": "https://www.dip-alicante.es/bop2/pdftotal/2026/11/24_224/2026_008970.pdf",
+      "url_pdf": "https://www.dip-alicante.es/bop2/pdftotal/2026/11/24_224/2026_008970.pdf",
+      "url_pdf_gva": "https://habitatge.gva.es/documents/21189/417703197/BOP+ALICANTE+COMPLETO.pdf/02a2870a-8d5c-8ef6-5402-fc17b9d4c52c"
+    },
+    "publicado": true,
+    "nombre_boletin": "ELCHE"
+  },
+  {
+    "id": "burgos",
+    "nombre": "Burgos",
+    "ccaa": "castilla_y_leon",
+    "provincia": "Burgos",
+    "locales": [
+      {
+        "fecha": "2027-06-04",
+        "nombre": "Curpillos"
+      },
+      {
+        "fecha": "2027-06-29",
+        "nombre": "San Pedro y San Pablo"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Burgos",
+      "numero": 202,
+      "fecha": "2026-10-23",
+      "disposicion": "Anuncio 202604503: Resolución de 13 de octubre de 2026, de la Oficina Territorial de Trabajo de Burgos, sobre calendario de fiestas locales de 2027 en la provincia de Burgos, complementaria a la publicada en el BOP de 4/08/2026 (n.º 145)",
+      "pagina": "pág. 5 (anexo)",
+      "url": "https://dg6dvjjl6vlla.cloudfront.net/6adf0848c1397_bopbur-2026-202-anuncio-202604503-6adf0848ac582.pdf",
+      "url_pdf": "https://dg6dvjjl6vlla.cloudfront.net/6adf0848c1397_bopbur-2026-202-anuncio-202604503-6adf0848ac582.pdf",
+      "csv": "202604503"
+    },
+    "publicado": true,
+    "nombre_boletin": "BURGOS"
+  },
+  {
+    "id": "guadalajara",
+    "nombre": "Guadalajara",
+    "ccaa": "castilla_la_mancha",
+    "provincia": "Guadalajara",
+    "locales": [
+      {
+        "fecha": "2027-09-08",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-09-17",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Guadalajara",
+      "numero": 221,
+      "fecha": "2026-11-18",
+      "disposicion": "Anuncio de 12 de noviembre de 2026, de la Delegación Provincial de la Consejería de Economía, Empresas y Empleo de Guadalajara, por el que se da publicidad a la relación de fiestas de carácter local retribuidas y no recuperables para el año 2027",
+      "pagina": "pág. 4",
+      "url": "https://boletin.dguadalajara.es/boletin/pdf/pdf2026_3030.pdf",
+      "url_pdf": "https://boletin.dguadalajara.es/boletin/pdf/pdf2026_3030.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "Guadalajara"
   }
 ]
