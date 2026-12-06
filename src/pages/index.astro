@@ -118,8 +118,7 @@ const respuestaDiferencia = 'Los dos abarcan exactamente lo mismo: de lunes a vi
 const respuestaCalculo = 'Selecciona la fecha inicial y la fecha final en la calculadora interactiva, indica tu Comunidad Autónoma y el motor calculará automáticamente la suma descontando fines de semana e intercalando los festivos vigentes.';
 const respuestaSabados = 'No. Y como días hábiles tampoco: el artículo 30.2 de la Ley 39/2015 excluye del cómputo los sábados, los domingos y los festivos. La creencia de que "el sábado cuenta en lo administrativo" venía de la derogada Ley 30/1992 y ya no es válida desde 2016.';
 const respuestaMes30 = 'Depende del mes concreto y de los días de la semana en que caen. Un mes de 30 días puede tener entre 20 y 24 días laborables según cuántos fines de semana y festivos contenga. Por ejemplo, abril de 2027 tiene 22 días laborables porque el 1 de abril cae en jueves y no tiene ningún festivo: la Semana Santa de 2027 cae en marzo. En cambio, noviembre con 30 días solo tiene 21 laborables porque incluye el festivo de Todos los Santos. La clave no es el número total de días del mes, sino cómo se distribuyen los fines de semana y los festivos dentro de ese mes.';
-const respuestaSs = 'No. La Seguridad Social utiliza exclusivamente la jornada laboral de lunes a viernes para el cómputo de días cotizados y prestaciones. Los sábados no se consideran días laborables en ningún ámbito del derecho laboral español. Tampoco cuentan como días hábiles en el ámbito administrativo: el artículo 30.2 de la Ley 39/2015 LPACAP excluye sábados, domingos y festivos. Si necesitas calcular cuántos días has cotizado o cuánto te corresponde de prestación por desempleo, debes contar únicamente de lunes a viernes.';
-const respuestaPuentes = `Los puentes festivos se tratan exactamente igual que cualquier otro día festivo oficial: reducen el número de días laborables del mes en el que caen. Si un puente coincide con un miércoles, ese día no se computa como laborable, lo que puede significar una semana de 3 días laborables en lugar de 5. En 2027, por ejemplo, el Jueves Santo (25 de marzo) y el Viernes Santo (26 de marzo) generan un puente natural que reduce los días laborables de marzo a ${marzo.laborables}. Para planificación de nóminas y vacaciones, los puentes son tan relevantes como los festivos tradicionales.`;
+const respuestaPuentes = `Los puentes festivos se tratan exactamente igual que cualquier otro día festivo oficial: reducen el número de días laborables del mes en el que caen. Si un puente coincide con un miércoles, ese día no se computa como laborable, lo que puede significar una semana de 3 días laborables en lugar de 5. En 2027, por ejemplo, en Madrid el Jueves Santo (25 de marzo) y el Viernes Santo (26 de marzo), junto con San José (19 de marzo), dejan marzo en ${marzo.laborables} días laborables. Para planificación de nóminas y vacaciones, los puentes son tan relevantes como los festivos tradicionales.`;
 const fraseMeses = `Observa que los meses con más días laborables son ${unir(mesesMax.map((m) => m.nombreMin))} (${maxMes} cada uno)${agosto.laborables === maxMes ? '' : `; agosto tiene ${agosto.laborables}`}. Enero es el mes con menos días laborables (${enero.laborables}) por los ${enPalabras(festivosEneroLv)} festivos de enero. Este tipo de desglose es especialmente útil para departamentos de Recursos Humanos que necesitan calcular jornadas mensuales y para empresas que planifican sus cuatrimestres de actividad.`;
 
 const faqPortada = [
@@ -129,7 +128,6 @@ const faqPortada = [
   { name: '¿Los sábados cuentan como días laborables?', text: respuestaSabados },
   { name: '¿Cuándo se publican los festivos oficiales de 2027 en el BOE?', text: respuestaBoe },
   { name: '¿Cuántos días laborables tiene un mes de 30 días?', text: respuestaMes30 },
-  { name: '¿Se cuentan los sábados como días laborables para la Seguridad Social?', text: respuestaSs },
   { name: '¿Cómo afectan los puentes festivos al cómputo de días laborables?', text: respuestaPuentes },
 ];
 const faqLd = {
@@ -1116,21 +1114,11 @@ const faqLd = {
           <!-- Q7 -->
           <div class="faq-item bg-surface-card rounded-xl border border-border-subtle shadow-2xs overflow-hidden transition-all">
             <button class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-sm font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors focus:outline-none" type="button">
-              <span>¿Se cuentan los sábados como días laborables para la Seguridad Social?</span>
-              <span class="material-symbols-outlined faq-icon text-secondary transition-transform duration-200">expand_more</span>
-            </button>
-            <div class="faq-content px-space-md pb-space-md font-body-md text-body-md text-on-surface-variant border-t border-border-subtle/50 pt-space-xs hidden">
-              <strong class="text-on-surface">No.</strong> La Seguridad Social utiliza exclusivamente la jornada laboral de lunes a viernes para el cómputo de días cotizados y prestaciones. Los sábados no se consideran días laborables en ningún ámbito del derecho laboral español. Tampoco cuentan como días hábiles en el ámbito administrativo: el artículo 30.2 de la Ley 39/2015 LPACAP excluye sábados, domingos y festivos. Si necesitas calcular cuántos días has cotizado o cuánto te corresponde de prestación por desempleo, debes contar únicamente de lunes a viernes.
-            </div>
-          </div>
-          <!-- Q8 -->
-          <div class="faq-item bg-surface-card rounded-xl border border-border-subtle shadow-2xs overflow-hidden transition-all">
-            <button class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-sm font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors focus:outline-none" type="button">
               <span>¿Cómo afectan los puentes festivos al cómputo de días laborables?</span>
               <span class="material-symbols-outlined faq-icon text-secondary transition-transform duration-200">expand_more</span>
             </button>
             <div class="faq-content px-space-md pb-space-md font-body-md text-body-md text-on-surface-variant border-t border-border-subtle/50 pt-space-xs hidden">
-              Los puentes festivos se tratan exactamente igual que cualquier otro día festivo oficial: <strong class="text-on-surface">reducen el número de días laborables</strong> del mes en el que caen. Si un puente coincide con un miércoles, ese día no se computa como laborable, lo que puede significar una semana de 3 días laborables en lugar de 5. En 2027, por ejemplo, el Jueves Santo (25 de marzo) y el Viernes Santo (26 de marzo) generan un puente natural que reduce los días laborables de marzo a {marzo.laborables}. Para planificación de nóminas y vacaciones, los puentes son tan relevantes como los festivos tradicionales.
+              {respuestaPuentes}
             </div>
           </div>
         </div>

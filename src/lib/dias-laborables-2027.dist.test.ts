@@ -237,4 +237,24 @@ describe('días laborables 2027', () => {
     }
     expect(plano).toContain('días laborables de 2027 por mes y comunidad');
   });
+
+  it('la FAQ de puentes nombra Madrid y San José y el HTML coincide con el JSON-LD', () => {
+    const portada = html('dist/index.html');
+    const faq = bloquesLd(portada).find((b) => b['@type'] === 'FAQPage') as {
+      mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+    };
+    const puentes = faq.mainEntity.find((q) => q.name === '¿Cómo afectan los puentes festivos al cómputo de días laborables?');
+    const texto = puentes?.acceptedAnswer.text ?? '';
+    const marzo = calcularDias('2027-03-01', '2027-03-31', 'madrid').diasLaborables;
+    expect(texto).toContain('en Madrid');
+    expect(texto).toContain('San José (19 de marzo)');
+    expect(texto).toContain(`dejan marzo en ${marzo} días laborables`);
+    const inicio = portada.indexOf(`>${puentes?.name ?? ''}</span>`);
+    const siguiente = portada.indexOf('faq-item', inicio + 1);
+    const bloque = portada.slice(inicio, siguiente === -1 ? undefined : siguiente);
+    const visible = bloque.match(/class="faq-content[^"]*"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
+    expect(planoHtml(visible)).toBe(texto);
+    expect(faq.mainEntity.some((q) => q.name.includes('Seguridad Social'))).toBe(false);
+    expect(portada).not.toContain('¿Se cuentan los sábados como días laborables para la Seguridad Social?');
+  });
 });
