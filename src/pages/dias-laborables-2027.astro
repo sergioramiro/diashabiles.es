@@ -282,9 +282,9 @@ const maximosProsa = conMaximo.map((nombre) => (nombre === 'Comunidad Valenciana
         <p>Lunes a viernes menos los festivos comunes a las {filas.length} comunidades. Sin festivos autonómicos ni locales.</p>
       </div>
 
-      <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Días laborables por mes en 2027, solo festivos comunes">
+      <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Días laborables por mes en 2027, solo festivos comunes" style="container-type:inline-size">
         <table class="w-full text-sm border-collapse">
-          <caption class="text-left text-sm font-semibold text-on-surface" style="padding-bottom:0.5rem">
+          <caption class="text-left text-sm font-semibold text-on-surface" style="position:sticky;left:0;width:100cqi;max-width:100cqi;box-sizing:border-box;padding-bottom:0.5rem">
             Días laborables por mes en 2027, solo con los festivos comunes
           </caption>
           <thead>
@@ -337,14 +337,14 @@ const maximosProsa = conMaximo.map((nombre) => (nombre === 'Comunidad Valenciana
         <p>Cada fila suma a los festivos comunes los de esa comunidad que caen de lunes a viernes. Pulsa en el nombre para ver sus festivos con el día de la semana y sus puentes.</p>
       </div>
 
-      <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-labelledby="tabla-ccaa-titulo" style="overscroll-behavior-x:contain">
+      <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-labelledby="tabla-ccaa-titulo" style="overscroll-behavior-x:contain;container-type:inline-size">
         <table class="w-full text-xs border-collapse" style="min-width:max-content">
-          <caption class="text-left text-sm font-semibold text-on-surface" style="padding-bottom:0.5rem">
+          <caption class="text-left text-sm font-semibold text-on-surface" style="position:sticky;left:0;width:100cqi;max-width:100cqi;box-sizing:border-box;padding-bottom:0.5rem">
             Días laborables de 2027 por mes y comunidad autónoma
           </caption>
           <thead>
             <tr class="border-b-2 border-outline-variant">
-              <th scope="col" class="bg-surface text-left py-2 pr-3 font-semibold" style="position:sticky;left:0;z-index:10;white-space:nowrap;border-right:1px solid #c3c6d7">Comunidad (enlace a su calendario)</th>
+              <th scope="col" class="bg-surface text-left py-2 pr-3 font-semibold" style="position:sticky;left:0;z-index:10;max-width:8.5rem;border-right:1px solid #c3c6d7">Comunidad</th>
               {MES_CORTO.map((mes, i) => (
                 <th scope="col" class="text-right py-2 px-2 font-semibold" style="white-space:nowrap">
                   <abbr title={MES_TITULO[i]} class="no-underline">{mes}</abbr>
@@ -356,7 +356,7 @@ const maximosProsa = conMaximo.map((nombre) => (nombre === 'Comunidad Valenciana
           <tbody>
             {filas.map((f) => (
               <tr class="border-b border-outline-variant" data-tabla="ccaa" data-ccaa={f.id}>
-                <th scope="row" class="bg-surface text-left py-2 pr-3 font-semibold" style="position:sticky;left:0;z-index:10;white-space:nowrap;border-right:1px solid #c3c6d7">
+                <th scope="row" class="bg-surface text-left py-2 pr-3 font-semibold" style="position:sticky;left:0;z-index:10;max-width:8.5rem;border-right:1px solid #c3c6d7">
                   <a href={f.href} class="text-primary hover:underline">{f.ancla}</a>
                 </th>
                 {f.mensual.map((n) => (
@@ -366,7 +366,7 @@ const maximosProsa = conMaximo.map((nombre) => (nombre === 'Comunidad Valenciana
               </tr>
             ))}
             <tr class="border-b border-outline-variant font-semibold" data-tabla="ccaa" data-ccaa="comunes">
-              <th scope="row" class="bg-surface text-left py-2 pr-3 font-semibold" style="position:sticky;left:0;z-index:10;white-space:nowrap;border-right:1px solid #c3c6d7">Solo festivos comunes (España)</th>
+              <th scope="row" class="bg-surface text-left py-2 pr-3 font-semibold" style="position:sticky;left:0;z-index:10;max-width:8.5rem;border-right:1px solid #c3c6d7">Solo festivos comunes (España)</th>
               {mesesNacional.map((m) => (
                 <td class="text-right py-2 px-2" style="font-variant-numeric:tabular-nums;white-space:nowrap">{m.laborables}</td>
               ))}
