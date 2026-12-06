@@ -31,6 +31,18 @@ function visible(pagina: string): string {
   return texto(pagina.replace(/<script[\s\S]*?<\/script>/gi, ' '));
 }
 
+/** Quita las etiquetas sin insertar espacios, para que un enlace pegado al punto coincida con el JSON-LD. */
+function planoHtml(pagina: string): string {
+  return pagina
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function bloquesLd(pagina: string): Record<string, unknown>[] {
   const scripts = [...pagina.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   return scripts.map((m) => JSON.parse(m[1]) as Record<string, unknown>);
@@ -67,6 +79,9 @@ function archivoDe(href: string): string | null {
   const limpia = ruta.endsWith('/') ? ruta : `${ruta}/`;
   return `dist${limpia}index.html`;
 }
+
+const MADRID = [19, 20, 20, 22, 21, 22, 22, 21, 22, 20, 21, 21];
+const RESPUESTA_BOE = 'Los festivos de 2027 se publicaron en el BOE el 13 de octubre de 2026, en la Resolución de la Dirección General de Trabajo de 8 de octubre (BOE-A-2026-21254). Cada comunidad los aprueba y publica en su boletín oficial.';
 
 describe('días laborables 2027', () => {
   const pagina = html('dist/dias-laborables-2027/index.html');
@@ -180,5 +195,46 @@ describe('días laborables 2027', () => {
     const conCarlos = listarHtml('dist').filter((ruta) => html(ruta).includes('Carlos Méndez'));
     expect(conCarlos).toEqual([]);
     expect(pagina).not.toContain('"@type":"Person"');
+  });
+
+  it('la portada deja Madrid en 251, unifica las cifras de España y alinea el BOE', () => {
+    const portada = html('dist/index.html');
+    const seccion = portada.slice(
+      portada.indexOf('id="dias-laborables-mes-2027"'),
+      portada.indexOf('id="festivos-2027-ccaa"'),
+    );
+    const valores = [...seccion.matchAll(/data-laborables="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(valores).toEqual(MADRID);
+    expect(valores.reduce((s, n) => s + n, 0)).toBe(251);
+    for (const [i, n] of MADRID.entries()) {
+      const mes = i + 1;
+      expect(calcularDias(`2027-${String(mes).padStart(2, '0')}-01`, finMes(mes), 'madrid').diasLaborables).toBe(n);
+    }
+    expect(calcularDias('2027-01-01', '2027-12-31', 'madrid').diasLaborables).toBe(251);
+    expect(seccion).toContain('251 laborables');
+    expect(seccion).toContain('251 hábiles');
+    expect(seccion).toContain('href="/dias-laborables-2027/"');
+    expect(seccion).toContain('tabla de 2027 por mes y comunidad');
+
+    for (const prohibido of ['253', 'aproximadamente 252', 'entre 250 y 253', '250–253', '~252', '1.764', 'Fiesta CCAA Madrid']) {
+      expect(portada, prohibido).not.toContain(prohibido);
+    }
+    expect(portada).toContain('249–252');
+    expect(portada).toContain('días laborables según la comunidad');
+    expect(portada).toContain('1 de mayo en sábado: no resta');
+    expect(portada).toContain('Asunción trasladada al lunes 16');
+    expect(portada).not.toContain('Fiesta CCAA');
+
+    const faq = bloquesLd(portada).find((b) => b['@type'] === 'FAQPage') as {
+      mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+    };
+    const boe = faq.mainEntity.find((q) => q.name.includes('BOE'));
+    expect(boe?.acceptedAnswer.text).toBe(RESPUESTA_BOE);
+    const plano = planoHtml(portada);
+    expect(plano).toContain(RESPUESTA_BOE);
+    for (const pregunta of faq.mainEntity) {
+      expect(plano, pregunta.name).toContain(pregunta.acceptedAnswer.text);
+    }
+    expect(plano).toContain('días laborables de 2027 por mes y comunidad');
   });
 });

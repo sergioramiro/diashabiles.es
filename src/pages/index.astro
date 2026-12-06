@@ -1,6 +1,146 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { COMUNIDADES } from '../lib/calculadora';
+import festivosData from '../data/festivos-2027.json';
+import { COMUNIDADES, calcularDias } from '../lib/calculadora';
+
+const ANIO = 2027;
+const MES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+const MES_MIN = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DN = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const PALABRAS = ['cero', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
+const CORTOS: Record<string, string> = {
+  'Año Nuevo': 'Año Nuevo',
+  'Epifanía del Señor': 'Epifanía',
+  'San José': 'San José',
+  'Jueves Santo': 'Jueves Santo',
+  'Viernes Santo': 'Viernes Santo',
+  'Fiesta del Trabajo': 'Fiesta del Trabajo',
+  'Asunción de la Virgen (traslado)': 'Asunción',
+  'Fiesta Nacional de España': 'Fiesta Nacional',
+  'Día de Todos los Santos': 'Todos los Santos',
+  'Día de la Constitución': 'Constitución',
+  'Inmaculada Concepción': 'Inmaculada',
+  'Natividad del Señor': 'Navidad',
+};
+
+function pad(n: number): string {
+  return String(n).padStart(2, '0');
+}
+function fechaLocal(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return { y, m, d, wd: new Date(y, m - 1, d).getDay() };
+}
+function finMes(mes: number): string {
+  return `${ANIO}-${pad(mes)}-${pad(new Date(ANIO, mes, 0).getDate())}`;
+}
+function inicioMes(mes: number): string {
+  return `${ANIO}-${pad(mes)}-01`;
+}
+function unir(partes: string[]): string {
+  if (partes.length <= 1) return partes[0] ?? '';
+  return `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`;
+}
+function enPalabras(n: number): string {
+  return PALABRAS[n] ?? String(n);
+}
+function corto(nombre: string): string {
+  return CORTOS[nombre] ?? nombre;
+}
+
+const festivosMadrid = festivosData.comunidades.madrid.festivos;
+
+function textoFestivos(mes: number): string {
+  const delMes = festivosMadrid.filter((f) => f.fecha >= inicioMes(mes) && f.fecha <= finMes(mes));
+  const lv = delMes.filter((f) => {
+    const wd = fechaLocal(f.fecha).wd;
+    return wd >= 1 && wd <= 5;
+  });
+  const sab = delMes.filter((f) => fechaLocal(f.fecha).wd === 6);
+  if (lv.length === 0 && sab.length === 0) return 'Sin festivos';
+  if (lv.length === 0) {
+    return sab.map((f) => {
+      const p = fechaLocal(f.fecha);
+      return `${p.d} de ${MES_MIN[p.m - 1]} en sábado: no resta`;
+    }).join(', ');
+  }
+  if (lv.length === 1 && /traslad/i.test(`${lv[0].nombre} ${lv[0].nota ?? ''}`)) {
+    const p = fechaLocal(lv[0].fecha);
+    return `Asunción trasladada al ${DN[p.wd]} ${p.d}`;
+  }
+  const partes = lv.map((f) => {
+    const p = fechaLocal(f.fecha);
+    if (f.nombre === 'San José') return `San José (${p.d}, ${DN[p.wd]})`;
+    return `${corto(f.nombre)} (${p.d})`;
+  });
+  return lv.some((f) => f.nombre === 'San José') ? unir(partes) : partes.join(', ');
+}
+
+const mesesMadrid = MES.map((nombre, i) => {
+  const mes = i + 1;
+  const r = calcularDias(inicioMes(mes), finMes(mes), 'madrid');
+  return {
+    nombre,
+    nombreMin: MES_MIN[i],
+    naturales: r.totalDiasCalendario,
+    laborables: r.diasLaborables,
+    habiles: r.diasHabiles,
+    festivos: textoFestivos(mes),
+  };
+});
+
+const anualMadrid = calcularDias(`${ANIO}-01-01`, `${ANIO}-12-31`, 'madrid');
+const laborablesMadrid = anualMadrid.diasLaborables;
+const naturalesAnio = mesesMadrid.reduce((s, m) => s + m.naturales, 0);
+const porComunidad = COMUNIDADES.map((c) => calcularDias(`${ANIO}-01-01`, `${ANIO}-12-31`, c.id).diasLaborables);
+const minCom = Math.min(...porComunidad);
+const maxCom = Math.max(...porComunidad);
+const comunesAnual = calcularDias(`${ANIO}-01-01`, `${ANIO}-12-31`).diasLaborables;
+const maxMes = Math.max(...mesesMadrid.map((m) => m.laborables));
+const mesesMax = mesesMadrid.filter((m) => m.laborables === maxMes);
+const enero = mesesMadrid[0];
+const marzo = mesesMadrid[2];
+const agosto = mesesMadrid[7];
+const festivosEneroLv = festivosMadrid.filter((f) => f.fecha.startsWith(`${ANIO}-01`) && fechaLocal(f.fecha).wd >= 1 && fechaLocal(f.fecha).wd <= 5).length;
+const unicosMadrid = [...new Map(festivosMadrid.map((f) => [f.fecha, f])).values()];
+const sabadosMadrid = unicosMadrid.filter((f) => fechaLocal(f.fecha).wd === 6).map((f) => {
+  const p = fechaLocal(f.fecha);
+  return `el ${p.d} de ${MES_MIN[p.m - 1]}`;
+});
+const nLvMadrid = unicosMadrid.filter((f) => {
+  const wd = fechaLocal(f.fecha).wd;
+  return wd >= 1 && wd <= 5;
+}).length;
+const textoTotalFestivos = `${unicosMadrid.length} festivos, ${nLvMadrid} de ellos de lunes a viernes (${unir(sabadosMadrid)} ${sabadosMadrid.length === 1 ? 'cae' : 'caen'} en sábado)`;
+const anclaTabla = 'días laborables de 2027 por mes y comunidad';
+const respuestaLaborables = `En 2027 hay ${comunesAnual} días laborables si solo se restan los festivos comunes a toda España; entre ${minCom} y ${maxCom} según la comunidad (${laborablesMadrid} en Madrid). Consulta los ${anclaTabla}.`;
+const respuestaBoe = 'Los festivos de 2027 se publicaron en el BOE el 13 de octubre de 2026, en la Resolución de la Dirección General de Trabajo de 8 de octubre (BOE-A-2026-21254). Cada comunidad los aprueba y publica en su boletín oficial.';
+const respuestaDiferencia = 'Los dos abarcan exactamente lo mismo: de lunes a viernes que no sea festivo. La diferencia está en el uso. El día laborable ordena jornada, convenios y nóminas; el día hábil (art. 30.2 de la Ley 39/2015) cuenta para los plazos administrativos y excluye sábados, domingos y festivos.';
+const respuestaCalculo = 'Selecciona la fecha inicial y la fecha final en la calculadora interactiva, indica tu Comunidad Autónoma y el motor calculará automáticamente la suma descontando fines de semana e intercalando los festivos vigentes.';
+const respuestaSabados = 'No. Y como días hábiles tampoco: el artículo 30.2 de la Ley 39/2015 excluye del cómputo los sábados, los domingos y los festivos. La creencia de que "el sábado cuenta en lo administrativo" venía de la derogada Ley 30/1992 y ya no es válida desde 2016.';
+const respuestaMes30 = 'Depende del mes concreto y de los días de la semana en que caen. Un mes de 30 días puede tener entre 20 y 24 días laborables según cuántos fines de semana y festivos contenga. Por ejemplo, abril de 2027 tiene 22 días laborables porque el 1 de abril cae en jueves y no tiene ningún festivo: la Semana Santa de 2027 cae en marzo. En cambio, noviembre con 30 días solo tiene 21 laborables porque incluye el festivo de Todos los Santos. La clave no es el número total de días del mes, sino cómo se distribuyen los fines de semana y los festivos dentro de ese mes.';
+const respuestaSs = 'No. La Seguridad Social utiliza exclusivamente la jornada laboral de lunes a viernes para el cómputo de días cotizados y prestaciones. Los sábados no se consideran días laborables en ningún ámbito del derecho laboral español. Tampoco cuentan como días hábiles en el ámbito administrativo: el artículo 30.2 de la Ley 39/2015 LPACAP excluye sábados, domingos y festivos. Si necesitas calcular cuántos días has cotizado o cuánto te corresponde de prestación por desempleo, debes contar únicamente de lunes a viernes.';
+const respuestaPuentes = `Los puentes festivos se tratan exactamente igual que cualquier otro día festivo oficial: reducen el número de días laborables del mes en el que caen. Si un puente coincide con un miércoles, ese día no se computa como laborable, lo que puede significar una semana de 3 días laborables en lugar de 5. En 2027, por ejemplo, el Jueves Santo (25 de marzo) y el Viernes Santo (26 de marzo) generan un puente natural que reduce los días laborables de marzo a ${marzo.laborables}. Para planificación de nóminas y vacaciones, los puentes son tan relevantes como los festivos tradicionales.`;
+const fraseMeses = `Observa que los meses con más días laborables son ${unir(mesesMax.map((m) => m.nombreMin))} (${maxMes} cada uno)${agosto.laborables === maxMes ? '' : `; agosto tiene ${agosto.laborables}`}. Enero es el mes con menos días laborables (${enero.laborables}) por los ${enPalabras(festivosEneroLv)} festivos de enero. Este tipo de desglose es especialmente útil para departamentos de Recursos Humanos que necesitan calcular jornadas mensuales y para empresas que planifican sus cuatrimestres de actividad.`;
+
+const faqPortada = [
+  { name: '¿Cuántos días laborables hay en 2027?', text: respuestaLaborables },
+  { name: '¿Cuál es la diferencia exacta entre día hábil y laborable?', text: respuestaDiferencia },
+  { name: '¿Cómo se calculan los días laborables entre dos fechas?', text: respuestaCalculo },
+  { name: '¿Los sábados cuentan como días laborables?', text: respuestaSabados },
+  { name: '¿Cuándo se publican los festivos oficiales de 2027 en el BOE?', text: respuestaBoe },
+  { name: '¿Cuántos días laborables tiene un mes de 30 días?', text: respuestaMes30 },
+  { name: '¿Se cuentan los sábados como días laborables para la Seguridad Social?', text: respuestaSs },
+  { name: '¿Cómo afectan los puentes festivos al cómputo de días laborables?', text: respuestaPuentes },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqPortada.map((q) => ({
+    '@type': 'Question',
+    name: q.name,
+    acceptedAnswer: { '@type': 'Answer', text: q.text },
+  })),
+};
 ---
 
 <Layout
@@ -20,78 +160,7 @@ import { COMUNIDADES } from '../lib/calculadora';
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
     }
     </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Cuántos días laborables hay en 2027?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "En 2027 hay aproximadamente 252 días laborables en España (lunes a viernes sin festivos). El número exacto varía según tu comunidad o ciudad autónoma por los festivos regionales."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuál es la diferencia entre día hábil y laborable?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ambos coinciden: de lunes a viernes que no son festivos. La diferencia está en el uso, no en el calendario: el día laborable ordena jornada y nóminas y el día hábil cuenta los plazos administrativos. El artículo 30.2 de la Ley 39/2015 excluye expresamente sábados, domingos y festivos."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo se calculan los días laborables entre dos fechas?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Selecciona la fecha de inicio y fin en la calculadora, elige tu comunidad o ciudad autónoma (o solo festivos nacionales) y la herramienta te dará el número de días laborables, días hábiles y festivos en ese rango."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Los sábados cuentan como días laborables?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Tampoco son días hábiles: el artículo 30.2 de la Ley 39/2015 excluye del cómputo los sábados, los domingos y los festivos, también en plazos administrativos."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuándo se publican los festivos oficiales de 2027 en el BOE?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Los festivos nacionales se publican en el BOE durante el primer semestre. Los festivos autonómicos se publican en los boletines oficiales de cada comunidad, normalmente antes de octubre. Esta web actualiza los datos cuando se publican oficialmente."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuántos días laborables tiene un mes de 30 días?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Depende del mes concreto y de los días de la semana en que caen. Un mes de 30 días puede tener entre 20 y 24 días laborables según cuántos fines de semana y festivos contenga. Por ejemplo, abril de 2027 tiene 22 días laborables porque el 1 de abril cae en jueves y no tiene ningún festivo: la Semana Santa de 2027 cae en marzo."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Se cuentan los sábados como días laborables para la Seguridad Social?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. La Seguridad Social utiliza exclusivamente la jornada laboral de lunes a viernes para el cómputo de días cotizados y prestaciones. Los sábados no se consideran días laborables en ningún ámbito del derecho laboral español."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo afectan los puentes festivos al cómputo de días laborables?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Los puentes festivos se tratan exactamente igual que cualquier otro día festivo oficial: reducen el número de días laborables del mes en el que caen. Si un puente coincide con un miércoles, ese día no se computa como laborable, lo que puede significar una semana de 3 días laborables en lugar de 5."
-          }
-        }
-      ]
-    }
-    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
   </Fragment>
 
   <main>
@@ -574,158 +643,44 @@ import { COMUNIDADES } from '../lib/calculadora';
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-space-md">
-          <!-- Enero -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Enero</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">19</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>19 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>31 naturales</span>
+          {mesesMadrid.map((m) => (
+            <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center" data-mes={m.nombre} data-laborables={m.laborables}>
+              <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">{m.nombre}</span>
+              <span class="text-headline-lg font-headline-lg text-primary font-bold block">{m.laborables}</span>
+              <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
+              <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
+                <span>{m.habiles} hábiles</span>
+                <span class="w-1 h-1 rounded-full bg-border-strong"></span>
+                <span>{m.naturales} naturales</span>
+              </div>
             </div>
-          </div>
-          <!-- Febrero -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Febrero</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">20</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>20 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>28 naturales</span>
-            </div>
-          </div>
-          <!-- Marzo -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Marzo</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">21</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>21 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>31 naturales</span>
-            </div>
-          </div>
-          <!-- Abril -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Abril</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">22</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>22 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>30 naturales</span>
-            </div>
-          </div>
-          <!-- Mayo -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Mayo</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">21</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>21 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>31 naturales</span>
-            </div>
-          </div>
-          <!-- Junio -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Junio</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">22</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>22 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>30 naturales</span>
-            </div>
-          </div>
-          <!-- Julio -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Julio</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">22</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>22 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>31 naturales</span>
-            </div>
-          </div>
-          <!-- Agosto -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Agosto</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">22</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>22 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>31 naturales</span>
-            </div>
-          </div>
-          <!-- Septiembre -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Septiembre</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">22</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>22 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>30 naturales</span>
-            </div>
-          </div>
-          <!-- Octubre -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Octubre</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">20</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>20 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>31 naturales</span>
-            </div>
-          </div>
-          <!-- Noviembre -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Noviembre</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">21</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>21 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>30 naturales</span>
-            </div>
-          </div>
-          <!-- Diciembre -->
-          <div class="bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm hover:shadow-md transition-shadow text-center">
-            <span class="font-label-md text-label-md text-on-surface font-bold block mb-space-xs">Diciembre</span>
-            <span class="text-headline-lg font-headline-lg text-primary font-bold block">21</span>
-            <span class="font-caption-legal text-caption-legal text-text-muted block">laborables</span>
-            <div class="mt-space-xs pt-space-xs border-t border-border-subtle flex items-center justify-center gap-2 text-[11px] text-text-secondary font-medium">
-              <span>21 hábiles</span>
-              <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-              <span>31 naturales</span>
-            </div>
-          </div>
+          ))}
         </div>
 
-        <!-- Summary row -->
-        <div class="mt-space-lg bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm flex flex-col sm:flex-row items-center justify-between gap-space-md">
+        <div class="mt-space-lg bg-surface-card rounded-xl border border-border-subtle p-space-md shadow-sm flex flex-col sm:flex-row items-center justify-between gap-space-md" data-resumen-laborables={laborablesMadrid}>
           <div class="flex items-center gap-space-sm">
             <span class="material-symbols-outlined text-primary text-[22px]">summarize</span>
             <span class="font-label-md text-label-md text-on-surface font-bold">Resumen anual 2027 — Comunidad de Madrid</span>
           </div>
           <div class="flex items-center gap-space-md text-sm font-semibold">
-            <span class="text-primary">253 laborables</span>
+            <span class="text-primary">{laborablesMadrid} laborables</span>
             <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-            <span class="text-on-surface">253 hábiles (art. 30.2)</span>
+            <span class="text-on-surface">{laborablesMadrid} hábiles (art. 30.2)</span>
             <span class="w-1 h-1 rounded-full bg-border-strong"></span>
-            <span class="text-on-surface-variant">365 naturales</span>
+            <span class="text-on-surface-variant">{naturalesAnio} naturales</span>
           </div>
         </div>
 
         <div class="mt-space-sm text-center">
           <p class="font-caption-legal text-caption-legal text-text-muted">
             * Datos basados en festivos nacionales del BOE + festivos autonómicos de Madrid. Los valores pueden variar según tu comunidad autónoma y festivos locales.
+          </p>
+        </div>
+
+        <div class="mt-space-xl max-w-2xl mx-auto text-center">
+          <h2 class="font-headline-md text-headline-md text-on-surface">¿Y en tu comunidad?</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+            Con solo los festivos comunes son {comunesAnual} días laborables en 2027; con los de cada comunidad, entre {minCom} y {maxCom}. Mira la <a href="/dias-laborables-2027/" class="text-primary font-semibold hover:underline">tabla de 2027 por mes y comunidad</a>.
           </p>
         </div>
       </div>
@@ -991,102 +946,27 @@ import { COMUNIDADES } from '../lib/calculadora';
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-border-subtle font-body-sm text-body-sm text-on-surface">
-                    <tr class="hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Enero</td>
-                      <td class="py-space-xs px-space-md text-center">31</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">19</td>
-                      <td class="py-space-xs px-space-md text-center">19</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Año Nuevo (1), Epifanía (6)</td>
-                    </tr>
-                    <tr class="bg-surface-base/50 hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Febrero</td>
-                      <td class="py-space-xs px-space-md text-center">28</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">20</td>
-                      <td class="py-space-xs px-space-md text-center">20</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Sin festivos</td>
-                    </tr>
-                    <tr class="hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Marzo</td>
-                      <td class="py-space-xs px-space-md text-center">31</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">21</td>
-                      <td class="py-space-xs px-space-md text-center">21</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Jueves Santo (25), Viernes Santo (26)</td>
-                    </tr>
-                    <tr class="bg-surface-base/50 hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Abril</td>
-                      <td class="py-space-xs px-space-md text-center">30</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">22</td>
-                      <td class="py-space-xs px-space-md text-center">22</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Sin festivos</td>
-                    </tr>
-                    <tr class="hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Mayo</td>
-                      <td class="py-space-xs px-space-md text-center">31</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">21</td>
-                      <td class="py-space-xs px-space-md text-center">21</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Día del Trabajo (1), Fiesta CCAA Madrid (2)</td>
-                    </tr>
-                    <tr class="bg-surface-base/50 hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Junio</td>
-                      <td class="py-space-xs px-space-md text-center">30</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">22</td>
-                      <td class="py-space-xs px-space-md text-center">22</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Sin festivos</td>
-                    </tr>
-                    <tr class="hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Julio</td>
-                      <td class="py-space-xs px-space-md text-center">31</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">22</td>
-                      <td class="py-space-xs px-space-md text-center">22</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Sin festivos</td>
-                    </tr>
-                    <tr class="bg-surface-base/50 hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Agosto</td>
-                      <td class="py-space-xs px-space-md text-center">31</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">22</td>
-                      <td class="py-space-xs px-space-md text-center">22</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Asunción (15)</td>
-                    </tr>
-                    <tr class="hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Septiembre</td>
-                      <td class="py-space-xs px-space-md text-center">30</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">22</td>
-                      <td class="py-space-xs px-space-md text-center">22</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Sin festivos</td>
-                    </tr>
-                    <tr class="bg-surface-base/50 hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Octubre</td>
-                      <td class="py-space-xs px-space-md text-center">31</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">20</td>
-                      <td class="py-space-xs px-space-md text-center">20</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Fiesta Nacional (12)</td>
-                    </tr>
-                    <tr class="hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Noviembre</td>
-                      <td class="py-space-xs px-space-md text-center">30</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">21</td>
-                      <td class="py-space-xs px-space-md text-center">21</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Todos los Santos (1)</td>
-                    </tr>
-                    <tr class="bg-surface-base/50 hover:bg-surface-base transition-colors">
-                      <td class="py-space-xs px-space-md font-semibold">Diciembre</td>
-                      <td class="py-space-xs px-space-md text-center">31</td>
-                      <td class="py-space-xs px-space-md text-center font-bold text-primary">21</td>
-                      <td class="py-space-xs px-space-md text-center">21</td>
-                      <td class="py-space-xs px-space-md text-text-secondary">Constitución (6), Inmaculada (8), Navidad (25)</td>
-                    </tr>
+                    {mesesMadrid.map((m, i) => (
+                      <tr class={i % 2 === 1 ? 'bg-surface-base/50 hover:bg-surface-base transition-colors' : 'hover:bg-surface-base transition-colors'}>
+                        <td class="py-space-xs px-space-md font-semibold">{m.nombre}</td>
+                        <td class="py-space-xs px-space-md text-center">{m.naturales}</td>
+                        <td class="py-space-xs px-space-md text-center font-bold text-primary">{m.laborables}</td>
+                        <td class="py-space-xs px-space-md text-center">{m.habiles}</td>
+                        <td class="py-space-xs px-space-md text-text-secondary">{m.festivos}</td>
+                      </tr>
+                    ))}
                     <tr class="bg-primary-fixed/10 font-bold text-on-surface">
                       <td class="py-space-sm px-space-md">TOTAL ANUAL</td>
-                      <td class="py-space-sm px-space-md text-center">365</td>
-                      <td class="py-space-sm px-space-md text-center text-primary">253</td>
-                      <td class="py-space-sm px-space-md text-center">253</td>
-                      <td class="py-space-sm px-space-md text-primary text-xs">12 fechas festivas (10 nacionales + 2 autonómicos de Madrid)</td>
+                      <td class="py-space-sm px-space-md text-center">{naturalesAnio}</td>
+                      <td class="py-space-sm px-space-md text-center text-primary">{laborablesMadrid}</td>
+                      <td class="py-space-sm px-space-md text-center">{laborablesMadrid}</td>
+                      <td class="py-space-sm px-space-md text-primary text-xs">{textoTotalFestivos}</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p class="mt-space-sm font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                Observa que los meses con más días laborables son abril, junio, julio, agosto y septiembre (22 cada uno), mientras que enero es el mes con menos días laborables (19) debido al puente festivo de Año Nuevo y Epifanía. Este tipo de desglose es especialmente útil para departamentos de Recursos Humanos que necesitan calcular jornadas mensuales y para empresas que planifican sus cuatrimestres de actividad.
+                {fraseMeses}
               </p>
             </div>
           </div>
@@ -1128,13 +1008,10 @@ import { COMUNIDADES } from '../lib/calculadora';
             <div class="bg-gradient-to-br from-primary to-primary-container p-space-lg rounded-xl text-on-primary shadow-md">
               <span class="text-xs uppercase font-bold text-on-primary-container tracking-wider block mb-1">Resumen del Año</span>
               <h4 class="font-headline-md text-headline-md font-bold mb-space-xs text-white">Año Laboral 2027</h4>
-              <div class="flex items-baseline gap-2 mb-space-sm">
-                <span class="text-metric-display-mobile md:text-metric-display font-extrabold text-white font-display">~252</span>
-                <span class="text-on-primary-container font-semibold">días laborables medios</span>
+              <div class="flex items-baseline gap-2 mb-space-md">
+                <span class="text-metric-display-mobile md:text-metric-display font-extrabold text-white font-display">{minCom}–{maxCom}</span>
+                <span class="text-on-primary-container font-semibold">días laborables según la comunidad</span>
               </div>
-              <p class="font-body-sm text-body-sm text-on-primary-container mb-space-md">
-                En España se trabajan de media unas 1.764 horas anuales, repartidas en 252 jornadas laborales.
-              </p>
               <a class="inline-flex w-full items-center justify-center py-2.5 px-space-sm rounded-lg bg-surface-card text-primary font-label-md text-label-md font-bold hover:bg-surface-bright transition-colors shadow-sm" href="#calculadora">
                 Personalizar para mi comunidad
               </a>
@@ -1183,7 +1060,7 @@ import { COMUNIDADES } from '../lib/calculadora';
               <span class="material-symbols-outlined faq-icon text-secondary transition-transform duration-200">expand_more</span>
             </button>
             <div class="faq-content px-space-md pb-space-md font-body-md text-body-md text-on-surface-variant border-t border-border-subtle/50 pt-space-xs hidden">
-              En 2027 hay aproximadamente <strong class="text-on-surface">252 días laborables</strong> en España (lunes a viernes que no coinciden con días festivos). El número exacto oscila entre 250 y 253 días según la Comunidad Autónoma y la localidad concreta.
+              En 2027 hay <strong class="text-on-surface">{comunesAnual} días laborables</strong> si solo se restan los festivos comunes a toda España; entre {minCom} y {maxCom} según la comunidad ({laborablesMadrid} en Madrid). Consulta los <a href="/dias-laborables-2027/" class="text-primary hover:underline">{anclaTabla}</a>.
             </div>
           </div>
           <!-- Q2 -->
@@ -1223,7 +1100,7 @@ import { COMUNIDADES } from '../lib/calculadora';
               <span class="material-symbols-outlined faq-icon text-secondary transition-transform duration-200">expand_more</span>
             </button>
             <div class="faq-content px-space-md pb-space-md font-body-md text-body-md text-on-surface-variant border-t border-border-subtle/50 pt-space-xs hidden">
-              El calendario laboral nacional suele publicarse formalmente en el BOE a lo largo del mes de octubre anterior al año de vigencia. Las Comunidades Autónomas publican sus elecciones de festivos entre junio y septiembre.
+              {respuestaBoe}
             </div>
           </div>
           <!-- Q6 -->
@@ -1253,7 +1130,7 @@ import { COMUNIDADES } from '../lib/calculadora';
               <span class="material-symbols-outlined faq-icon text-secondary transition-transform duration-200">expand_more</span>
             </button>
             <div class="faq-content px-space-md pb-space-md font-body-md text-body-md text-on-surface-variant border-t border-border-subtle/50 pt-space-xs hidden">
-              Los puentes festivos se tratan exactamente igual que cualquier otro día festivo oficial: <strong class="text-on-surface">reducen el número de días laborables</strong> del mes en el que caen. Si un puente coincide con un miércoles, ese día no se computa como laborable, lo que puede significar una semana de 3 días laborables en lugar de 5. En 2027, por ejemplo, el Jueves Santo (25 de marzo) y el Viernes Santo (26 de marzo) generan un puente natural que reduce los días laborables de marzo a 21. Para planificación de nóminas y vacaciones, los puentes son tan relevantes como los festivos tradicionales.
+              Los puentes festivos se tratan exactamente igual que cualquier otro día festivo oficial: <strong class="text-on-surface">reducen el número de días laborables</strong> del mes en el que caen. Si un puente coincide con un miércoles, ese día no se computa como laborable, lo que puede significar una semana de 3 días laborables en lugar de 5. En 2027, por ejemplo, el Jueves Santo (25 de marzo) y el Viernes Santo (26 de marzo) generan un puente natural que reduce los días laborables de marzo a {marzo.laborables}. Para planificación de nóminas y vacaciones, los puentes son tan relevantes como los festivos tradicionales.
             </div>
           </div>
         </div>
