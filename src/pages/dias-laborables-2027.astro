@@ -1,0 +1,425 @@
+---
+import Layout from '../layouts/Layout.astro';
+import festivosData from '../data/festivos-2027.json';
+import { calcularDias } from '../lib/calculadora';
+import { urlComunidad } from '../lib/rutas';
+
+/**
+ * Fecha de esta página. Al fusionar, sustituir por la fecha real de la fusión
+ * (datePublished, dateModified y «Última actualización»).
+ */
+const fechaPublicacion = '2026-12-06';
+
+const ANIO = 2027;
+const MES_LARGO = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const MES_TITULO = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+const MES_CORTO = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+const DN = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const DN_CORTO = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const PALABRAS = ['cero', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
+
+const ANCLA: Record<string, string> = {
+  valencia: 'Comunidad Valenciana',
+  ceuta: 'Ceuta',
+  melilla: 'Melilla',
+};
+
+const NOMBRE_LISTA: Record<string, string> = {
+  'Día de Todos los Santos': 'Todos los Santos',
+  'Día de la Constitución Española': 'Día de la Constitución',
+};
+
+type Festivo = { fecha: string; nombre: string };
+const comunidades = festivosData.comunidades as Record<string, { nombre: string; festivos: Festivo[] }>;
+const nombreNacional = new Map(festivosData.nacionales.map((f) => [f.fecha, f.nombre]));
+
+function pad(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+function partes(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return { y, m, d, wd: new Date(y, m - 1, d).getDay() };
+}
+
+function finMes(mes: number): string {
+  return `${ANIO}-${pad(mes)}-${pad(new Date(ANIO, mes, 0).getDate())}`;
+}
+
+function inicioMes(mes: number): string {
+  return `${ANIO}-${pad(mes)}-01`;
+}
+
+function enPalabras(n: number): string {
+  return PALABRAS[n] ?? String(n);
+}
+
+function unir(partesLista: string[]): string {
+  if (partesLista.length <= 1) return partesLista[0] ?? '';
+  return `${partesLista.slice(0, -1).join(', ')} y ${partesLista[partesLista.length - 1]}`;
+}
+
+function textoFecha(fecha: string): string {
+  const p = partes(fecha);
+  return `${p.d} de ${MES_LARGO[p.m - 1]}`;
+}
+
+/** «1 de mayo y el 25 de diciembre»: el artículo solo se repite a partir de la segunda fecha. */
+function unirFechas(fechas: string[]): string {
+  const textos = fechas.map(textoFecha);
+  if (textos.length === 2) return `${textos[0]} y el ${textos[1]}`;
+  return unir(textos);
+}
+
+function fechaEnEspanol(iso: string): string {
+  const p = partes(iso);
+  return `${p.d} de ${MES_LARGO[p.m - 1]} de ${p.y}`;
+}
+
+const conjuntos = Object.values(comunidades).map((c) => new Set(c.festivos.map((f) => f.fecha)));
+const comunes = [...conjuntos[0]].filter((fecha) => conjuntos.every((s) => s.has(fecha))).sort();
+
+const comunesPorMes = Array.from({ length: 12 }, () => ({ lv: [] as string[], fin: [] as string[] }));
+for (const fecha of comunes) {
+  const p = partes(fecha);
+  (p.wd === 0 || p.wd === 6 ? comunesPorMes[p.m - 1].fin : comunesPorMes[p.m - 1].lv).push(fecha);
+}
+
+function etiquetaDia(fecha: string): string {
+  const p = partes(fecha);
+  return `${p.d} (${DN_CORTO[p.wd]})`;
+}
+
+function celdaFestivos(mesIndice: number): string {
+  const { lv, fin } = comunesPorMes[mesIndice];
+  const lvTxt = lv.length ? lv.map(etiquetaDia).join(', ') : '—';
+  if (!fin.length) return lv.length ? lvTxt : '—';
+  return `${lvTxt} · en fin de semana (no restan): ${fin.map(etiquetaDia).join(', ')}`;
+}
+
+const mesesNacional = Array.from({ length: 12 }, (_, i) => {
+  const mes = i + 1;
+  const r = calcularDias(inicioMes(mes), finMes(mes));
+  return {
+    mes,
+    nombre: MES_TITULO[i],
+    nombreLargo: MES_LARGO[i],
+    naturales: r.totalDiasCalendario,
+    lv: r.totalDiasCalendario - r.finesDeSemana,
+    laborables: r.diasLaborables,
+    festivos: celdaFestivos(i),
+  };
+});
+
+const totalNaturales = mesesNacional.reduce((s, m) => s + m.naturales, 0);
+const totalLv = mesesNacional.reduce((s, m) => s + m.lv, 0);
+const totalLaborables = mesesNacional.reduce((s, m) => s + m.laborables, 0);
+const festivosEntreSemana = totalLv - totalLaborables;
+
+const filas = Object.entries(comunidades)
+  .map(([id, c]) => {
+    const mensual = Array.from({ length: 12 }, (_, i) =>
+      calcularDias(inicioMes(i + 1), finMes(i + 1), id).diasLaborables,
+    );
+    return {
+      id,
+      ancla: ANCLA[id] ?? c.nombre,
+      href: urlComunidad(id),
+      mensual,
+      anual: mensual.reduce((s, n) => s + n, 0),
+    };
+  })
+  .sort((a, b) => a.ancla.localeCompare(b.ancla, 'es'));
+
+const minimo = Math.min(...filas.map((f) => f.anual));
+const maximo = Math.max(...filas.map((f) => f.anual));
+const conMinimo = filas.filter((f) => f.anual === minimo).map((f) => f.ancla);
+const conMaximo = filas.filter((f) => f.anual === maximo).map((f) => f.ancla);
+const madrid = filas.find((f) => f.id === 'madrid')!;
+const navarra = filas.find((f) => f.id === 'navarra')!;
+
+const comunesMes = mesesNacional.map((m) => m.laborables);
+const minLab = Math.min(...comunesMes);
+const maxLab = Math.max(...comunesMes);
+const mesesMin = mesesNacional.filter((m) => m.laborables === minLab);
+const mesesMax = mesesNacional.filter((m) => m.laborables === maxLab);
+
+const empieza = DN[new Date(ANIO, 0, 1).getDay()];
+const termina = DN[new Date(ANIO, 11, 31).getDay()];
+const semanas = Math.floor(totalNaturales / 7);
+const extra = partes(`${ANIO}-12-31`);
+const sabadosComunes = comunes.filter((fecha) => partes(fecha).wd === 6);
+
+const listaComunes = comunes.map((fecha) => {
+  const p = partes(fecha);
+  const nombre = NOMBRE_LISTA[nombreNacional.get(fecha) ?? ''] ?? nombreNacional.get(fecha) ?? 'Festivo';
+  const noResta = p.wd >= 5 ? ' (no resta)' : '';
+  return `${p.d} de ${MES_LARGO[p.m - 1]}, ${DN[p.wd]}: ${nombre}${noResta}.`;
+});
+
+const menosTxt = mesesMin.length === 1
+  ? `${mesesMin[0].nombreLargo} es el que menos tiene (${minLab})`
+  : `${unir(mesesMin.map((m) => m.nombreLargo))} son los que menos tienen (${minLab})`;
+
+const title = 'Días laborables 2027: cuántos hay, por mes y comunidad';
+const description = `En 2027 hay ${totalLaborables} días laborables con solo los festivos comunes a toda España y entre ${minimo} y ${maximo} según la comunidad. Tabla por mes y por comunidad.`;
+const h1 = 'Días laborables 2027: cuántos hay en España, por mes y por comunidad';
+const canonical = 'https://diashabiles.es/dias-laborables-2027/';
+const fechaVisible = fechaEnEspanol(fechaPublicacion);
+
+const faqs = [
+  {
+    pregunta: '¿Cuántos días laborables tiene 2027?',
+    respuesta: `${totalLaborables} si solo se restan los festivos comunes a toda España (${totalLv} días de lunes a viernes menos ${festivosEntreSemana} festivos entre semana). Con los festivos de cada comunidad, entre ${minimo} y ${maximo}: ${madrid.anual} en la Comunidad de Madrid.`,
+  },
+  {
+    pregunta: '¿Qué mes de 2027 tiene más días laborables y cuál menos?',
+    respuesta: `Con los festivos comunes, ${menosTxt} y ${enPalabras(mesesMax.length)} meses llegan a ${maxLab}: ${unir(mesesMax.map((m) => m.nombreLargo))}. Con los festivos de una comunidad estas cifras cambian; consulta su fila en la tabla.`,
+  },
+  {
+    pregunta: '¿Los días hábiles de 2027 son los mismos que los laborables?',
+    respuesta: 'Sí. Ambos cuentan de lunes a viernes sin festivos; el artículo 30.2 de la Ley 39/2015 excluye sábados, domingos y festivos del cómputo de los plazos. Para un plazo concreto, comprueba también el calendario de inhábiles de la Administración que lo fija.',
+  },
+  {
+    pregunta: '¿Restan los festivos que caen en sábado?',
+    respuesta: `No. En 2027 el ${unirFechas(sabadosComunes)} caen en sábado y no se recuperan, así que no quitan ningún día laborable.`,
+  },
+  {
+    pregunta: '¿Incluyen las cifras las fiestas locales?',
+    respuesta: 'No. Cada municipio tiene dos fiestas locales más, que cambian el total de cada localidad.',
+  },
+];
+
+const masCalendarios = [
+  { href: '/calendario-laboral-2027/', texto: 'Festivos 2027 por comunidad (BOE)' },
+  { href: '/puentes-2027/', texto: 'Puentes 2027' },
+  { href: '/festivos-perdidos-2027/', texto: 'Festivos perdidos 2027' },
+  { href: '/dias-inhabiles-2027/', texto: 'Días inhábiles 2027' },
+  { href: '/calendario-2027-para-imprimir/', texto: 'Calendario 2027 para imprimir' },
+  { href: '/#calculadora', texto: 'Calculadora de días laborables entre dos fechas' },
+];
+
+const autor = { '@type': 'Organization', name: 'Equipo de diashabiles.es' };
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: h1,
+    description,
+    author: autor,
+    publisher: {
+      '@type': 'Organization',
+      name: 'diashabiles.es',
+      url: 'https://diashabiles.es',
+    },
+    datePublished: fechaPublicacion,
+    dateModified: fechaPublicacion,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://diashabiles.es/' },
+      { '@type': 'ListItem', position: 2, name: 'Días laborables 2027', item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.pregunta,
+      acceptedAnswer: { '@type': 'Answer', text: f.respuesta },
+    })),
+  },
+];
+
+const maximosProsa = conMaximo.map((nombre) => (nombre === 'Comunidad Valenciana' ? 'la Comunidad Valenciana' : nombre));
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <Fragment slot="json-ld">
+    {jsonLd.map((bloque) => (
+      <script type="application/ld+json" set:html={JSON.stringify(bloque)} />
+    ))}
+  </Fragment>
+
+  <main class="max-w-[72rem] mx-auto px-4 py-12 sm:py-16">
+    <nav class="mb-8 text-sm text-text-secondary" aria-label="Migas">
+      <a href="/" class="hover:text-primary transition-colors">Inicio</a>
+      <span class="mx-2">·</span>
+      <span class="text-on-surface">Días laborables 2027</span>
+    </nav>
+
+    <article>
+      <header class="mb-10 max-w-3xl">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-on-surface leading-tight mb-4">
+          {h1}
+        </h1>
+        <p class="text-lg text-text-secondary leading-relaxed">
+          En 2027 hay <strong class="text-on-surface">{totalLaborables} días laborables</strong> en España si solo se restan los festivos que son comunes a todo el país. Con los festivos de cada comunidad, el año queda <strong class="text-on-surface">entre {minimo} y {maximo} días laborables</strong>: {madrid.anual} en la Comunidad de Madrid, {navarra.anual} en Navarra y {minimo} en {unir(conMinimo)}. Debajo tienes el desglose mes a mes y la tabla de las {filas.length} comunidades y ciudades autónomas. Para contar entre dos fechas concretas, usa la <a href="/#calculadora" class="text-primary hover:underline">calculadora de días laborables</a>.
+        </p>
+        <p class="mt-4">
+          <a href="/#calculadora" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-[16px]">calculate</span>
+            Calculadora de días laborables
+          </a>
+        </p>
+      </header>
+
+      <div class="prose-custom space-y-6 text-on-surface leading-relaxed max-w-3xl">
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">2027 en cifras</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>2027 tiene <strong>{totalNaturales} días</strong> y {empieza === termina ? `empieza y termina en ${empieza}` : `empieza en ${empieza} y termina en ${termina}`}.</li>
+          <li>De ellos, <strong>{totalLv} son de lunes a viernes</strong>: {semanas} semanas completas más el {DN[extra.wd]} {extra.d} de {MES_LARGO[extra.m - 1]}.</li>
+          <li><strong>{enPalabras(festivosEntreSemana).replace(/^./, (c) => c.toUpperCase())} festivos comunes a todas las comunidades caen entre semana</strong>, así que quedan <strong>{totalLaborables} días laborables</strong>.</li>
+          <li>El <strong>{unirFechas(sabadosComunes)} caen en sábado</strong>: se pierden y no restan nada. Lo explicamos en <a href="/festivos-perdidos-2027/" class="text-primary hover:underline">festivos perdidos de 2027</a>.</li>
+          <li>El <strong>15 de agosto cae en domingo</strong>: no resta en la cuenta nacional y cada comunidad decide qué hace con ese descanso. Quien lo traslada al lunes 16 (por ejemplo, Andalucía, Aragón, Asturias, Canarias, Castilla y León y Madrid) tiene un día laborable menos en agosto.</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Días laborables por mes en 2027</h2>
+        <p>Lunes a viernes menos los festivos comunes a las {filas.length} comunidades. Sin festivos autonómicos ni locales.</p>
+      </div>
+
+      <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-label="Días laborables por mes en 2027, solo festivos comunes" style="container-type:inline-size">
+        <table class="w-full text-sm border-collapse">
+          <caption class="text-left text-sm font-semibold text-on-surface" style="position:sticky;left:0;width:100cqi;max-width:100cqi;box-sizing:border-box;padding-bottom:0.5rem">
+            Días laborables por mes en 2027, solo con los festivos comunes
+          </caption>
+          <thead>
+            <tr class="border-b-2 border-outline-variant">
+              <th scope="col" class="text-left py-2 pr-3 font-semibold">Mes</th>
+              <th scope="col" class="text-right py-2 px-2 font-semibold">Días naturales</th>
+              <th scope="col" class="text-right py-2 px-2 font-semibold">Lunes a viernes</th>
+              <th scope="col" class="text-left py-2 px-2 font-semibold">Festivos comunes que caen de lunes a viernes</th>
+              <th scope="col" class="text-right py-2 px-2 font-semibold">Días laborables</th>
+            </tr>
+          </thead>
+          <tbody>
+            {mesesNacional.map((m) => (
+              <tr class="border-b border-outline-variant" data-tabla="nacional" data-mes={m.mes}>
+                <th scope="row" class="text-left py-2 pr-3 font-semibold">{m.nombre}</th>
+                <td class="text-right py-2 px-2" style="font-variant-numeric:tabular-nums">{m.naturales}</td>
+                <td class="text-right py-2 px-2" style="font-variant-numeric:tabular-nums">{m.lv}</td>
+                <td class="text-left py-2 px-2 text-text-secondary">{m.festivos}</td>
+                <td class="text-right py-2 px-2 font-semibold" style="font-variant-numeric:tabular-nums">{m.laborables}</td>
+              </tr>
+            ))}
+            <tr class="border-b border-outline-variant font-semibold" data-tabla="nacional" data-mes="total">
+              <th scope="row" class="text-left py-2 pr-3">Total 2027</th>
+              <td class="text-right py-2 px-2" style="font-variant-numeric:tabular-nums">{totalNaturales}</td>
+              <td class="text-right py-2 px-2" style="font-variant-numeric:tabular-nums">{totalLv}</td>
+              <td class="text-left py-2 px-2">{festivosEntreSemana} festivos entre semana</td>
+              <td class="text-right py-2 px-2" style="font-variant-numeric:tabular-nums">{totalLaborables}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose-custom space-y-6 text-on-surface leading-relaxed max-w-3xl">
+        <p>
+          El mes con menos días laborables es <strong>{unir(mesesMin.map((m) => `${m.nombreLargo} (${m.laborables})`))}</strong>. Con {maxLab} días laborables hay <strong>{enPalabras(mesesMax.length)} meses: {unir(mesesMax.map((m) => m.nombreLargo))}</strong>. Estas cifras cambian en cuanto se suman los festivos de una comunidad: en Madrid, por ejemplo, marzo baja a {madrid.mensual[2]} (San José, Jueves Santo y Viernes Santo) y agosto, a {madrid.mensual[7]} (lunes 16).
+        </p>
+
+        <h3 class="text-xl font-bold text-on-surface mt-8 mb-4">Qué festivos entran en esta tabla</h3>
+        <p>
+          Entran las <strong>{enPalabras(comunes.length)} fiestas</strong> que la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2026-21254" class="text-primary hover:underline">resolución del BOE del 13 de octubre de 2026</a> recoge como comunes en las {filas.length} comunidades y ciudades autónomas:
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          {listaComunes.map((linea) => <li>{linea}</li>)}
+        </ul>
+        <p>
+          <strong>No entran</strong> el Jueves Santo (25 de marzo), que 17 de las 19 comunidades tienen pero Cataluña y la Comunidad Valenciana no; el 15 de agosto, que cae en domingo; y los festivos propios de cada comunidad, que están en la tabla de abajo.
+        </p>
+
+        <h2 id="tabla-ccaa-titulo" class="text-2xl font-bold text-on-surface mt-10 mb-4">Días laborables 2027 por comunidad autónoma</h2>
+        <p>Cada fila suma a los festivos comunes los de esa comunidad que caen de lunes a viernes. Pulsa en el nombre para ver sus festivos con el día de la semana y sus puentes.</p>
+      </div>
+
+      <div class="overflow-x-auto my-8" tabindex="0" role="region" aria-labelledby="tabla-ccaa-titulo" style="overscroll-behavior-x:contain;container-type:inline-size">
+        <table class="w-full text-xs border-collapse" style="min-width:max-content">
+          <caption class="text-left text-sm font-semibold text-on-surface" style="position:sticky;left:0;width:100cqi;max-width:100cqi;box-sizing:border-box;padding-bottom:0.5rem">
+            Días laborables de 2027 por mes y comunidad autónoma
+          </caption>
+          <thead>
+            <tr class="border-b-2 border-outline-variant">
+              <th scope="col" class="bg-surface text-left py-2 pr-3 font-semibold" style="position:sticky;left:0;z-index:10;max-width:8.5rem;border-right:1px solid #c3c6d7">Comunidad</th>
+              {MES_CORTO.map((mes, i) => (
+                <th scope="col" class="text-right py-2 px-2 font-semibold" style="white-space:nowrap">
+                  <abbr title={MES_TITULO[i]} class="no-underline">{mes}</abbr>
+                </th>
+              ))}
+              <th scope="col" class="text-right py-2 px-2 font-semibold" style="white-space:nowrap">Año</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filas.map((f) => (
+              <tr class="border-b border-outline-variant" data-tabla="ccaa" data-ccaa={f.id}>
+                <th scope="row" class="bg-surface text-left py-2 pr-3 font-semibold" style="position:sticky;left:0;z-index:10;max-width:8.5rem;border-right:1px solid #c3c6d7">
+                  <a href={f.href} class="text-primary hover:underline">{f.ancla}</a>
+                </th>
+                {f.mensual.map((n) => (
+                  <td class="text-right py-2 px-2" style="font-variant-numeric:tabular-nums;white-space:nowrap">{n}</td>
+                ))}
+                <td class="text-right py-2 px-2 font-semibold" style="font-variant-numeric:tabular-nums;white-space:nowrap">{f.anual}</td>
+              </tr>
+            ))}
+            <tr class="border-b border-outline-variant font-semibold" data-tabla="ccaa" data-ccaa="comunes">
+              <th scope="row" class="bg-surface text-left py-2 pr-3 font-semibold" style="position:sticky;left:0;z-index:10;max-width:8.5rem;border-right:1px solid #c3c6d7">Solo festivos comunes (España)</th>
+              {mesesNacional.map((m) => (
+                <td class="text-right py-2 px-2" style="font-variant-numeric:tabular-nums;white-space:nowrap">{m.laborables}</td>
+              ))}
+              <td class="text-right py-2 px-2" style="font-variant-numeric:tabular-nums;white-space:nowrap">{totalLaborables}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose-custom space-y-6 text-on-surface leading-relaxed max-w-3xl">
+        <p>
+          Los totales van de <strong>{minimo} días ({unir(conMinimo)})</strong> a <strong>{maximo} ({unir(maximosProsa)})</strong>. Para el recuento de festivos de cada comunidad y cuántos caen en fin de semana, consulta los <a href="/calendario-laboral-2027/" class="text-primary hover:underline">festivos de 2027 por comunidad</a>.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Días laborables y días hábiles en 2027: ¿es lo mismo?</h2>
+        <p>
+          El cómputo es el mismo: de lunes a viernes, sin festivos. El artículo 30.2 de la Ley 39/2015 excluye del cómputo de plazos los sábados, los domingos y los declarados festivos, así que <strong>los días hábiles de 2027 coinciden con los laborables de esta tabla</strong>. La diferencia está en el uso: el día laborable ordena jornada y nóminas; el día hábil cuenta los plazos ante una Administración.
+        </p>
+        <p>
+          Si tu plazo lo fija una Administración, mira también su calendario de días inhábiles: el de la Administración General del Estado para 2027 está en <a href="/dias-inhabiles-2027/" class="text-primary hover:underline">días inhábiles 2027</a>. Y si quieres repasar la diferencia con ejemplos, lee <a href="/dias-habiles/" class="text-primary hover:underline">qué son los días hábiles</a>.
+        </p>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Qué no incluyen estas cifras</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Fiestas locales.</strong> Cada municipio tiene dos al año y se publican en el boletín de su comunidad o provincia. Están explicadas en <a href="/festivos-locales-espana/" class="text-primary hover:underline">festivos locales de España</a>.</li>
+          <li><strong>Convenios y jornadas.</strong> Algunos convenios añaden días de libre disposición o reducen la jornada; no entran en el cómputo.</li>
+          <li><strong>Vacaciones y permisos.</strong> Se descuentan aparte de los días laborables del calendario.</li>
+          <li><strong>Puentes.</strong> Un puente no es festivo: no resta. Los de 2027, comunidad por comunidad, están en <a href="/puentes-2027/" class="text-primary hover:underline">puentes 2027</a>.</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Preguntas frecuentes</h2>
+        <div class="space-y-5">
+          {faqs.map((f) => (
+            <div>
+              <h3 class="font-bold text-on-surface">{f.pregunta}</h3>
+              <p class="text-text-secondary">{f.respuesta}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Más calendarios de 2027</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          {masCalendarios.map((item) => (
+            <li><a href={item.href} class="text-primary hover:underline">{item.texto}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <footer class="mt-12 pt-8 border-t border-outline-variant max-w-3xl">
+        <p class="text-sm text-text-secondary">
+          Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica la relación de fiestas laborales para el año 2027 (BOE-A-2026-21254, BOE núm. 254, de 13 de octubre de 2026), calendarios oficiales de cada comunidad y artículo 30.2 de la Ley 39/2015. Última actualización: <time datetime={fechaPublicacion}>{fechaVisible}</time>.
+        </p>
+      </footer>
+    </article>
+  </main>
+</Layout>

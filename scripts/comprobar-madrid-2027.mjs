@@ -192,6 +192,7 @@ for (const f of htmlFiles) {
 }
 igualCuenta(entrantes, {
   [path.join('calendario-laboral-2027', 'index.html')]: 4,
+  [path.join('dias-laborables-2027', 'index.html')]: 1,
   [path.join('festivos-perdidos-2027', 'index.html')]: 1,
   [path.join('dias-inhabiles-2027', 'index.html')]: 1,
   [path.join('festivos-locales-espana', 'index.html')]: 2,
@@ -230,9 +231,9 @@ for (const f of htmlFiles) {
     if (bloque['@type'] === 'Article') articulos.push(rel(f));
   }
 }
-// 14 artículos que pasaron de persona a organización, Madrid, las 16 ciudades y puentes 2027.
-if (articulos.length !== 32) {
-  falla(`se esperaban 32 Article con autor Organization y hay ${articulos.length}: ${articulos.join(', ')}`);
+// 14 artículos que pasaron de persona a organización, Madrid, las 16 ciudades, puentes 2027 y días laborables 2027.
+if (articulos.length !== 33) {
+  falla(`se esperaban 33 Article con autor Organization y hay ${articulos.length}: ${articulos.join(', ')}`);
 }
 
 if (errores.length) {
@@ -244,5 +245,5 @@ if (errores.length) {
 console.log('comprobar-madrid-2027: OK');
 console.log('- dist/comunidad/madrid/ no existe; el 301 está al principio de _redirects');
 console.log('- sitemap-0.xml incluye el artículo y no la ficha');
-console.log('- 15 enlaces al artículo desde 5 páginas; 10 enlaces internos en <main>');
+console.log('- 16 enlaces al artículo desde 6 páginas; 10 enlaces internos en <main>');
 console.log('- title de 59 caracteres, canónica propia, 5 FAQ idénticas, autor Equipo de diashabiles.es');
