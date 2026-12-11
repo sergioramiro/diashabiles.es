@@ -445,5 +445,225 @@
     },
     "publicado": true,
     "nombre_boletin": "Guadalajara"
+  },
+  {
+    "id": "a-coruna",
+    "nombre": "A Coruña",
+    "ccaa": "galicia",
+    "provincia": "A Coruña",
+    "locales": [
+      {
+        "fecha": "2027-02-09",
+        "nombre": "Martes de Carnaval"
+      },
+      {
+        "fecha": "2027-06-24",
+        "nombre": "Festividad de San Juan"
+      }
+    ],
+    "fuente": {
+      "boletin": "Diario Oficial de Galicia",
+      "numero": 204,
+      "fecha": "2026-10-26",
+      "disposicion": "Resolución de 15 de octubre de 2026, de la Secretaría General de Empleo y Relaciones Laborales, por la que se da publicidad a las fiestas laborales de carácter local para el año 2027 (anexo I, provincia de A Coruña, n.º 30)",
+      "pagina": "pág. 53715",
+      "url": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html",
+      "url_pdf": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "Coruña, A"
+  },
+  {
+    "id": "ciudad-real",
+    "nombre": "Ciudad Real",
+    "ccaa": "castilla_la_mancha",
+    "provincia": "Ciudad Real",
+    "locales": [
+      {
+        "fecha": "2027-05-17",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-07-31",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Ciudad Real",
+      "numero": 202,
+      "fecha": "2026-10-20",
+      "disposicion": "Anuncio n.º 3389: Resolución de 19 de octubre de 2026 de la Delegación Provincial de la Consejería de Economía, Empresas y Empleo de Ciudad Real, por la que se aprueba la relación de fiestas locales para el año 2027 en los municipios de la provincia de Ciudad Real",
+      "pagina": "pág. 9893 (anexo, págs. 9892-9894)",
+      "url": "https://www.miciudadreal.es/wp-content/uploads/2026/10/7828286.pdf",
+      "url_pdf": "https://www.miciudadreal.es/wp-content/uploads/2026/10/7828286.pdf",
+      "csv": "3389"
+    },
+    "publicado": true,
+    "nombre_boletin": "CIUDAD REAL"
+  },
+  {
+    "id": "santiago-de-compostela",
+    "nombre": "Santiago de Compostela",
+    "ccaa": "galicia",
+    "provincia": "A Coruña",
+    "locales": [
+      {
+        "fecha": "2027-05-06",
+        "nombre": "Día de la Ascensión"
+      },
+      {
+        "fecha": "2027-08-16",
+        "nombre": "San Roque"
+      }
+    ],
+    "fuente": {
+      "boletin": "Diario Oficial de Galicia",
+      "numero": 204,
+      "fecha": "2026-10-26",
+      "disposicion": "Resolución de 15 de octubre de 2026, de la Secretaría General de Empleo y Relaciones Laborales, por la que se da publicidad a las fiestas laborales de carácter local para el año 2027 (anexo I, provincia de A Coruña, n.º 78)",
+      "pagina": "pág. 53718",
+      "url": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html",
+      "url_pdf": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "Santiago de Compostela"
+  },
+  {
+    "id": "castellon",
+    "nombre": "Castellón de la Plana",
+    "ccaa": "valencia",
+    "provincia": "Castellón",
+    "locales": [
+      {
+        "fecha": "2027-03-01",
+        "nombre": "Lunes de la Magdalena"
+      },
+      {
+        "fecha": "2027-06-29",
+        "nombre": "Festividad de San Pedro"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Castellón",
+      "numero": 136,
+      "fecha": "2026-11-10",
+      "disposicion": "Anuncio 04772-2026: Resolución de 29 de octubre de 2026 de la Dirección Territorial de Vivienda, Empleo, Juventud e Igualdad de Castellón, por la que se aprueba el calendario de fiestas locales, retribuidas y no recuperables, en el ámbito de la provincia de Castellón para el año 2027",
+      "pagina": "pág. 4 (4/8 del PDF)",
+      "url": "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/4NShdAoeCp",
+      "url_pdf": "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/4NShdAoeCp",
+      "csv": "04772-2026"
+    },
+    "publicado": true,
+    "nombre_boletin": "CASTELLÓN DE LA PLANA"
+  },
+  {
+    "id": "gijon",
+    "nombre": "Gijón",
+    "ccaa": "asturias",
+    "provincia": "Asturias",
+    "locales": [
+      {
+        "fecha": "2027-02-09",
+        "nombre": "Carnaval/Antroxu"
+      },
+      {
+        "fecha": "2027-06-29",
+        "nombre": "San Pedro"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial del Principado de Asturias",
+      "numero": 110,
+      "fecha": "2026-06-10",
+      "disposicion": "Resolución de 22 de mayo de 2026, de la Consejería de Ciencia, Industria y Empleo, por la que se aprueba el calendario de fiestas locales para el año 2027 en la Comunidad Autónoma del Principado de Asturias (cód. 2026-04656)",
+      "pagina": "pág. 2 (2/4 del PDF)",
+      "url": "https://www.asturias.es/bopa/2026/06/10/2026-04656.pdf",
+      "url_pdf": "https://www.asturias.es/bopa/2026/06/10/2026-04656.pdf",
+      "csv": "2026-04656"
+    },
+    "publicado": true,
+    "nombre_boletin": "GIJÓN"
+  },
+  {
+    "id": "oviedo",
+    "nombre": "Oviedo",
+    "ccaa": "asturias",
+    "provincia": "Asturias",
+    "locales": [
+      {
+        "fecha": "2027-05-18",
+        "nombre": "Martes de Campo"
+      },
+      {
+        "fecha": "2027-09-21",
+        "nombre": "San Mateo"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial del Principado de Asturias",
+      "numero": 110,
+      "fecha": "2026-06-10",
+      "disposicion": "Resolución de 22 de mayo de 2026, de la Consejería de Ciencia, Industria y Empleo, por la que se aprueba el calendario de fiestas locales para el año 2027 en la Comunidad Autónoma del Principado de Asturias (cód. 2026-04656)",
+      "pagina": "pág. 1 (1/4 del PDF)",
+      "url": "https://www.asturias.es/bopa/2026/06/10/2026-04656.pdf",
+      "url_pdf": "https://www.asturias.es/bopa/2026/06/10/2026-04656.pdf",
+      "csv": "2026-04656"
+    },
+    "publicado": true,
+    "nombre_boletin": "OVIEDO"
+  },
+  {
+    "id": "ourense",
+    "nombre": "Ourense",
+    "ccaa": "galicia",
+    "provincia": "Ourense",
+    "locales": [
+      {
+        "fecha": "2027-02-09",
+        "nombre": "Martes de Carnaval"
+      },
+      {
+        "fecha": "2027-11-11",
+        "nombre": "San Martín"
+      }
+    ],
+    "fuente": {
+      "boletin": "Diario Oficial de Galicia",
+      "numero": 204,
+      "fecha": "2026-10-26",
+      "disposicion": "Resolución de 15 de octubre de 2026, de la Secretaría General de Empleo y Relaciones Laborales, por la que se da publicidad a las fiestas laborales de carácter local para el año 2027 (anexo III, provincia de Ourense, n.º 51)",
+      "pagina": "pág. 53725",
+      "url": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html",
+      "url_pdf": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "Ourense"
+  },
+  {
+    "id": "pontevedra",
+    "nombre": "Pontevedra",
+    "ccaa": "galicia",
+    "provincia": "Pontevedra",
+    "locales": [
+      {
+        "fecha": "2027-02-10",
+        "nombre": "Miércoles de Ceniza"
+      },
+      {
+        "fecha": "2027-03-29",
+        "nombre": "San Cibrán"
+      }
+    ],
+    "fuente": {
+      "boletin": "Diario Oficial de Galicia",
+      "numero": 204,
+      "fecha": "2026-10-26",
+      "disposicion": "Resolución de 15 de octubre de 2026, de la Secretaría General de Empleo y Relaciones Laborales, por la que se da publicidad a las fiestas laborales de carácter local para el año 2027 (anexo IV, provincia de Pontevedra, n.º 42)",
+      "pagina": "pág. 53730",
+      "url": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html",
+      "url_pdf": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "Pontevedra"
   }
 ]

@@ -341,6 +341,12 @@ exige(ciudadTiene('zaragoza', '2027-01-29', '2027-01-31', 3), 'Zaragoza 29–31 
 exige(ciudadTiene('zaragoza', '2027-03-05', '2027-03-07', 3), 'Zaragoza 5–7 de marzo');
 exige(ciudadTiene('vigo', '2027-03-25', '2027-03-29', 5), 'Vigo no alarga Semana Santa al 25–29');
 exige(ciudadTiene('vigo', '2027-08-14', '2027-08-16', 3), 'Vigo no tiene el 14–16 de agosto');
+exige(ciudadTiene('pontevedra', '2027-03-25', '2027-03-29', 5), 'Pontevedra no alarga Semana Santa al 25–29');
+exige(ciudadTiene('santiago-de-compostela', '2027-08-14', '2027-08-16', 3), 'Santiago no tiene el 14–16 de agosto');
+exige(ciudadTiene('castellon', '2027-02-27', '2027-03-01', 3), 'Castellón no tiene el 27 de febrero–1 de marzo');
+exige(ciudadTiene('ciudad-real', '2027-05-15', '2027-05-17', 3), 'Ciudad Real no tiene el 15–17 de mayo');
+exige(ciudadDia('oviedo', '2027-05-17', '2027-05-15', '2027-05-18', 4), 'Oviedo Martes de Campo');
+exige(ciudadDia('gijon', '2027-06-28', '2027-06-26', '2027-06-29', 4), 'Gijón San Pedro');
 exige(!tieneLibre('galicia', '2027-08-14', '2027-08-16', 3), 'Galicia traslada la Asunción');
 exige(ciudadDia('sevilla', '2027-05-28', '2027-05-27', '2027-05-30', 4), 'Sevilla Corpus');
 exige(!puentesConUnDia(ciudadFechas('sevilla')).some((p) => p.inicio <= '2027-04-14' && p.fin >= '2027-04-14'), 'La Feria de Abril abre un puente de un día');
@@ -570,6 +576,30 @@ const jsonLd = [
           <li>
             <a href={hrefCiudad.guadalajara} class="text-primary hover:underline">Guadalajara</a>: el miércoles 8 de septiembre no abre puente y el viernes 17 de septiembre abre un fin de semana largo: 17–19 de septiembre. Se suman los de Castilla-La Mancha.
           </li>
+          <li>
+            <a href={hrefCiudad['a-coruna']} class="text-primary hover:underline">A Coruña</a>: el Martes de Carnaval, martes 9 de febrero; al coger el lunes 8, puente de 6–9 de febrero (4 días). San Juan, jueves 24 de junio; al coger el viernes 25, puente de 24–27 de junio (4 días). Se suman los de Galicia.
+          </li>
+          <li>
+            <a href={hrefCiudad['ciudad-real']} class="text-primary hover:underline">Ciudad Real</a>: el lunes 17 de mayo (el boletín no da nombre) abre un fin de semana largo: 15–17 de mayo. El sábado 31 de julio no añade descanso entre semana. Se suman los de Castilla-La Mancha.
+          </li>
+          <li>
+            <a href={hrefCiudad['santiago-de-compostela']} class="text-primary hover:underline">Santiago de Compostela</a>: la Ascensión, jueves 6 de mayo; al coger el viernes 7, puente de 6–9 de mayo (4 días). San Roque, lunes 16 de agosto, abre el 14–16 de agosto (3 días), que Galicia no tiene.
+          </li>
+          <li>
+            <a href={hrefCiudad['castellon']} class="text-primary hover:underline">Castellón de la Plana</a>: el Lunes de la Magdalena, 1 de marzo, abre un fin de semana largo: 27 de febrero–1 de marzo (3 días). San Pedro, martes 29 de junio; al coger el lunes 28, puente de 26–29 de junio (4 días). Se suman los de la Comunitat Valenciana.
+          </li>
+          <li>
+            <a href={hrefCiudad['gijon']} class="text-primary hover:underline">Gijón</a>: Carnaval o Antroxu, martes 9 de febrero; al coger el lunes 8, puente de 6–9 de febrero (4 días). San Pedro, martes 29 de junio; al coger el lunes 28, puente de 26–29 de junio (4 días). Se suman los de Asturias.
+          </li>
+          <li>
+            <a href={hrefCiudad['oviedo']} class="text-primary hover:underline">Oviedo</a>: el Martes de Campo, 18 de mayo; al coger el lunes 17, puente de 15–18 de mayo (4 días). San Mateo, martes 21 de septiembre; al coger el lunes 20, puente de 18–21 de septiembre (4 días). Se suman los de Asturias.
+          </li>
+          <li>
+            <a href={hrefCiudad['ourense']} class="text-primary hover:underline">Ourense</a>: el Martes de Carnaval, 9 de febrero; al coger el lunes 8, puente de 6–9 de febrero (4 días). San Martín, jueves 11 de noviembre; al coger el viernes 12, puente de 11–14 de noviembre (4 días). Se suman los de Galicia.
+          </li>
+          <li>
+            <a href={hrefCiudad['pontevedra']} class="text-primary hover:underline">Pontevedra</a>: San Cibrán, lunes 29 de marzo, alarga Semana Santa al 25–29 de marzo (5 días), frente a los 4 de Galicia. El Miércoles de Ceniza, 10 de febrero, no abre puente.
+          </li>
         </ul>
         <p>
           La <a href={urlComunidad('madrid')} class="text-primary hover:underline">Comunidad de Madrid</a> tiene, a escala autonómica, los mismos puentes de 4+ días que la tabla (Semana Santa 25–28 de marzo) más San José (19–21 de marzo) y la Asunción trasladada (14–16 de agosto). Lo local de la capital, si el BOCM lo confirma, se actualiza en ese artículo; no lo anticipamos aquí.
@@ -591,7 +621,7 @@ const jsonLd = [
           </div>
           <div>
             <h3 class="font-bold text-on-surface">¿En qué comunidades dura Semana Santa cinco días sin vacaciones?</h3>
-            <p class="text-text-secondary">En Illes Balears, Navarra, País Vasco y La Rioja: del jueves 25 al lunes 29 de marzo. En Vigo, el lunes 29 de marzo es además fiesta local, así que la ciudad también llega a esos cinco días.</p>
+            <p class="text-text-secondary">En Illes Balears, Navarra, País Vasco y La Rioja: del jueves 25 al lunes 29 de marzo. En Vigo y en Pontevedra, el lunes 29 de marzo es además fiesta local, así que las dos ciudades también llegan a esos cinco días.</p>
           </div>
         </div>
       </div>
