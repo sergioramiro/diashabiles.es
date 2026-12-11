@@ -352,6 +352,18 @@ exige(ciudadDia('sevilla', '2027-05-28', '2027-05-27', '2027-05-30', 4), 'Sevill
 exige(!puentesConUnDia(ciudadFechas('sevilla')).some((p) => p.inicio <= '2027-04-14' && p.fin >= '2027-04-14'), 'La Feria de Abril abre un puente de un día');
 exige(ciudadDia('alicante', '2027-04-09', '2027-04-08', '2027-04-11', 4), 'Santa Faz');
 exige(ciudadDia('alicante', '2027-06-25', '2027-06-24', '2027-06-27', 4), 'Fogueres');
+exige(ciudadDia('lugo', '2027-02-08', '2027-02-06', '2027-02-09', 4), 'Lugo Martes de Carnaval');
+exige(ciudadDia('lugo', '2027-10-04', '2027-10-02', '2027-10-05', 4), 'Lugo San Froilán');
+exige(ciudadTiene('ferrol', '2027-03-25', '2027-03-29', 5), 'Ferrol no alarga Semana Santa al 25–29');
+exige(ciudadDia('ferrol', '2027-01-08', '2027-01-06', '2027-01-10', 5), 'Ferrol San Xiao');
+exige(ciudadDia('badajoz', '2027-06-25', '2027-06-24', '2027-06-27', 4), 'Badajoz 24 de junio');
+exige(ciudadTiene('logrono', '2027-06-11', '2027-06-13', 3), 'Logroño San Bernabé');
+exige(ciudadDia('logrono', '2027-06-10', '2027-06-09', '2027-06-13', 5), 'Logroño Día de La Rioja y San Bernabé');
+exige(ciudadDia('segovia', '2027-06-28', '2027-06-26', '2027-06-29', 4), 'Segovia San Pedro');
+exige(ciudadTiene('segovia', '2027-10-23', '2027-10-25', 3), 'Segovia San Frutos');
+exige(ciudadDia('palma', '2027-06-25', '2027-06-24', '2027-06-27', 4), 'Palma San Juan');
+exige(ciudadDia('leon', '2027-10-04', '2027-10-02', '2027-10-05', 4), 'León San Froilán');
+exige(ciudadDia('vitoria', '2027-08-06', '2027-08-05', '2027-08-08', 4), 'Vitoria Virgen Blanca');
 exige(ciudadDia('malaga', '2027-08-20', '2027-08-19', '2027-08-22', 4), 'Málaga 19 de agosto');
 exige(!puentesConUnDia(ciudadFechas('malaga')).some((p) => p.fecha.startsWith('2027-09')), 'El 8 de septiembre abre un puente de un día en Málaga');
 
@@ -600,6 +612,33 @@ const jsonLd = [
           <li>
             <a href={hrefCiudad['pontevedra']} class="text-primary hover:underline">Pontevedra</a>: San Cibrán, lunes 29 de marzo, alarga Semana Santa al 25–29 de marzo (5 días), frente a los 4 de Galicia. El Miércoles de Ceniza, 10 de febrero, no abre puente.
           </li>
+          <li>
+            <a href={hrefCiudad['lugo']} class="text-primary hover:underline">Lugo</a>: el Martes de Carnaval, 9 de febrero; al coger el lunes 8, puente de 6–9 de febrero (4 días). San Froilán, martes 5 de octubre; al coger el lunes 4, puente de 2–5 de octubre (4 días). Se suman los de Galicia.
+          </li>
+          <li>
+            <a href={hrefCiudad['ferrol']} class="text-primary hover:underline">Ferrol</a>: San Xiao, jueves 7 de enero, un día después de Reyes; al coger el viernes 8, puente de 6–10 de enero (5 días). Nuestra Señora de Chamorro, lunes 29 de marzo, alarga Semana Santa al 25–29 de marzo (5 días), frente a los 4 de Galicia.
+          </li>
+          <li>
+            <a href={hrefCiudad['badajoz']} class="text-primary hover:underline">Badajoz</a>: el martes 9 de febrero (el DOE no da nombre); al coger el lunes 8, puente de 6–9 de febrero (4 días). El jueves 24 de junio, tampoco con nombre; al coger el viernes 25, puente de 24–27 de junio (4 días). Se suman los de Extremadura.
+          </li>
+          <li>
+            <a href={hrefCiudad['logrono']} class="text-primary hover:underline">Logroño</a>: San Bernabé, viernes 11 de junio, abre un fin de semana largo: 11–13 de junio (3 días); con el Día de La Rioja, al coger el jueves 10, puente de 9–13 de junio (5 días). San Mateo, martes 21 de septiembre; al coger el lunes 20, puente de 18–21 de septiembre (4 días). Se suman los de La Rioja.
+          </li>
+          <li>
+            <a href={hrefCiudad['segovia']} class="text-primary hover:underline">Segovia</a>: San Pedro, martes 29 de junio; al coger el lunes 28, puente de 26–29 de junio (4 días). San Frutos, lunes 25 de octubre, abre un fin de semana largo: 23–25 de octubre (3 días). Se suman los de Castilla y León.
+          </li>
+          <li>
+            <a href={hrefCiudad['palma']} class="text-primary hover:underline">Palma</a>: San Juan, jueves 24 de junio; al coger el viernes 25, puente de 24–27 de junio (4 días). San Sebastián, miércoles 20 de enero, no abre puente. Se suman los de las Illes Balears.
+          </li>
+          <li>
+            <a href={hrefCiudad['leon']} class="text-primary hover:underline">León</a>: San Juan, jueves 24 de junio; al coger el viernes 25, puente de 24–27 de junio (4 días). San Froilán, martes 5 de octubre; al coger el lunes 4, puente de 2–5 de octubre (4 días). Se suman los de Castilla y León.
+          </li>
+          <li>
+            <a href={hrefCiudad['vitoria']} class="text-primary hover:underline">Vitoria-Gasteiz</a>: la Virgen Blanca, jueves 5 de agosto; al coger el viernes 6, puente de 5–8 de agosto (4 días). San Prudencio, miércoles 28 de abril, no abre puente. Se suman los del País Vasco.
+          </li>
+          <li>
+            <a href={urlComunidad('murcia') + '#fiestas-locales-murcia-capital'} class="text-primary hover:underline">Murcia (capital)</a>, sin página propia (ver la ficha de la Región): el martes 30 de marzo alarga Semana Santa; al coger el lunes 29, puente de 25–30 de marzo (6 días). El martes 14 de septiembre; al coger el lunes 13, puente de 11–14 de septiembre (4 días). Se suman los de la Región de Murcia.
+          </li>
         </ul>
         <p>
           La <a href={urlComunidad('madrid')} class="text-primary hover:underline">Comunidad de Madrid</a> tiene, a escala autonómica, los mismos puentes de 4+ días que la tabla (Semana Santa 25–28 de marzo) más San José (19–21 de marzo) y la Asunción trasladada (14–16 de agosto). Lo local de la capital, si el BOCM lo confirma, se actualiza en ese artículo; no lo anticipamos aquí.
@@ -621,7 +660,7 @@ const jsonLd = [
           </div>
           <div>
             <h3 class="font-bold text-on-surface">¿En qué comunidades dura Semana Santa cinco días sin vacaciones?</h3>
-            <p class="text-text-secondary">En Illes Balears, Navarra, País Vasco y La Rioja: del jueves 25 al lunes 29 de marzo. En Vigo y en Pontevedra, el lunes 29 de marzo es además fiesta local, así que las dos ciudades también llegan a esos cinco días.</p>
+            <p class="text-text-secondary">En Illes Balears, Navarra, País Vasco y La Rioja: del jueves 25 al lunes 29 de marzo. En Vigo, Pontevedra y Ferrol, el lunes 29 de marzo es además fiesta local, así que las tres ciudades también llegan a esos cinco días.</p>
           </div>
         </div>
       </div>

@@ -665,5 +665,227 @@
     },
     "publicado": true,
     "nombre_boletin": "Pontevedra"
+  },
+  {
+    "id": "lugo",
+    "nombre": "Lugo",
+    "ccaa": "galicia",
+    "provincia": "Lugo",
+    "locales": [
+      {
+        "fecha": "2027-02-09",
+        "nombre": "Martes de Carnaval"
+      },
+      {
+        "fecha": "2027-10-05",
+        "nombre": "San Froilán"
+      }
+    ],
+    "fuente": {
+      "boletin": "Diario Oficial de Galicia",
+      "numero": 204,
+      "fecha": "2026-10-26",
+      "disposicion": "Resolución de 15 de octubre de 2026, de la Secretaría General de Empleo y Relaciones Laborales, por la que se da publicidad a las fiestas laborales de carácter local para el año 2027 (anexo II, provincia de Lugo, n.º 28)",
+      "pagina": "pág. 53720",
+      "url": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html",
+      "url_pdf": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "Lugo"
+  },
+  {
+    "id": "ferrol",
+    "nombre": "Ferrol",
+    "ccaa": "galicia",
+    "provincia": "A Coruña",
+    "locales": [
+      {
+        "fecha": "2027-01-07",
+        "nombre": "San Xiao"
+      },
+      {
+        "fecha": "2027-03-29",
+        "nombre": "Nuestra Señora de Chamorro"
+      }
+    ],
+    "fuente": {
+      "boletin": "Diario Oficial de Galicia",
+      "numero": 204,
+      "fecha": "2026-10-26",
+      "disposicion": "Resolución de 15 de octubre de 2026, de la Secretaría General de Empleo y Relaciones Laborales, por la que se da publicidad a las fiestas laborales de carácter local para el año 2027 (anexo I, provincia de A Coruña, n.º 36)",
+      "pagina": "pág. 53716",
+      "url": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html",
+      "url_pdf": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "Ferrol"
+  },
+  {
+    "id": "badajoz",
+    "nombre": "Badajoz",
+    "ccaa": "extremadura",
+    "provincia": "Badajoz",
+    "locales": [
+      {
+        "fecha": "2027-02-09",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-06-24",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Diario Oficial de Extremadura",
+      "numero": 207,
+      "fecha": "2026-10-27",
+      "disposicion": "Resolución de 15 de octubre de 2026, de la Dirección General de Trabajo, por la que se hace público el calendario laboral oficial de fiestas locales para la Comunidad Autónoma de Extremadura durante el año 2027 (2026062650)",
+      "pagina": "pág. 44616",
+      "url": "https://doe.juntaex.es/otrosFormatos/html.php?xml=2026062650&anio=2026&doe=2070o",
+      "url_pdf": "https://doe.juntaex.es/pdfs/doe/2026/2070o/26062650.pdf",
+      "csv": "2026062650"
+    },
+    "publicado": true,
+    "nombre_boletin": "BADAJOZ"
+  },
+  {
+    "id": "logrono",
+    "nombre": "Logroño",
+    "ccaa": "la_rioja",
+    "provincia": "La Rioja",
+    "locales": [
+      {
+        "fecha": "2027-06-11",
+        "nombre": "San Bernabé"
+      },
+      {
+        "fecha": "2027-09-21",
+        "nombre": "San Mateo"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de La Rioja",
+      "numero": 160,
+      "fecha": "2026-08-21",
+      "disposicion": "Calendario laboral de fiestas locales 2027, de la Dirección General de Trabajo y Salud Laboral de la Consejería de Economía, Innovación, Empresa y Trabajo Autónomo (III.3259, firmada el 18 de agosto de 2026)",
+      "pagina": "pág. 14691",
+      "url": "https://ias1.larioja.org/boletin/Bor_Boletin_visor_Servlet?referencia=41863576-1-PDF-579228",
+      "url_pdf": "https://ias1.larioja.org/boletin/Bor_Boletin_visor_Servlet?referencia=41863576-1-PDF-579228",
+      "csv": "BOR-A-20260821-III--3259"
+    },
+    "publicado": true,
+    "nombre_boletin": "Logroño"
+  },
+  {
+    "id": "segovia",
+    "nombre": "Segovia",
+    "ccaa": "castilla_y_leon",
+    "provincia": "Segovia",
+    "locales": [
+      {
+        "fecha": "2027-06-29",
+        "nombre": "San Pedro"
+      },
+      {
+        "fecha": "2027-10-25",
+        "nombre": "San Frutos"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Segovia",
+      "numero": 80,
+      "fecha": "2026-07-06",
+      "disposicion": "Fiestas locales 2027 (RC-9105): Acuerdo de 30 de junio de 2026 de la Oficina Territorial de Trabajo de la Delegación Territorial de Segovia de la Junta de Castilla y León, por el que se declaran las festividades locales de la provincia de Segovia para el año 2027",
+      "pagina": "pág. 13 (acuerdo en la pág. 8, anexo en las págs. 9-16)",
+      "url": "https://www.dipsegovia.es/documents/39512/56aab79e-edee-6aff-6ffd-544ebb560401",
+      "url_pdf": "https://www.dipsegovia.es/documents/39512/56aab79e-edee-6aff-6ffd-544ebb560401",
+      "csv": "RC-9105"
+    },
+    "publicado": true,
+    "nombre_boletin": "SEGOVIA"
+  },
+  {
+    "id": "palma",
+    "nombre": "Palma",
+    "ccaa": "islas_baleares",
+    "provincia": "Illes Balears",
+    "locales": [
+      {
+        "fecha": "2027-01-20",
+        "nombre": "San Sebastián"
+      },
+      {
+        "fecha": "2027-06-24",
+        "nombre": "San Juan"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de las Illes Balears",
+      "numero": 122,
+      "fecha": "2026-09-29",
+      "disposicion": "Resolución n.º 9716 de la consejera de Trabajo, Función Pública y Diálogo Social, de 25 de septiembre de 2026, por la que se hace público el calendario laboral general y local para el año 2027 en el ámbito de las Illes Balears (apartado 2.1, isla de Mallorca; la corrección de errores del BOIB n.º 142, de 7/11/2026, n.º 11225, solo afecta a Formentera)",
+      "pagina": "pág. 53469",
+      "url": "https://www.caib.es/eboibfront/pdf/es/2026/122/1229310",
+      "url_pdf": "https://www.caib.es/eboibfront/pdf/es/2026/122/1229310",
+      "csv": "9716"
+    },
+    "publicado": true,
+    "nombre_boletin": "Palma"
+  },
+  {
+    "id": "leon",
+    "nombre": "León",
+    "ccaa": "castilla_y_leon",
+    "provincia": "León",
+    "locales": [
+      {
+        "fecha": "2027-06-24",
+        "nombre": "San Juan"
+      },
+      {
+        "fecha": "2027-10-05",
+        "nombre": "San Froilán"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de León",
+      "numero": 144,
+      "fecha": "2026-07-31",
+      "disposicion": "Resolución de 20 de julio de 2026 de la Oficina Territorial de Trabajo de la Delegación Territorial de León de la Junta de Castilla y León, por la que se fijan las fiestas locales de los distintos municipios de la provincia de León para el año 2027 (CVE BOP-LE-2026-144033; anexo, «León: para todo el municipio»)",
+      "pagina": "pág. 57 del boletín (3/17 del anuncio)",
+      "url": "https://bop.dipuleon.es/publica/buscador-anuncios/anuncio/Festivos-locales-de-los-Municipios-de-la-Provincia-de-Leon-para-2027/",
+      "url_pdf": "https://bop.dipuleon.es/export/sites/bop/.galleries/Documentos-Anuncios-en-PDF/firmado-1785473203697-final-5ba4d1de.pdf",
+      "csv": "BOP-LE-2026-144033"
+    },
+    "publicado": true,
+    "nombre_boletin": "LEÓN"
+  },
+  {
+    "id": "vitoria",
+    "nombre": "Vitoria-Gasteiz",
+    "ccaa": "pais_vasco",
+    "provincia": "Álava",
+    "locales": [
+      {
+        "fecha": "2027-04-28",
+        "nombre": "San Prudencio"
+      },
+      {
+        "fecha": "2027-08-05",
+        "nombre": "Virgen Blanca"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial del Territorio Histórico de Álava",
+      "numero": 116,
+      "fecha": "2026-10-09",
+      "disposicion": "Resolución de 5 de octubre de 2026 del delegado territorial de Álava del Departamento de Economía, Trabajo y Empleo del Gobierno Vasco, que aprueba la determinación de las fiestas locales de Álava para el año 2027 (BOTHA-2026-116-2851; el 28 de abril es el «día de fiesta del territorio histórico» y el 5 de agosto, la fiesta de carácter local de Vitoria-Gasteiz)",
+      "pagina": "págs. 1 y 3 del PDF",
+      "url": "https://www.araba.eus/BOTHA/Busquedas/Resultado.aspx?File=Boletines/2026/116/2026_116_02851_C.xml&hl=",
+      "url_pdf": "https://www.araba.eus/botha/Boletines/2026/116/2026_116_02851_C.pdf",
+      "csv": "BOTHA-2026-116-2851"
+    },
+    "publicado": true,
+    "nombre_boletin": "Vitoria-Gasteiz"
   }
 ]

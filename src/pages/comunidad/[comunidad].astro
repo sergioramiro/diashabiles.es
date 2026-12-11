@@ -131,6 +131,21 @@ const seoPorComunidad: Record<string, { title: string; h1: string; meta: (labora
   },
 };
 
+// Murcia capital no tiene página propia (la ficha de la Región ya posiciona «calendario laboral Murcia»):
+// sus dos fiestas locales de 2027 se explican aquí. Martes 30 de marzo y martes 14 de septiembre (BORM n.º 171).
+const localesMurciaCapital = ['2027-03-30', '2027-09-14'];
+const laborablesMurciaCapital = resultado.diasLaborables - localesMurciaCapital.length;
+if (id === 'murcia') {
+  for (const iso of localesMurciaCapital) {
+    const fecha = new Date(`${iso}T12:00:00Z`);
+    if (fecha.getUTCDay() !== 2) throw new Error(`Murcia capital: ${iso} no es martes`);
+    if (calendario.some((f) => f.fecha === iso)) throw new Error(`Murcia capital: ${iso} ya es festivo regional`);
+  }
+  if (laborablesMurciaCapital !== 249) {
+    throw new Error(`Murcia capital: se esperaban 249 laborables y salen ${laborablesMurciaCapital}`);
+  }
+}
+
 const seo = seoPorComunidad[id];
 if (!seo) throw new Error(`Sin ficha SEO para «${id}».`);
 const tituloSEO = seo.title;
@@ -362,6 +377,34 @@ const description = seo.meta(resultado.diasLaborables);
               </li>
             ))}
           </ul>
+        </div>
+      )}
+
+      {id === 'murcia' && (
+        <div class="mb-space-2xl" id="fiestas-locales-murcia-capital">
+          <h2 class="font-headline-md text-headline-md text-on-surface mb-space-md flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-xs font-bold">
+              <span class="material-symbols-outlined text-[16px]">location_city</span>
+            </span>
+            Fiestas locales de Murcia capital (30 de marzo y 14 de septiembre)
+          </h2>
+          <div class="bg-surface-card rounded-xl border border-border-subtle shadow-sm p-space-lg space-y-space-sm">
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              El municipio de Murcia tiene en 2027 dos fiestas locales: el <strong>martes 30 de marzo</strong> y el <strong>martes 14 de septiembre</strong>. Se suman a los 12 festivos de la Región: Murcia capital tiene 14 festivos y {laborablesMurciaCapital} días laborables, dos menos que los {resultado.diasLaborables} de la Región sin contar las fiestas locales.
+            </p>
+            <ul class="list-disc pl-6 space-y-1 font-body-md text-body-md text-on-surface-variant">
+              <li><strong>30 de marzo:</strong> llega justo después de Semana Santa. En la Región de Murcia el Lunes de Pascua no es festivo, así que, con el Jueves Santo (25) y el Viernes Santo (26), cogiendo el lunes 29 se enlazan seis días seguidos, del jueves 25 al martes 30.</li>
+              <li><strong>14 de septiembre:</strong> cogiendo el lunes 13 salen cuatro días seguidos, del sábado 11 al martes 14.</li>
+            </ul>
+            <p class="font-body-sm text-body-sm text-text-muted">
+              Fuente: Resolución de la Dirección General de Trabajo por la que se publica el calendario de fiestas laborales para el año 2027 (firmada el 13 de julio de 2026), BORM n.º 171, de 27 de julio de 2026, publicación 3718, pág. 18209.
+              <a href="https://www.borm.es/services/anuncio/844400/pdf" class="text-primary hover:underline" target="_blank" rel="noopener">Ver el BORM oficial (PDF)</a>.
+              El boletín no da nombre a las dos fiestas. Solo valen para el municipio de Murcia: el resto de municipios de la Región tiene otras dos fechas en el mismo boletín.
+            </p>
+            <p class="font-body-sm text-body-sm text-text-muted">
+              Más: <a href="/festivos-locales-espana/" class="text-primary hover:underline">cómo funcionan los festivos locales</a>.
+            </p>
+          </div>
         </div>
       )}
 

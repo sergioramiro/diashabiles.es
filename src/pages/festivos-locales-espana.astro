@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { etiquetaDia, municipiosPublicados, nombreLocal } from '../lib/calendario-municipio';
 
-const ordenCiudades = ['valencia', 'zaragoza', 'vigo', 'sevilla', 'alicante', 'malaga', 'toledo', 'bilbao', 'valladolid', 'albacete', 'granada', 'santander', 'salamanca', 'elche', 'burgos', 'guadalajara', 'a-coruna', 'ciudad-real', 'santiago-de-compostela', 'castellon', 'gijon', 'oviedo', 'ourense', 'pontevedra'];
+const ordenCiudades = ['valencia', 'zaragoza', 'vigo', 'sevilla', 'alicante', 'malaga', 'toledo', 'bilbao', 'valladolid', 'albacete', 'granada', 'santander', 'salamanca', 'elche', 'burgos', 'guadalajara', 'a-coruna', 'ciudad-real', 'santiago-de-compostela', 'castellon', 'gijon', 'oviedo', 'ourense', 'pontevedra', 'lugo', 'ferrol', 'badajoz', 'logrono', 'segovia', 'palma', 'leon', 'vitoria'];
 const ciudadesLocales = ordenCiudades.map((id) => {
   const ciudad = municipiosPublicados().find((m) => m.id === id);
   if (!ciudad) throw new Error(`Falta ${id} en municipios-2027.json`);
@@ -183,6 +183,9 @@ const jsonLd = [
               <a href={`/calendario-laboral-${ciudad.id}-2027/`} class="text-primary hover:underline font-semibold">{ciudad.nombre}</a>: {ciudad.locales.map((local) => `${etiquetaDia(local.fecha)} (${nombreLocal(local.nombre)})`).join(' y ')}.
             </li>
           ))}
+          <li>
+            <a href="/comunidad/murcia/#fiestas-locales-murcia-capital" class="text-primary hover:underline font-semibold">Murcia (capital)</a>: 30 de marzo y 14 de septiembre (el BORM no da nombre). Sin página propia: está en la ficha de la Región de Murcia.
+          </li>
         </ul>
 
         <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Preguntas frecuentes</h2>
