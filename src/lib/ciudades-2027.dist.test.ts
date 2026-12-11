@@ -83,6 +83,46 @@ const CIUDADES: Record<string, { title: string; h1: string; meta: string }> = {
     h1: 'Calendario laboral de Guadalajara 2027: los 14 festivos y los puentes',
     meta: 'Los 14 festivos de Guadalajara en 2027 con su día de la semana: los 12 de Castilla-La Mancha y las 2 fiestas locales del BOP. Puentes y 249 días laborables.',
   },
+  'a-coruna': {
+    title: 'Calendario laboral A Coruña 2027: festivos y puentes',
+    h1: 'Calendario laboral de A Coruña 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de A Coruña en 2027 con su día de la semana: los 12 de Galicia y las 2 fiestas locales del DOG. Puentes y 249 días laborables.',
+  },
+  'ciudad-real': {
+    title: 'Calendario laboral Ciudad Real 2027: festivos y puentes',
+    h1: 'Calendario laboral de Ciudad Real 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Ciudad Real en 2027 con su día de la semana: los 12 de Castilla-La Mancha y las 2 fiestas locales del BOP. Puentes y 250 días laborables.',
+  },
+  'santiago-de-compostela': {
+    title: 'Festivos Santiago de Compostela 2027: calendario y puentes',
+    h1: 'Calendario laboral de Santiago de Compostela 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Santiago de Compostela en 2027 con su día de la semana: los 12 de Galicia y las 2 fiestas locales del DOG. Puentes y 249 días laborables.',
+  },
+  castellon: {
+    title: 'Calendario laboral Castellón 2027: festivos y puentes',
+    h1: 'Calendario laboral de Castellón de la Plana 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Castellón de la Plana en 2027 con su día de la semana: los 12 autonómicos, la Magdalena y San Pedro (BOP). Puentes y 250 días laborables.',
+  },
+  gijon: {
+    title: 'Calendario laboral Gijón 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Gijón 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Gijón en 2027 con su día de la semana: los 12 de Asturias y las 2 fiestas locales del BOPA. Puentes y 249 días laborables.',
+  },
+  oviedo: {
+    title: 'Calendario laboral Oviedo 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Oviedo 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Oviedo en 2027 con su día de la semana: los 12 de Asturias y las 2 fiestas locales del BOPA. Puentes y 249 días laborables.',
+  },
+  ourense: {
+    title: 'Calendario laboral Ourense 2027: festivos locales y puentes',
+    h1: 'Calendario laboral de Ourense 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Ourense en 2027 con su día de la semana: los 12 de Galicia y las 2 fiestas locales del DOG. Puentes y 249 días laborables.',
+  },
+  pontevedra: {
+    title: 'Festivos Pontevedra 2027: calendario laboral y puentes',
+    h1: 'Festivos de Pontevedra 2027: calendario laboral, fiestas locales y puentes',
+    meta: 'Los 14 festivos de Pontevedra en 2027 con su día de la semana: los 12 de Galicia y las 2 fiestas locales del DOG. Puentes y 249 días laborables.',
+  },
 };
 
 function html(ruta: string): string {
@@ -106,7 +146,7 @@ function bloquesLd(pagina: string): Record<string, unknown>[] {
   return scripts.map((m) => JSON.parse(m[1]) as Record<string, unknown>);
 }
 
-describe('HTML de las 16 ciudades', () => {
+describe('HTML de las 24 ciudades', () => {
   const sitemap = html('dist/sitemap-0.xml');
 
   for (const [id, esperado] of Object.entries(CIUDADES)) {
