@@ -114,10 +114,11 @@ export function nombreComunidad(ccaa: string): string {
   return com.nombre;
 }
 
-/** «de Andalucía», «del País Vasco», «de la Comunitat Valenciana»: el complemento ya lleva la preposición. */
+/** «de Andalucía», «del País Vasco», «de las Illes Balears», «de la Comunitat Valenciana»: el complemento ya lleva la preposición. */
 export function deComunidad(ccaa: string): string {
   if (ccaa === 'valencia') return 'de la Comunitat Valenciana';
   if (ccaa === 'pais_vasco') return 'del País Vasco';
+  if (ccaa === 'islas_baleares') return 'de las Illes Balears';
   return `de ${nombreComunidad(ccaa)}`;
 }
 

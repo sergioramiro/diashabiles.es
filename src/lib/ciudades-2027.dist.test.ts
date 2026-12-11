@@ -123,6 +123,46 @@ const CIUDADES: Record<string, { title: string; h1: string; meta: string }> = {
     h1: 'Festivos de Pontevedra 2027: calendario laboral, fiestas locales y puentes',
     meta: 'Los 14 festivos de Pontevedra en 2027 con su día de la semana: los 12 de Galicia y las 2 fiestas locales del DOG. Puentes y 249 días laborables.',
   },
+  lugo: {
+    title: 'Calendario laboral Lugo 2027: festivos y puentes',
+    h1: 'Calendario laboral de Lugo 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Lugo en 2027 con su día de la semana: los 12 de Galicia y las 2 fiestas locales del DOG. Puentes y 249 días laborables.',
+  },
+  ferrol: {
+    title: 'Calendario laboral Ferrol 2027: festivos y puentes',
+    h1: 'Calendario laboral de Ferrol 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Ferrol en 2027 con su día de la semana: los 12 de Galicia y las 2 fiestas locales del DOG. Puentes y 249 días laborables.',
+  },
+  badajoz: {
+    title: 'Calendario laboral Badajoz 2027: festivos y puentes',
+    h1: 'Calendario laboral de Badajoz 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Badajoz en 2027 con su día de la semana: los 12 de Extremadura y las 2 fiestas locales del DOE. Puentes y 249 días laborables.',
+  },
+  logrono: {
+    title: 'Calendario laboral Logroño 2027: festivos y puentes',
+    h1: 'Calendario laboral de Logroño 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Logroño en 2027 con su día de la semana: los 12 de La Rioja y las 2 fiestas locales del BOR. Puentes y 249 días laborables.',
+  },
+  segovia: {
+    title: 'Calendario laboral Segovia 2027: festivos y puentes',
+    h1: 'Calendario laboral de Segovia 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Segovia en 2027 con su día de la semana: los 12 de Castilla y León y las 2 fiestas locales del BOP. Puentes y 249 días laborables.',
+  },
+  palma: {
+    title: 'Calendario laboral Palma 2027: festivos y puentes',
+    h1: 'Calendario laboral de Palma 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Palma en 2027 con su día de la semana: los 12 de las Illes Balears y las 2 fiestas locales del BOIB. Puentes y 249 días laborables.',
+  },
+  leon: {
+    title: 'Calendario laboral León 2027: festivos y puentes',
+    h1: 'Calendario laboral de León 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de León en 2027 con su día de la semana: los 12 de Castilla y León y las 2 fiestas locales del BOP. Puentes y 249 días laborables.',
+  },
+  vitoria: {
+    title: 'Calendario laboral Vitoria 2027: festivos y puentes',
+    h1: 'Calendario laboral de Vitoria-Gasteiz 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Vitoria-Gasteiz en 2027 con su día de la semana: los 12 del País Vasco y las 2 fiestas locales del BOTHA. Puentes y 249 días laborables.',
+  },
 };
 
 function html(ruta: string): string {
@@ -146,7 +186,7 @@ function bloquesLd(pagina: string): Record<string, unknown>[] {
   return scripts.map((m) => JSON.parse(m[1]) as Record<string, unknown>);
 }
 
-describe('HTML de las 24 ciudades', () => {
+describe('HTML de las 32 ciudades', () => {
   const sitemap = html('dist/sitemap-0.xml');
 
   for (const [id, esperado] of Object.entries(CIUDADES)) {

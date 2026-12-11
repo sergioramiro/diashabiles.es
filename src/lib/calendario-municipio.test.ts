@@ -60,6 +60,7 @@ describe('municipios-2027.json', () => {
       'valencia', 'zaragoza', 'vigo', 'sevilla', 'alicante', 'malaga',
       'toledo', 'bilbao', 'valladolid', 'albacete', 'granada', 'santander', 'salamanca', 'elche', 'burgos', 'guadalajara',
       'a-coruna', 'ciudad-real', 'santiago-de-compostela', 'castellon', 'gijon', 'oviedo', 'ourense', 'pontevedra',
+      'lugo', 'ferrol', 'badajoz', 'logrono', 'segovia', 'palma', 'leon', 'vitoria',
     ]);
   });
 });
@@ -89,6 +90,14 @@ const MESES: Record<string, number[]> = {
   oviedo: [19, 20, 21, 22, 20, 22, 22, 21, 20, 20, 21, 21],
   ourense: [19, 19, 20, 22, 20, 22, 22, 22, 22, 20, 20, 21],
   pontevedra: [19, 19, 19, 22, 20, 22, 22, 22, 22, 20, 21, 21],
+  lugo: [19, 19, 20, 22, 20, 22, 22, 22, 22, 19, 21, 21],
+  ferrol: [18, 20, 19, 22, 20, 22, 22, 22, 22, 20, 21, 21],
+  badajoz: [19, 19, 21, 22, 21, 21, 22, 22, 21, 19, 21, 21],
+  logrono: [19, 20, 20, 22, 21, 20, 22, 22, 21, 20, 21, 21],
+  segovia: [19, 20, 21, 21, 21, 21, 22, 21, 22, 19, 21, 21],
+  palma: [18, 20, 19, 22, 21, 21, 22, 22, 22, 20, 21, 21],
+  leon: [19, 20, 21, 21, 21, 21, 22, 21, 22, 19, 21, 21],
+  vitoria: [19, 20, 20, 21, 21, 22, 22, 21, 22, 19, 21, 21],
 };
 
 const LABORABLES: Record<string, number> = {
@@ -116,6 +125,14 @@ const LABORABLES: Record<string, number> = {
   oviedo: 249,
   ourense: 249,
   pontevedra: 249,
+  lugo: 249,
+  ferrol: 249,
+  badajoz: 249,
+  logrono: 249,
+  segovia: 249,
+  palma: 249,
+  leon: 249,
+  vitoria: 249,
 };
 
 /** inicio/fin/días de los puentes sin vacaciones del punto 6. */
@@ -144,6 +161,14 @@ const SIN: Record<string, string[]> = {
   oviedo: ['2027-01-01/2027-01-03/3', '2027-03-25/2027-03-28/4', '2027-08-14/2027-08-16/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
   ourense: ['2027-01-01/2027-01-03/3', '2027-03-19/2027-03-21/3', '2027-03-25/2027-03-28/4', '2027-05-15/2027-05-17/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
   pontevedra: ['2027-01-01/2027-01-03/3', '2027-03-19/2027-03-21/3', '2027-03-25/2027-03-29/5', '2027-05-15/2027-05-17/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  lugo: ['2027-01-01/2027-01-03/3', '2027-03-19/2027-03-21/3', '2027-03-25/2027-03-28/4', '2027-05-15/2027-05-17/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  ferrol: ['2027-01-01/2027-01-03/3', '2027-03-19/2027-03-21/3', '2027-03-25/2027-03-29/5', '2027-05-15/2027-05-17/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  badajoz: ['2027-01-01/2027-01-03/3', '2027-03-25/2027-03-28/4', '2027-10-09/2027-10-12/4', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  logrono: ['2027-01-01/2027-01-03/3', '2027-03-25/2027-03-29/5', '2027-06-11/2027-06-13/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  segovia: ['2027-01-01/2027-01-03/3', '2027-03-25/2027-03-28/4', '2027-04-23/2027-04-25/3', '2027-08-14/2027-08-16/3', '2027-10-23/2027-10-25/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  palma: ['2027-01-01/2027-01-03/3', '2027-02-27/2027-03-01/3', '2027-03-25/2027-03-29/5', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  leon: ['2027-01-01/2027-01-03/3', '2027-03-25/2027-03-28/4', '2027-04-23/2027-04-25/3', '2027-08-14/2027-08-16/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  vitoria: ['2027-01-01/2027-01-03/3', '2027-03-25/2027-03-29/5', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
 };
 
 /** día que se coge/inicio/fin/días. */
@@ -172,6 +197,14 @@ const CON: Record<string, string[]> = {
   oviedo: ['2027-05-17/2027-05-15/2027-05-18/4', '2027-09-20/2027-09-18/2027-09-21/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
   ourense: ['2027-02-08/2027-02-06/2027-02-09/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-11-12/2027-11-11/2027-11-14/4', '2027-12-07/2027-12-04/2027-12-08/5'],
   pontevedra: ['2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  lugo: ['2027-02-08/2027-02-06/2027-02-09/4', '2027-10-04/2027-10-02/2027-10-05/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  ferrol: ['2027-01-08/2027-01-06/2027-01-10/5', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  badajoz: ['2027-02-08/2027-02-06/2027-02-09/4', '2027-06-25/2027-06-24/2027-06-27/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  logrono: ['2027-06-10/2027-06-09/2027-06-13/5', '2027-09-20/2027-09-18/2027-09-21/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  segovia: ['2027-06-28/2027-06-26/2027-06-29/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  palma: ['2027-06-25/2027-06-24/2027-06-27/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  leon: ['2027-06-25/2027-06-24/2027-06-27/4', '2027-10-04/2027-10-02/2027-10-05/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  vitoria: ['2027-08-06/2027-08-05/2027-08-08/4', '2027-10-08/2027-10-07/2027-10-10/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
 };
 
 function claveLibre(p: PuenteLibre): string {
@@ -567,6 +600,134 @@ const TABLA: Record<string, Fila[]> = {
     ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
     ['2027-12-25', 'Natividad del Señor', 'Nacional'],
   ],
+  lugo: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-02-09', 'Martes de Carnaval', 'Local'],
+    ['2027-03-19', 'San José', 'Autonómico'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-05-17', 'Día das Letras Galegas', 'Autonómico'],
+    ['2027-10-05', 'San Froilán', 'Local'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  ferrol: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-01-07', 'San Xiao', 'Local'],
+    ['2027-03-19', 'San José', 'Autonómico'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-03-29', 'Nuestra Señora de Chamorro', 'Local'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-05-17', 'Día das Letras Galegas', 'Autonómico'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  badajoz: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-02-09', 'Fiesta local', 'Local'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-06-24', 'Fiesta local', 'Local'],
+    ['2027-09-08', 'Día de Extremadura', 'Autonómico'],
+    ['2027-10-11', 'Asunción de la Virgen (traslado)', 'Autonómico'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  logrono: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-03-29', 'Lunes de Pascua', 'Autonómico'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-06-09', 'Día de La Rioja', 'Autonómico'],
+    ['2027-06-11', 'San Bernabé', 'Local'],
+    ['2027-09-21', 'San Mateo', 'Local'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  segovia: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-04-23', 'Fiesta de la Comunidad Autónoma', 'Autonómico'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-06-29', 'San Pedro', 'Local'],
+    ['2027-08-16', 'Asunción de la Virgen', 'Autonómico'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-10-25', 'San Frutos', 'Local'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  palma: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-01-20', 'San Sebastián', 'Local'],
+    ['2027-03-01', 'Día de les Illes Balears', 'Autonómico'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-03-29', 'Lunes de Pascua', 'Autonómico'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-06-24', 'San Juan', 'Local'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  leon: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-04-23', 'Fiesta de la Comunidad Autónoma', 'Autonómico'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-06-24', 'San Juan', 'Local'],
+    ['2027-08-16', 'Asunción de la Virgen', 'Autonómico'],
+    ['2027-10-05', 'San Froilán', 'Local'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  vitoria: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-03-29', 'Lunes de Pascua', 'Autonómico'],
+    ['2027-04-28', 'San Prudencio', 'Local'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-08-05', 'Virgen Blanca', 'Local'],
+    ['2027-10-07', 'Aniversario del primer Gobierno de Euskadi', 'Autonómico'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
 };
 
 describe('calendario de cada ciudad', () => {
@@ -608,6 +769,13 @@ describe('calendario de cada ciudad', () => {
     expect(texto).toContain('el municipio de València');
     expect(texto).toContain('los 12 de la Comunitat Valenciana');
     expect(texto).toContain('250 días laborables');
+  });
+
+  it('usa la preposición correcta en la entradilla de Palma y de Vitoria-Gasteiz', () => {
+    const palma = municipios.find((m) => m.id === 'palma')!;
+    expect(entradilla(palma, calendarioDe(palma))).toContain('los 12 de las Illes Balears');
+    const vitoria = municipios.find((m) => m.id === 'vitoria')!;
+    expect(entradilla(vitoria, calendarioDe(vitoria))).toContain('los 12 del País Vasco');
   });
 
   it('acepta el nombre oficial en Sevilla y Málaga, y deja Vigo sin nombre', () => {
