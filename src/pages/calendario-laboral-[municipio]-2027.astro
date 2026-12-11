@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CalendarioAnual from '../components/CalendarioAnual.astro';
+import festivosData from '../data/festivos-2027.json';
 import { urlComunidad } from '../lib/rutas';
 import {
   calendarioDe,
@@ -31,6 +32,11 @@ interface Props {
 }
 
 const { municipio } = Astro.props as Props;
+// Una local que ya figura en el calendario de la comunidad (el 3 de diciembre de Navarra) la descuenta la calculadora.
+const fechasComunidad = new Set(
+  festivosData.comunidades[municipio.ccaa as keyof typeof festivosData.comunidades].festivos.map((f) => f.fecha),
+);
+const porRestar = municipio.locales.filter((l) => !fechasComunidad.has(l.fecha)).length;
 if (municipio.id === 'madrid') {
   throw new Error('madrid tiene página estática y no se genera con la plantilla');
 }
@@ -200,6 +206,46 @@ const seo: Record<string, { title: string; h1: string; meta: (laborables: number
     h1: 'Calendario laboral de Vitoria-Gasteiz 2027: los 14 festivos y los puentes',
     meta: (n) => `Los 14 festivos de Vitoria-Gasteiz en 2027 con su día de la semana: los 12 del País Vasco y las 2 fiestas locales del BOTHA. Puentes y ${n} días laborables.`,
   },
+  almeria: {
+    title: 'Calendario laboral Almería 2027: festivos y puentes',
+    h1: 'Calendario laboral de Almería 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Almería en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y ${n} días laborables.`,
+  },
+  pamplona: {
+    title: 'Calendario laboral Pamplona 2027: festivos y puentes',
+    h1: 'Calendario laboral de Pamplona 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Pamplona en 2027 con su día de la semana: los 12 de Navarra y las 2 fiestas locales del BON. Puentes y ${n} días laborables.`,
+  },
+  cordoba: {
+    title: 'Calendario laboral Córdoba 2027: festivos y puentes',
+    h1: 'Calendario laboral de Córdoba 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Córdoba en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y ${n} días laborables.`,
+  },
+  cuenca: {
+    title: 'Calendario laboral Cuenca 2027: festivos y puentes',
+    h1: 'Calendario laboral de Cuenca 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Cuenca en 2027 con su día de la semana: los 12 de Castilla-La Mancha y las 2 fiestas locales del BOP. Puentes y ${n} días laborables.`,
+  },
+  cartagena: {
+    title: 'Calendario laboral Cartagena 2027: festivos y puentes',
+    h1: 'Calendario laboral de Cartagena 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Cartagena en 2027 con su día de la semana: los 12 de la Región de Murcia y las 2 fiestas locales del BORM. Puentes y ${n} días laborables.`,
+  },
+  huesca: {
+    title: 'Calendario laboral Huesca 2027: festivos y puentes',
+    h1: 'Calendario laboral de Huesca 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Huesca en 2027 con su día de la semana: los 12 de Aragón y las 2 fiestas locales del BOA. Puentes y ${n} días laborables.`,
+  },
+  'santa-cruz-de-tenerife': {
+    title: 'Calendario laboral Santa Cruz de Tenerife 2027: festivos',
+    h1: 'Calendario laboral de Santa Cruz de Tenerife 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Santa Cruz de Tenerife en 2027 con su día de la semana: los 12 de Canarias y las 2 fiestas locales del BOC. Puentes y ${n} días laborables.`,
+  },
+  cadiz: {
+    title: 'Calendario laboral Cádiz 2027: festivos y puentes',
+    h1: 'Calendario laboral de Cádiz 2027: los 14 festivos y los puentes',
+    meta: (n) => `Los 14 festivos de Cádiz en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y ${n} días laborables.`,
+  },
 };
 
 const propio: Record<string, { parrafo: string; pregunta: string; respuesta: string }> = {
@@ -362,6 +408,46 @@ const propio: Record<string, { parrafo: string; pregunta: string; respuesta: str
     parrafo: 'Vitoria-Gasteiz tiene como fiestas locales San Prudencio, el miércoles 28 de abril, que el BOTHA recoge como «día de fiesta del territorio histórico» de Álava, y la Virgen Blanca, el jueves 5 de agosto, la de carácter local de la ciudad. San Prudencio cae a mitad de semana y no forma puente; la Virgen Blanca sí: cogiendo el viernes 6 se enlazan cuatro días, del 5 al 8. En el País Vasco el Lunes de Pascua es festivo, así que la Semana Santa dura cinco días seguidos, del jueves 25 al lunes 29 de marzo, y el jueves 7 de octubre, Aniversario del primer Gobierno de Euskadi, permite otro puente de cuatro días cogiendo el viernes 8: del 7 al 10. Enero y octubre son los meses con menos laborables: 19.',
     pregunta: '¿San Prudencio es festivo en Vitoria en 2027?',
     respuesta: 'Sí. El miércoles 28 de abril, San Prudencio, es la fiesta del territorio histórico de Álava, y el jueves 5 de agosto, la Virgen Blanca, la de carácter local de Vitoria-Gasteiz; entre las dos suman las fiestas locales de la ciudad en 2027 (BOTHA n.º 116, de 9 de octubre de 2026).',
+  },
+  almeria: {
+    parrafo: 'Almería tiene una fiesta local entre semana y otra en sábado: el jueves 24 de junio y el sábado 28 de agosto. El BOJA solo da las fechas, sin nombre, y no traslada la del sábado, así que solo la del 24 de junio quita un día laborable. Por eso Almería se queda en 250 laborables, uno más que Sevilla o Málaga. Cogiendo el viernes 25 de junio se enlazan cuatro días, del 24 al 27. En Andalucía el Lunes de Pascua no es festivo, el Día de Andalucía (28 de febrero) cae en domingo y se descansa el lunes 1 de marzo, y la Asunción, también en domingo, pasa al lunes 16 de agosto: dos fines de semana largos, del 27 de febrero al 1 de marzo y del 14 al 16 de agosto. Enero es el mes con menos laborables: 19.',
+    pregunta: '¿El 28 de agosto de 2027 es festivo en Almería?',
+    respuesta: 'Es una de las dos fiestas locales de Almería en 2027, junto con el 24 de junio (BOJA n.º 210, de 29 de octubre de 2026), pero cae en sábado y el boletín no la traslada. Para quien trabaja de lunes a viernes no añade descanso.',
+  },
+  pamplona: {
+    parrafo: 'Las dos fiestas locales de Pamplona son el lunes 29 de noviembre y el viernes 3 de diciembre. La segunda, San Francisco Javier, Día de Navarra, es la fiesta local de todos los municipios navarros (Resolución 232/2026); la primera es la propia de Pamplona y el BON solo da la fecha, sin nombre. El 29 de noviembre deja un fin de semana largo de tres días, del 27 al 29. El 3 de diciembre enlaza con el lunes 6, Día de la Constitución: cuatro días seguidos, del 3 al 6, y cogiendo el martes 7, con la Inmaculada del miércoles 8, seis, del 3 al 8. El 7 de julio, San Fermín, no figura entre los festivos de Pamplona en 2027. En Navarra el Lunes de Pascua sí es festivo: la Semana Santa dura cinco días seguidos, del jueves 25 al lunes 29 de marzo. Enero y marzo son los meses con menos laborables: 19.',
+    pregunta: '¿El 7 de julio de 2027 es festivo en Pamplona?',
+    respuesta: 'No. Las fiestas locales de Pamplona en 2027 son el 29 de noviembre (BON n.º 243, de 4 de diciembre de 2026) y el 3 de diciembre, San Francisco Javier, común a toda Navarra (BON n.º 103, de 28 de mayo de 2026). El 7 de julio, San Fermín, no figura entre los 14 festivos del calendario laboral de Pamplona.',
+  },
+  cordoba: {
+    parrafo: 'Las dos fiestas locales de Córdoba son el miércoles 8 de septiembre y el lunes 25 de octubre; el BOJA solo da las fechas, sin nombre. El 25 de octubre deja un fin de semana largo de tres días, del 23 al 25, y el 8 de septiembre cae a mitad de semana y no forma puente. En Andalucía el Lunes de Pascua no es festivo: la Semana Santa sin trabajar va del jueves 25 al domingo 28 de marzo. El Día de Andalucía (28 de febrero) cae en domingo y se descansa el lunes 1 de marzo, y la Asunción, también en domingo, pasa al lunes 16 de agosto: otros dos fines de semana largos. Enero y octubre son los meses con menos laborables: 19.',
+    pregunta: '¿El 25 de octubre de 2027 es festivo en Córdoba?',
+    respuesta: 'Sí, es una de las dos fiestas locales de Córdoba en 2027, junto con el 8 de septiembre (BOJA n.º 210, de 29 de octubre de 2026). Cae en lunes y deja un fin de semana largo de tres días, del 23 al 25.',
+  },
+  cuenca: {
+    parrafo: 'Cuenca tiene sus dos fiestas locales en martes: el 1 de junio y el 21 de septiembre; el BOP solo da las fechas, sin nombre. El 1 de junio llega justo después del lunes 31 de mayo, Día de Castilla-La Mancha, que sustituye a la Asunción del domingo 15 de agosto (Decreto 34/2026): sin gastar vacaciones salen cuatro días seguidos, del 29 de mayo al 1 de junio, y cogiendo el viernes 28, con el Corpus Christi del jueves 27, seis, del 27 de mayo al 1 de junio. Cogiendo el lunes 20 de septiembre, la fiesta del 21 da otros cuatro días, del 18 al 21. En Castilla-La Mancha el Lunes de Pascua no es festivo: la Semana Santa va del jueves 25 al domingo 28 de marzo. Enero y mayo son los meses con menos laborables: 19.',
+    pregunta: '¿El 1 de junio de 2027 es festivo en Cuenca?',
+    respuesta: 'Sí, es una de las dos fiestas locales de Cuenca en 2027, junto con el 21 de septiembre (BOP de Cuenca n.º 130, de 13 de noviembre de 2026). Cae en martes, un día después del Día de Castilla-La Mancha, y deja cuatro días seguidos, del 29 de mayo al 1 de junio.',
+  },
+  cartagena: {
+    parrafo: 'Las dos fiestas locales de Cartagena son el jueves 7 de enero y el viernes 24 de septiembre; el BORM solo da las fechas, sin nombre. El 7 de enero llega un día después de Reyes (miércoles 6): cogiendo el viernes 8 se enlazan cinco días, del 6 al 10. El 24 de septiembre, viernes, deja un fin de semana largo de tres días, del 24 al 26. En la Región de Murcia el Lunes de Pascua no es festivo, pero sí San José (viernes 19 de marzo), y el 9 de junio, Día de la Región, cae en miércoles. Enero es el mes con menos laborables: 18.',
+    pregunta: '¿El 7 de enero de 2027 es festivo en Cartagena?',
+    respuesta: 'Sí, es una de las dos fiestas locales de Cartagena en 2027, junto con el 24 de septiembre (BORM n.º 171, de 27 de julio de 2026). Cae en jueves, un día después de Reyes, y cogiendo el viernes 8 se enlazan cinco días, del 6 al 10.',
+  },
+  huesca: {
+    parrafo: 'Las dos fiestas locales de Huesca son San Vicente, el viernes 22 de enero, y San Lorenzo, el martes 10 de agosto. San Vicente deja un fin de semana largo de tres días, del 22 al 24 de enero. Cogiendo el lunes 9 de agosto, San Lorenzo da otros cuatro, del 7 al 10. En Aragón el 15 de agosto cae en domingo y la Asunción se traslada al lunes 16: otro fin de semana largo, del 14 al 16 de agosto, seis días después de San Lorenzo. El 23 de abril, San Jorge, Día de Aragón, cae en viernes y también enlaza tres días, del 23 al 25. El Lunes de Pascua no es festivo: la Semana Santa va del jueves 25 al domingo 28 de marzo. Enero es el mes con menos laborables: 18.',
+    pregunta: '¿San Lorenzo es festivo en Huesca en 2027?',
+    respuesta: 'Sí. El martes 10 de agosto, San Lorenzo, es una de las dos fiestas locales de Huesca en 2027, junto con San Vicente, el 22 de enero (BOA n.º 230, de 27 de noviembre de 2026). Cogiendo el lunes 9 se enlazan cuatro días, del 7 al 10.',
+  },
+  'santa-cruz-de-tenerife': {
+    parrafo: 'Las dos fiestas locales de Santa Cruz de Tenerife son el Martes de Carnaval, el 23 de febrero, y el Día de la Cruz, el lunes 3 de mayo. Ojo con el Carnaval: el Martes de Carnaval del calendario cae el 9 de febrero, pero el BOC fija para Santa Cruz el martes 23 de febrero. Cogiendo el lunes 22 salen cuatro días seguidos, del 20 al 23. El 3 de mayo va pegado al sábado 1 de mayo, que no se traslada: fin de semana largo de tres días, del 1 al 3, sin gastar vacaciones. En Canarias el Lunes de Pascua no es festivo y el Día de Canarias (30 de mayo) cae en domingo: el Decreto 115/2026 lo mantiene en domingo, sin traslado, así que no añade descanso. La Asunción, en domingo el 15 de agosto, pasa al lunes 16: fin de semana largo del 14 al 16. Enero y febrero son los meses con menos laborables: 19.',
+    pregunta: '¿El 23 de febrero de 2027 es festivo en Santa Cruz de Tenerife?',
+    respuesta: 'Sí. El martes 23 de febrero, Martes de Carnaval, es una de las dos fiestas locales de Santa Cruz de Tenerife en 2027, junto con el 3 de mayo, Día de la Cruz (BOC n.º 168, de 21 de agosto de 2026). Cogiendo el lunes 22 se enlazan cuatro días, del 20 al 23.',
+  },
+  cadiz: {
+    parrafo: 'Las dos fiestas locales de Cádiz son el lunes 8 de febrero y el jueves 7 de octubre; el BOJA solo da las fechas, sin nombre. El 8 de febrero deja un fin de semana largo de tres días, del 6 al 8, y el 7 de octubre, cogiendo el viernes 8, un puente de cuatro, del 7 al 10. Cinco días después, el martes 12 de octubre, Fiesta Nacional, permite otro igual cogiendo el lunes 11: del 9 al 12. En Andalucía el Lunes de Pascua no es festivo: la Semana Santa sin trabajar va del jueves 25 al domingo 28 de marzo. El Día de Andalucía (28 de febrero) cae en domingo y se descansa el lunes 1 de marzo. Enero, febrero y octubre son los meses con menos laborables: 19.',
+    pregunta: '¿El 8 de febrero de 2027 es festivo en Cádiz?',
+    respuesta: 'Sí, es una de las dos fiestas locales de Cádiz en 2027, junto con el 7 de octubre (BOJA n.º 210, de 29 de octubre de 2026). Cae en lunes y deja un fin de semana largo de tres días, del 6 al 8.',
   },
 };
 
@@ -559,7 +645,7 @@ const jsonLd = [
       </div>
       <a href={`/#comunidad=${municipio.ccaa}`} class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity">
         <span class="material-symbols-outlined text-[16px]">calculate</span>
-        Calcula fechas concretas (resta tú las 2 locales de {municipio.nombre})
+        Calcula fechas concretas (resta tú {porRestar === 2 ? 'las 2 locales' : 'la local'} de {municipio.nombre})
       </a>
 
       <h2 class="text-2xl font-bold text-on-surface mt-10 mb-4">Calendario 2027 de {municipio.nombre} mes a mes</h2>

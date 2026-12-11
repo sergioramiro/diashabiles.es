@@ -45,7 +45,9 @@ describe('municipios-2027.json', () => {
         expect(dt.getFullYear()).toBe(2027);
         expect(dt.getMonth()).toBe(m - 1);
         expect(dt.getDate()).toBe(d);
-        expect(ocupadas.has(fecha)).toBe(false);
+        // Única coincidencia permitida: el 3 de diciembre, fiesta local de todo el ámbito de Navarra (Resolución 232/2026),
+        // que el JSON de la comunidad ya recoge y que Pamplona cuenta como una de sus dos locales.
+        expect(ocupadas.has(fecha)).toBe(municipio.ccaa === 'navarra' && fecha === '2027-12-03');
       }
     }
   });
@@ -61,6 +63,7 @@ describe('municipios-2027.json', () => {
       'toledo', 'bilbao', 'valladolid', 'albacete', 'granada', 'santander', 'salamanca', 'elche', 'burgos', 'guadalajara',
       'a-coruna', 'ciudad-real', 'santiago-de-compostela', 'castellon', 'gijon', 'oviedo', 'ourense', 'pontevedra',
       'lugo', 'ferrol', 'badajoz', 'logrono', 'segovia', 'palma', 'leon', 'vitoria',
+      'almeria', 'pamplona', 'cordoba', 'cuenca', 'cartagena', 'huesca', 'santa-cruz-de-tenerife', 'cadiz',
     ]);
   });
 });
@@ -98,6 +101,14 @@ const MESES: Record<string, number[]> = {
   palma: [18, 20, 19, 22, 21, 21, 22, 22, 22, 20, 21, 21],
   leon: [19, 20, 21, 21, 21, 21, 22, 21, 22, 19, 21, 21],
   vitoria: [19, 20, 20, 21, 21, 22, 22, 21, 22, 19, 21, 21],
+  almeria: [19, 20, 20, 22, 21, 21, 22, 21, 22, 20, 21, 21],
+  pamplona: [19, 20, 19, 22, 21, 22, 22, 22, 22, 20, 20, 20],
+  cordoba: [19, 20, 20, 22, 21, 22, 22, 21, 21, 19, 21, 21],
+  cuenca: [19, 20, 21, 22, 19, 21, 22, 22, 21, 20, 21, 21],
+  cartagena: [18, 20, 20, 22, 21, 21, 22, 22, 21, 20, 21, 21],
+  huesca: [18, 20, 21, 21, 21, 22, 22, 20, 22, 20, 21, 21],
+  'santa-cruz-de-tenerife': [19, 19, 21, 22, 20, 22, 22, 21, 22, 20, 21, 21],
+  cadiz: [19, 19, 20, 22, 21, 22, 22, 21, 22, 19, 21, 21],
 };
 
 const LABORABLES: Record<string, number> = {
@@ -133,6 +144,14 @@ const LABORABLES: Record<string, number> = {
   palma: 249,
   leon: 249,
   vitoria: 249,
+  almeria: 250,
+  pamplona: 249,
+  cordoba: 249,
+  cuenca: 249,
+  cartagena: 249,
+  huesca: 249,
+  'santa-cruz-de-tenerife': 250,
+  cadiz: 249,
 };
 
 /** inicio/fin/días de los puentes sin vacaciones del punto 6. */
@@ -169,6 +188,14 @@ const SIN: Record<string, string[]> = {
   palma: ['2027-01-01/2027-01-03/3', '2027-02-27/2027-03-01/3', '2027-03-25/2027-03-29/5', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
   leon: ['2027-01-01/2027-01-03/3', '2027-03-25/2027-03-28/4', '2027-04-23/2027-04-25/3', '2027-08-14/2027-08-16/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
   vitoria: ['2027-01-01/2027-01-03/3', '2027-03-25/2027-03-29/5', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  almeria: ['2027-01-01/2027-01-03/3', '2027-02-27/2027-03-01/3', '2027-03-25/2027-03-28/4', '2027-08-14/2027-08-16/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  pamplona: ['2027-01-01/2027-01-03/3', '2027-03-19/2027-03-21/3', '2027-03-25/2027-03-29/5', '2027-10-30/2027-11-01/3', '2027-11-27/2027-11-29/3', '2027-12-03/2027-12-06/4'],
+  cordoba: ['2027-01-01/2027-01-03/3', '2027-02-27/2027-03-01/3', '2027-03-25/2027-03-28/4', '2027-08-14/2027-08-16/3', '2027-10-23/2027-10-25/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  cuenca: ['2027-01-01/2027-01-03/3', '2027-03-25/2027-03-28/4', '2027-05-29/2027-06-01/4', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  cartagena: ['2027-01-01/2027-01-03/3', '2027-03-19/2027-03-21/3', '2027-03-25/2027-03-28/4', '2027-09-24/2027-09-26/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  huesca: ['2027-01-01/2027-01-03/3', '2027-01-22/2027-01-24/3', '2027-03-25/2027-03-28/4', '2027-04-23/2027-04-25/3', '2027-08-14/2027-08-16/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  'santa-cruz-de-tenerife': ['2027-01-01/2027-01-03/3', '2027-03-25/2027-03-28/4', '2027-05-01/2027-05-03/3', '2027-08-14/2027-08-16/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
+  cadiz: ['2027-01-01/2027-01-03/3', '2027-02-06/2027-02-08/3', '2027-02-27/2027-03-01/3', '2027-03-25/2027-03-28/4', '2027-08-14/2027-08-16/3', '2027-10-30/2027-11-01/3', '2027-12-04/2027-12-06/3'],
 };
 
 /** día que se coge/inicio/fin/días. */
@@ -205,6 +232,14 @@ const CON: Record<string, string[]> = {
   palma: ['2027-06-25/2027-06-24/2027-06-27/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
   leon: ['2027-06-25/2027-06-24/2027-06-27/4', '2027-10-04/2027-10-02/2027-10-05/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
   vitoria: ['2027-08-06/2027-08-05/2027-08-08/4', '2027-10-08/2027-10-07/2027-10-10/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  almeria: ['2027-06-25/2027-06-24/2027-06-27/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  pamplona: ['2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-03/2027-12-08/6'],
+  cordoba: ['2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  cuenca: ['2027-05-28/2027-05-27/2027-06-01/6', '2027-09-20/2027-09-18/2027-09-21/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  cartagena: ['2027-01-08/2027-01-06/2027-01-10/5', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  huesca: ['2027-08-09/2027-08-07/2027-08-10/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  'santa-cruz-de-tenerife': ['2027-02-22/2027-02-20/2027-02-23/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
+  cadiz: ['2027-10-08/2027-10-07/2027-10-10/4', '2027-10-11/2027-10-09/2027-10-12/4', '2027-12-07/2027-12-04/2027-12-08/5'],
 };
 
 function claveLibre(p: PuenteLibre): string {
@@ -728,6 +763,134 @@ const TABLA: Record<string, Fila[]> = {
     ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
     ['2027-12-25', 'Natividad del Señor', 'Nacional'],
   ],
+  almeria: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-03-01', 'Día de Andalucía', 'Autonómico'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-06-24', 'Fiesta local', 'Local'],
+    ['2027-08-16', 'Asunción de la Virgen', 'Autonómico'],
+    ['2027-08-28', 'Fiesta local', 'Local'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  pamplona: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-03-19', 'San José', 'Autonómico'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-03-29', 'Lunes de Pascua', 'Autonómico'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-11-29', 'Fiesta local', 'Local'],
+    ['2027-12-03', 'San Francisco Javier', 'Local'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  cordoba: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-03-01', 'Día de Andalucía', 'Autonómico'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-08-16', 'Asunción de la Virgen', 'Autonómico'],
+    ['2027-09-08', 'Fiesta local', 'Local'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-10-25', 'Fiesta local', 'Local'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  cuenca: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-05-27', 'Corpus Christi', 'Autonómico'],
+    ['2027-05-31', 'Día de Castilla-La Mancha', 'Autonómico'],
+    ['2027-06-01', 'Fiesta local', 'Local'],
+    ['2027-09-21', 'Fiesta local', 'Local'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  cartagena: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-01-07', 'Fiesta local', 'Local'],
+    ['2027-03-19', 'San José', 'Autonómico'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-06-09', 'Día de la Región de Murcia', 'Autonómico'],
+    ['2027-09-24', 'Fiesta local', 'Local'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  huesca: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-01-22', 'San Vicente', 'Local'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-04-23', 'San Jorge / Día de Aragón', 'Autonómico'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-08-10', 'San Lorenzo', 'Local'],
+    ['2027-08-16', 'Asunción de la Virgen', 'Autonómico'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  'santa-cruz-de-tenerife': [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-02-23', 'Martes de Carnaval', 'Local'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-05-03', 'Día de la Cruz', 'Local'],
+    ['2027-05-30', 'Día de Canarias', 'Autonómico'],
+    ['2027-08-16', 'Asunción de la Virgen', 'Autonómico'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
+  cadiz: [
+    ['2027-01-01', 'Año Nuevo', 'Nacional'],
+    ['2027-01-06', 'Epifanía del Señor', 'Nacional'],
+    ['2027-02-08', 'Fiesta local', 'Local'],
+    ['2027-03-01', 'Día de Andalucía', 'Autonómico'],
+    ['2027-03-25', 'Jueves Santo', 'Autonómico'],
+    ['2027-03-26', 'Viernes Santo', 'Nacional'],
+    ['2027-05-01', 'Fiesta del Trabajo', 'Nacional'],
+    ['2027-08-16', 'Asunción de la Virgen', 'Autonómico'],
+    ['2027-10-07', 'Fiesta local', 'Local'],
+    ['2027-10-12', 'Fiesta Nacional de España', 'Nacional'],
+    ['2027-11-01', 'Día de Todos los Santos', 'Nacional'],
+    ['2027-12-06', 'Día de la Constitución', 'Nacional'],
+    ['2027-12-08', 'Inmaculada Concepción', 'Nacional'],
+    ['2027-12-25', 'Natividad del Señor', 'Nacional'],
+  ],
 };
 
 describe('calendario de cada ciudad', () => {
@@ -747,7 +910,7 @@ describe('calendario de cada ciudad', () => {
       expect(cal.laborables).toBe(calcularDias('2027-01-01', '2027-12-31', municipio.ccaa).diasLaborables
         - municipio.locales.filter((l) => {
           const dia = new Date(`${l.fecha}T00:00:00`).getDay();
-          return dia !== 0 && dia !== 6;
+          return dia !== 0 && dia !== 6 && !fechasDe(municipio.ccaa).has(l.fecha);
         }).length);
     });
 
@@ -776,6 +939,25 @@ describe('calendario de cada ciudad', () => {
     expect(entradilla(palma, calendarioDe(palma))).toContain('los 12 de las Illes Balears');
     const vitoria = municipios.find((m) => m.id === 'vitoria')!;
     expect(entradilla(vitoria, calendarioDe(vitoria))).toContain('los 12 del País Vasco');
+  });
+
+  it('usa la preposición correcta en la entradilla de Cartagena y de Pamplona', () => {
+    const cartagena = municipios.find((m) => m.id === 'cartagena')!;
+    expect(entradilla(cartagena, calendarioDe(cartagena))).toContain('los 12 de la Región de Murcia');
+    const pamplona = municipios.find((m) => m.id === 'pamplona')!;
+    expect(entradilla(pamplona, calendarioDe(pamplona))).toContain('los 12 de la Comunidad Foral de Navarra');
+  });
+
+  it('cuenta una sola vez el 3 de diciembre de Pamplona y el domingo 30 de mayo de Canarias', () => {
+    const pamplona = municipios.find((m) => m.id === 'pamplona')!;
+    const cal = calendarioDe(pamplona);
+    expect(cal.festivos.filter((f) => f.fecha === '2027-12-03')).toHaveLength(1);
+    expect(cal.festivos).toHaveLength(14);
+    const tenerife = municipios.find((m) => m.id === 'santa-cruz-de-tenerife')!;
+    const calTf = calendarioDe(tenerife);
+    expect(calTf.festivos).toHaveLength(14);
+    expect(calTf.festivos.find((f) => f.fecha === '2027-05-30')?.dia).toBe('domingo');
+    expect(calTf.entreSemana).toBe(11);
   });
 
   it('acepta el nombre oficial en Sevilla y Málaga, y deja Vigo sin nombre', () => {

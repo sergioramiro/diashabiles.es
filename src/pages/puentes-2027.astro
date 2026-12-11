@@ -364,6 +364,18 @@ exige(ciudadTiene('segovia', '2027-10-23', '2027-10-25', 3), 'Segovia San Frutos
 exige(ciudadDia('palma', '2027-06-25', '2027-06-24', '2027-06-27', 4), 'Palma San Juan');
 exige(ciudadDia('leon', '2027-10-04', '2027-10-02', '2027-10-05', 4), 'León San Froilán');
 exige(ciudadDia('vitoria', '2027-08-06', '2027-08-05', '2027-08-08', 4), 'Vitoria Virgen Blanca');
+exige(ciudadDia('almeria', '2027-06-25', '2027-06-24', '2027-06-27', 4), 'Almería 24 de junio');
+exige(ciudadTiene('pamplona', '2027-11-27', '2027-11-29', 3), 'Pamplona 29 de noviembre');
+exige(ciudadTiene('pamplona', '2027-12-03', '2027-12-06', 4), 'Pamplona San Francisco Javier');
+exige(ciudadTiene('cordoba', '2027-10-23', '2027-10-25', 3), 'Córdoba 25 de octubre');
+exige(ciudadTiene('cuenca', '2027-05-29', '2027-06-01', 4), 'Cuenca 1 de junio');
+exige(ciudadDia('cartagena', '2027-01-08', '2027-01-06', '2027-01-10', 5), 'Cartagena 7 de enero');
+exige(ciudadTiene('huesca', '2027-01-22', '2027-01-24', 3), 'Huesca San Vicente');
+exige(ciudadDia('huesca', '2027-08-09', '2027-08-07', '2027-08-10', 4), 'Huesca San Lorenzo');
+exige(ciudadDia('santa-cruz-de-tenerife', '2027-02-22', '2027-02-20', '2027-02-23', 4), 'Santa Cruz de Tenerife Martes de Carnaval');
+exige(ciudadTiene('santa-cruz-de-tenerife', '2027-05-01', '2027-05-03', 3), 'Santa Cruz de Tenerife Día de la Cruz');
+exige(ciudadTiene('cadiz', '2027-02-06', '2027-02-08', 3), 'Cádiz 8 de febrero');
+exige(ciudadDia('cadiz', '2027-10-08', '2027-10-07', '2027-10-10', 4), 'Cádiz 7 de octubre');
 exige(ciudadDia('malaga', '2027-08-20', '2027-08-19', '2027-08-22', 4), 'Málaga 19 de agosto');
 exige(!puentesConUnDia(ciudadFechas('malaga')).some((p) => p.fecha.startsWith('2027-09')), 'El 8 de septiembre abre un puente de un día en Málaga');
 
@@ -635,6 +647,30 @@ const jsonLd = [
           </li>
           <li>
             <a href={hrefCiudad['vitoria']} class="text-primary hover:underline">Vitoria-Gasteiz</a>: la Virgen Blanca, jueves 5 de agosto; al coger el viernes 6, puente de 5–8 de agosto (4 días). San Prudencio, miércoles 28 de abril, no abre puente. Se suman los del País Vasco.
+          </li>
+          <li>
+            <a href={hrefCiudad['almeria']} class="text-primary hover:underline">Almería</a>: el jueves 24 de junio (el BOJA no da nombre); al coger el viernes 25, puente de 24–27 de junio (4 días). El sábado 28 de agosto no añade descanso entre semana. Se suman los de Andalucía.
+          </li>
+          <li>
+            <a href={hrefCiudad['pamplona']} class="text-primary hover:underline">Pamplona</a>: el lunes 29 de noviembre (el BON no da nombre) abre un fin de semana largo: 27–29 de noviembre (3 días). San Francisco Javier, viernes 3 de diciembre, enlaza con el lunes 6: 3–6 de diciembre (4 días); al coger el martes 7, puente de 3–8 de diciembre (6 días). Se suman los de Navarra.
+          </li>
+          <li>
+            <a href={hrefCiudad['cordoba']} class="text-primary hover:underline">Córdoba</a>: el lunes 25 de octubre (el BOJA no da nombre) abre un fin de semana largo: 23–25 de octubre (3 días). El miércoles 8 de septiembre no abre puente. Se suman los de Andalucía.
+          </li>
+          <li>
+            <a href={hrefCiudad['cuenca']} class="text-primary hover:underline">Cuenca</a>: el martes 1 de junio (el BOP no da nombre), tras el Día de Castilla-La Mancha (lunes 31 de mayo): 29 de mayo–1 de junio (4 días); al coger el viernes 28, puente de 27 de mayo–1 de junio (6 días). El martes 21 de septiembre; al coger el lunes 20, puente de 18–21 de septiembre (4 días). Se suman los de Castilla-La Mancha.
+          </li>
+          <li>
+            <a href={hrefCiudad['cartagena']} class="text-primary hover:underline">Cartagena</a>: el jueves 7 de enero (el BORM no da nombre), un día después de Reyes; al coger el viernes 8, puente de 6–10 de enero (5 días). El viernes 24 de septiembre abre un fin de semana largo: 24–26 de septiembre (3 días). Se suman los de la Región de Murcia.
+          </li>
+          <li>
+            <a href={hrefCiudad['huesca']} class="text-primary hover:underline">Huesca</a>: San Vicente, viernes 22 de enero, abre un fin de semana largo: 22–24 de enero (3 días). San Lorenzo, martes 10 de agosto; al coger el lunes 9, puente de 7–10 de agosto (4 días). Se suman los de Aragón.
+          </li>
+          <li>
+            <a href={hrefCiudad['santa-cruz-de-tenerife']} class="text-primary hover:underline">Santa Cruz de Tenerife</a>: el Martes de Carnaval, 23 de febrero (no el 9); al coger el lunes 22, puente de 20–23 de febrero (4 días). El Día de la Cruz, lunes 3 de mayo, abre un fin de semana largo: 1–3 de mayo (3 días). Se suman los de Canarias.
+          </li>
+          <li>
+            <a href={hrefCiudad['cadiz']} class="text-primary hover:underline">Cádiz</a>: el lunes 8 de febrero (el BOJA no da nombre) abre un fin de semana largo: 6–8 de febrero (3 días). El jueves 7 de octubre (sin nombre); al coger el viernes 8, puente de 7–10 de octubre (4 días). Se suman los de Andalucía.
           </li>
           <li>
             <a href={urlComunidad('murcia') + '#fiestas-locales-murcia-capital'} class="text-primary hover:underline">Murcia (capital)</a>, sin página propia (ver la ficha de la Región): el martes 30 de marzo alarga Semana Santa; al coger el lunes 29, puente de 25–30 de marzo (6 días). El martes 14 de septiembre; al coger el lunes 13, puente de 11–14 de septiembre (4 días). Se suman los de la Región de Murcia.
