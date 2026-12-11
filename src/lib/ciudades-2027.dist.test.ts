@@ -163,6 +163,46 @@ const CIUDADES: Record<string, { title: string; h1: string; meta: string }> = {
     h1: 'Calendario laboral de Vitoria-Gasteiz 2027: los 14 festivos y los puentes',
     meta: 'Los 14 festivos de Vitoria-Gasteiz en 2027 con su día de la semana: los 12 del País Vasco y las 2 fiestas locales del BOTHA. Puentes y 249 días laborables.',
   },
+  almeria: {
+    title: 'Calendario laboral Almería 2027: festivos y puentes',
+    h1: 'Calendario laboral de Almería 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Almería en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y 250 días laborables.',
+  },
+  pamplona: {
+    title: 'Calendario laboral Pamplona 2027: festivos y puentes',
+    h1: 'Calendario laboral de Pamplona 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Pamplona en 2027 con su día de la semana: los 12 de Navarra y las 2 fiestas locales del BON. Puentes y 249 días laborables.',
+  },
+  cordoba: {
+    title: 'Calendario laboral Córdoba 2027: festivos y puentes',
+    h1: 'Calendario laboral de Córdoba 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Córdoba en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y 249 días laborables.',
+  },
+  cuenca: {
+    title: 'Calendario laboral Cuenca 2027: festivos y puentes',
+    h1: 'Calendario laboral de Cuenca 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Cuenca en 2027 con su día de la semana: los 12 de Castilla-La Mancha y las 2 fiestas locales del BOP. Puentes y 249 días laborables.',
+  },
+  cartagena: {
+    title: 'Calendario laboral Cartagena 2027: festivos y puentes',
+    h1: 'Calendario laboral de Cartagena 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Cartagena en 2027 con su día de la semana: los 12 de la Región de Murcia y las 2 fiestas locales del BORM. Puentes y 249 días laborables.',
+  },
+  huesca: {
+    title: 'Calendario laboral Huesca 2027: festivos y puentes',
+    h1: 'Calendario laboral de Huesca 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Huesca en 2027 con su día de la semana: los 12 de Aragón y las 2 fiestas locales del BOA. Puentes y 249 días laborables.',
+  },
+  'santa-cruz-de-tenerife': {
+    title: 'Calendario laboral Santa Cruz de Tenerife 2027: festivos',
+    h1: 'Calendario laboral de Santa Cruz de Tenerife 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Santa Cruz de Tenerife en 2027 con su día de la semana: los 12 de Canarias y las 2 fiestas locales del BOC. Puentes y 250 días laborables.',
+  },
+  cadiz: {
+    title: 'Calendario laboral Cádiz 2027: festivos y puentes',
+    h1: 'Calendario laboral de Cádiz 2027: los 14 festivos y los puentes',
+    meta: 'Los 14 festivos de Cádiz en 2027 con su día de la semana: los 12 de Andalucía y las 2 fiestas locales del BOJA. Puentes y 249 días laborables.',
+  },
 };
 
 function html(ruta: string): string {
@@ -186,7 +226,7 @@ function bloquesLd(pagina: string): Record<string, unknown>[] {
   return scripts.map((m) => JSON.parse(m[1]) as Record<string, unknown>);
 }
 
-describe('HTML de las 32 ciudades', () => {
+describe('HTML de las 40 ciudades', () => {
   const sitemap = html('dist/sitemap-0.xml');
 
   for (const [id, esperado] of Object.entries(CIUDADES)) {
@@ -267,6 +307,23 @@ describe('HTML de las 32 ciudades', () => {
     expect(existsSync('dist/comunidad/madrid/index.html')).toBe(false);
     expect(html('dist/index.html')).not.toContain('Calendario laboral por ciudades');
     expect(html('dist/index.html')).not.toContain('/calendario-laboral-valencia-2027/');
+  });
+
+  it('Pamplona: el 3 de diciembre ya lo descuenta la calculadora de Navarra y la página no dice que se restan dos locales', () => {
+    const pamplona = texto(html('dist/calendario-laboral-pamplona-2027/index.html'));
+    expect(pamplona).toContain('resta tú la local de Pamplona');
+    expect(pamplona).not.toContain('resta tú las 2 locales de Pamplona');
+    expect(pamplona).toContain('El 7 de julio, San Fermín, no figura entre los 14 festivos');
+    const sevilla = texto(html('dist/calendario-laboral-sevilla-2027/index.html'));
+    expect(sevilla).toContain('resta tú las 2 locales de Sevilla');
+  });
+
+  it('Santa Cruz de Tenerife: el Día de Canarias cae en domingo y se muestra sin traslado', () => {
+    const bruto = html('dist/calendario-laboral-santa-cruz-de-tenerife-2027/index.html');
+    const tenerife = texto(bruto);
+    expect(bruto).toMatch(/30 de mayo<\/td><td[^>]*>domingo<\/td><td[^>]*>Día de Canarias<\/td><td[^>]*>Autonómico<\/td>/);
+    expect(bruto).toMatch(/23 de febrero<\/td><td[^>]*>martes<\/td><td[^>]*>Martes de Carnaval<\/td><td[^>]*>Local<\/td>/);
+    expect(tenerife).toContain('250 días laborables');
   });
 
   it('la página de Madrid sigue siendo la de master, no la plantilla de ciudades', () => {

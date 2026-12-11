@@ -887,5 +887,226 @@
     },
     "publicado": true,
     "nombre_boletin": "Vitoria-Gasteiz"
+  },
+  {
+    "id": "almeria",
+    "nombre": "Almería",
+    "ccaa": "andalucia",
+    "provincia": "Almería",
+    "locales": [
+      {
+        "fecha": "2027-06-24",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-08-28",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Junta de Andalucía",
+      "numero": 210,
+      "fecha": "2026-10-29",
+      "disposicion": "Resolución de 23 de octubre de 2026, de la Dirección General de Trabajo, Seguridad y Salud Laboral, por la que se publica la relación de fiestas locales de los municipios de la Comunidad Autónoma de Andalucía para el año 2027",
+      "pagina": "página 14189/2",
+      "url": "https://www.juntadeandalucia.es/boja/2026/210/25",
+      "url_pdf": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "ALMERÍA"
+  },
+  {
+    "id": "pamplona",
+    "nombre": "Pamplona",
+    "ccaa": "navarra",
+    "provincia": "Navarra",
+    "locales": [
+      {
+        "fecha": "2027-11-29",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-12-03",
+        "nombre": "San Francisco Javier"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de Navarra",
+      "numero": 243,
+      "fecha": "2026-12-04",
+      "disposicion": "Resolución 584/2026, de 19 de noviembre, del director general de Economía Social y Trabajo, por la que se determinan las fiestas locales para el año 2027, con carácter retribuido y no recuperable, en el ámbito de la Comunidad Foral de Navarra (anexo, «PAMPLONA»: 29 de noviembre). El 3 de diciembre, San Francisco Javier, es la fiesta local de todo el ámbito de la Comunidad Foral según la Resolución 232/2026, de 13 de mayo (BON n.º 103, de 28 de mayo de 2026)",
+      "pagina": "anuncio 20 del boletín, anexo, apartado PAMPLONA",
+      "url": "https://bon.navarra.es/es/anuncio/-/texto/2026/243/20",
+      "url_pdf": "https://bon.navarra.es/es/anuncio/-/texto/2026/243/20",
+      "csv": "F2615141"
+    },
+    "publicado": true,
+    "nombre_boletin": "PAMPLONA"
+  },
+  {
+    "id": "cordoba",
+    "nombre": "Córdoba",
+    "ccaa": "andalucia",
+    "provincia": "Córdoba",
+    "locales": [
+      {
+        "fecha": "2027-09-08",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-10-25",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Junta de Andalucía",
+      "numero": 210,
+      "fecha": "2026-10-29",
+      "disposicion": "Resolución de 23 de octubre de 2026, de la Dirección General de Trabajo, Seguridad y Salud Laboral, por la que se publica la relación de fiestas locales de los municipios de la Comunidad Autónoma de Andalucía para el año 2027",
+      "pagina": "página 14189/6",
+      "url": "https://www.juntadeandalucia.es/boja/2026/210/25",
+      "url_pdf": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "CÓRDOBA"
+  },
+  {
+    "id": "cuenca",
+    "nombre": "Cuenca",
+    "ccaa": "castilla_la_mancha",
+    "provincia": "Cuenca",
+    "locales": [
+      {
+        "fecha": "2027-06-01",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-09-21",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Provincia de Cuenca",
+      "numero": 130,
+      "fecha": "2026-11-13",
+      "disposicion": "Anuncio n.º 2719: Resolución de 12 de noviembre de 2026 de la Delegación Provincial de la Consejería de Economía, Empresas y Empleo en Cuenca, por la que se determinan los festivos locales para los municipios de la provincia de Cuenca durante el año 2027 y se ordena su publicación",
+      "pagina": "pág. 47 (resolución en la pág. 44, anexo desde la pág. 45)",
+      "url": "https://www.dipucuenca.es/documents/34525/677c6742-e5d3-5de4-d58b-818c94f036b4",
+      "url_pdf": "https://www.dipucuenca.es/documents/34525/677c6742-e5d3-5de4-d58b-818c94f036b4",
+      "csv": "2719"
+    },
+    "publicado": true,
+    "nombre_boletin": "Cuenca"
+  },
+  {
+    "id": "cartagena",
+    "nombre": "Cartagena",
+    "ccaa": "murcia",
+    "provincia": "Murcia",
+    "locales": [
+      {
+        "fecha": "2027-01-07",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-09-24",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Región de Murcia",
+      "numero": 171,
+      "fecha": "2026-07-27",
+      "disposicion": "Resolución de la Dirección General de Trabajo por la que se publica el calendario de fiestas laborales para el año 2027 (publicación 3718, firmada el 13 de julio de 2026; fila 17, CARTAGENA)",
+      "pagina": "pág. 18209",
+      "url": "https://www.borm.es/services/anuncio/844400/pdf",
+      "url_pdf": "https://www.borm.es/services/anuncio/844400/pdf",
+      "csv": "A-270726-3718"
+    },
+    "publicado": true,
+    "nombre_boletin": "CARTAGENA"
+  },
+  {
+    "id": "huesca",
+    "nombre": "Huesca",
+    "ccaa": "aragon",
+    "provincia": "Huesca",
+    "locales": [
+      {
+        "fecha": "2027-01-22",
+        "nombre": "San Vicente"
+      },
+      {
+        "fecha": "2027-08-10",
+        "nombre": "San Lorenzo"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de Aragón",
+      "numero": 230,
+      "fecha": "2026-11-27",
+      "disposicion": "Resolución de 13 de noviembre de 2026, del Director General de Trabajo, por la que se determinan las fiestas laborales, de carácter retribuido, no recuperables e inhábiles, para el año 2027, en los municipios de las provincias de Huesca, Teruel y Zaragoza",
+      "pagina": "pág. 7 de la disposición (anexo, provincia de Huesca)",
+      "url": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808",
+      "url_pdf": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808",
+      "csv": "BOA20261127012"
+    },
+    "publicado": true,
+    "nombre_boletin": "Huesca"
+  },
+  {
+    "id": "santa-cruz-de-tenerife",
+    "nombre": "Santa Cruz de Tenerife",
+    "ccaa": "canarias",
+    "provincia": "Santa Cruz de Tenerife",
+    "locales": [
+      {
+        "fecha": "2027-02-23",
+        "nombre": "Martes de Carnaval"
+      },
+      {
+        "fecha": "2027-05-03",
+        "nombre": "Día de la Cruz"
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de Canarias",
+      "numero": 168,
+      "fecha": "2026-08-21",
+      "disposicion": "Orden de 7 de agosto de 2026, de la Consejería de Turismo y Empleo, por la que se determinan las fiestas locales propias de cada municipio de la Comunidad Autónoma de Canarias para el año 2027 (disposición 3035; la Orden de 11 de noviembre de 2026, BOC n.º 234, de 20/11/2026, disposición 4068, modifica otros municipios y toma como referencia el 23 de febrero de Santa Cruz de Tenerife)",
+      "pagina": "pág. 32843",
+      "url": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf",
+      "url_pdf": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf",
+      "csv": "boc-a-2026-168-3035"
+    },
+    "publicado": true,
+    "nombre_boletin": "SANTA CRUZ DE TENERIFE"
+  },
+  {
+    "id": "cadiz",
+    "nombre": "Cádiz",
+    "ccaa": "andalucia",
+    "provincia": "Cádiz",
+    "locales": [
+      {
+        "fecha": "2027-02-08",
+        "nombre": null
+      },
+      {
+        "fecha": "2027-10-07",
+        "nombre": null
+      }
+    ],
+    "fuente": {
+      "boletin": "Boletín Oficial de la Junta de Andalucía",
+      "numero": 210,
+      "fecha": "2026-10-29",
+      "disposicion": "Resolución de 23 de octubre de 2026, de la Dirección General de Trabajo, Seguridad y Salud Laboral, por la que se publica la relación de fiestas locales de los municipios de la Comunidad Autónoma de Andalucía para el año 2027",
+      "pagina": "página 14189/4",
+      "url": "https://www.juntadeandalucia.es/boja/2026/210/25",
+      "url_pdf": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf"
+    },
+    "publicado": true,
+    "nombre_boletin": "CÁDIZ"
   }
 ]

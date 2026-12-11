@@ -231,9 +231,9 @@ for (const f of htmlFiles) {
     if (bloque['@type'] === 'Article') articulos.push(rel(f));
   }
 }
-// 14 artículos que pasaron de persona a organización, Madrid, las 32 ciudades, puentes 2027 y días laborables 2027.
-if (articulos.length !== 49) {
-  falla(`se esperaban 49 Article con autor Organization y hay ${articulos.length}: ${articulos.join(', ')}`);
+// 14 artículos que pasaron de persona a organización, Madrid, las 40 ciudades, puentes 2027 y días laborables 2027.
+if (articulos.length !== 57) {
+  falla(`se esperaban 57 Article con autor Organization y hay ${articulos.length}: ${articulos.join(', ')}`);
 }
 
 if (errores.length) {
